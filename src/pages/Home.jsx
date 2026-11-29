@@ -1118,6 +1118,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
 
             months={heroMonths} streakFrom={heroStreakFrom} streakSinceLabel={heroStreakLabel}
             gap={heroGap ? { days: heroGap.days, fromKey: heroGap.from } : null} comebackKey={heroGap ? heroGap.back : null}
+            streakDays={Math.round(toNum(curStreak) || 0)}
             nums={deckOn ? null : { n: activityLog.length, km: Math.round(toNum(km) || 0), elev: Math.round(toNum(elevation) || 0), streak: Math.round(toNum(curStreak) || 0) }}
         />
       )}

@@ -31,14 +31,27 @@ function HeroNums({ nums, go }) {
     </div>
   )
 }
+// the streak along the foot of the title card: the day number counting up to
+// today, and the last 30 days as ticks, today's in orange
+function HeroDay({ n, go }) {
+  const v = useCountUp(n, go, { dur: 2200 })
+  const k = Math.min(30, n)
+  return (
+    <div className="hx__bot">
+      <p className="hx__day"><small>The streak</small><b>Day <Num v={v} to={n} /></b></p>
+      <p className="hx__ticks">{Array.from({ length: 30 }, (_, i) => <i key={i} className={i === 29 ? 'is-now' : i >= 30 - k ? 'is-on' : ''} style={{ '--i': i }} />)}</p>
+    </div>
+  )
+}
 const seal = 'SIKU KWA SIKU · DAY BY DAY · SIKU KWA SIKU · DAY BY DAY · '
 
 // beats: three short lines told over the board as the cold open scrolls, one
 //   for the layoff, one for the comeback, one for the streak; beat: which one
 //   is on (0 for none). Each beat lights its own stretch of the bars.
-// bare: only the title, low on the first screen, with a few soft flares of
-//   light behind it
-export default function HeroBoard({ months, streakFrom, streakSinceLabel, gap, comebackKey, nums, beats = [], beat = 0, bare = false }) {
+// bare: a title card, like the opening of a film: the name and the years along
+//   the top, the title across the middle with one line under it, and the
+//   streak counting up to today along the foot (streakDays)
+export default function HeroBoard({ months, streakFrom, streakSinceLabel, gap, comebackKey, nums, beats = [], beat = 0, bare = false, streakDays = 0 }) {
   const [ref, inView] = useInView({ threshold: 0.05, rootMargin: '0px' })
   // fit the title to the column: measure it once at a known size, then scale,
   // again whenever the column changes width or the fonts arrive
@@ -79,11 +92,7 @@ export default function HeroBoard({ months, streakFrom, streakSinceLabel, gap, c
 
   return (
     <div ref={ref} className={`hx${bare ? ' hx--bare' : ''}${inView ? ' is-in' : ''}${beat ? ` is-beat is-beat${beat}` : ''}`}>
-      {bare ? (
-        <div className="hx__flares" aria-hidden="true">
-          <i className="hx__fl hx__fl--a" /><i className="hx__fl hx__fl--b" /><i className="hx__fl hx__fl--c" /><i className="hx__fl hx__fl--d" /><i className="hx__fl hx__fl--e" />
-        </div>
-      ) : null}
+      {bare ? <p className="hx__top"><span>Gerald Tesha</span><span>{years.length ? `${years[0].y} to ${years[years.length - 1].y}` : ''}</span></p> : null}
       <div className="hx__tw" ref={tw}>
         <p className="hx__t">
           {chars.map((ch, i) => (ch === ' '
@@ -92,6 +101,7 @@ export default function HeroBoard({ months, streakFrom, streakSinceLabel, gap, c
           <b className="hx__ch hx__dot" style={{ '--i': chars.length }}>.</b>
         </p>
       </div>
+      {bare ? <p className="hx__sub">Seven years of becoming an athlete.</p> : null}
 
       {bare ? null : N ? (
         <div className="hx__chart">
@@ -145,6 +155,7 @@ export default function HeroBoard({ months, streakFrom, streakSinceLabel, gap, c
           ) : null}
         </div>
       )}
+      {bare && streakDays > 0 ? <HeroDay n={streakDays} go={inView} /> : null}
     </div>
   )
 }
