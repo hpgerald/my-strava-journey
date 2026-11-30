@@ -5,7 +5,7 @@ The CSVs are the single source of truth for the site. No figure was invented; wh
 value was unavailable it was left blank and logged here.
 
 Generated for Phase 1 of the "my-strava-journey" build.
-Coverage: 2019-08-17 through 2026-11-08 (2,076 activities). Last refreshed 2026-11-09.
+Coverage: 2019-08-17 through 2026-11-30 (2,080 activities). Last refreshed 2026-11-30.
 Figures below from the original Phase-1 build are retained for provenance; current totals
 come from the weekly rebuild (`rebuild_from_raw.py` → `apply_foot_only.py` →
 `build_derived.py` → `sanitize_public_data.py` → `validate.py` → `build_evidence.py` → `update_readme.py` → `build_seo.mjs`).
