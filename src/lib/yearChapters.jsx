@@ -211,7 +211,7 @@ const BUILD = {
     return [
       {
         id: 'comeback', k: 'The comeback', t: 'Back, and out every day.',
-        p: ['A medical check-up told me to move about 30 minutes a day. I came back at the end of June with a 10 km run.', full ? `Within ${['', 'one', 'two', 'three', 'four', 'five', 'six'][Math.round((tOf(full.iso) - tOf(sundayOf(first))) / (7 * DAY)) + 1] || 'a few'} weeks I was out on all seven days of the week, and I kept it that way through the summer.` : ''],
+        p: ['A medical check-up reminded me to move about 30 minutes a day. I came back at the end of June with a 10 km run.', full ? `Within ${['', 'one', 'two', 'three', 'four', 'five', 'six'][Math.round((tOf(full.iso) - tOf(sundayOf(first))) / (7 * DAY)) + 1] || 'a few'} weeks I was out on all seven days of the week, and I kept it that way through the summer.` : ''],
         facts: [{ l: 'days out in July', v: n0(daysOut(acts.filter((a) => d10(a).slice(5, 7) === '07'))), hot: true }, { l: 'outings in July', v: n0(acts.filter((a) => d10(a).slice(5, 7) === '07').length) }],
         cap: 'Each bar is a week, Sunday to Saturday: how many of its seven days had an outing.',
         node: <KitBars items={wk.map((w) => ({ label: w.iso.slice(8) <= '07' ? MON[parseInt(w.iso.slice(5, 7), 10) - 1] : '', force: true, value: w.v, display: String(w.v), tone: w.v === 7 ? 'big' : w.v ? 'mid' : 'quiet' }))} ticks={[0, 7]} yCap="days out of seven" aria={`Days out each week around the comeback: ${wk.map((w) => `week of ${dayLabel(w.iso)} ${w.v}`).join(', ')}.`} />,
@@ -395,7 +395,7 @@ const BUILD = {
       } : null,
       {
         id: 'tenweeks', k: 'Ten weeks', t: 'The Half, Kilimanjaro, the challenge and Hanang.',
-        p: ['Between the end of February and the end of April came the Kilimanjaro Half, Kilimanjaro itself to Uhuru Peak, a challenge from the Activate Uganda team, 25 km a day for four days on dates I chose, and Mount Hanang.', 'The challenge was hard in its own way. Running indoors back to back is tiring and boring, and the hardest part was pushing through when I kept putting the sessions off to the evening.'],
+        p: ['Between the end of February and the end of April came the Kilimanjaro Half, Kilimanjaro itself to Uhuru Peak, a challenge from the Activate Uganda team, 25 km a day for four days on dates I chose, and Mount Hanang.', 'The challenge was hard in its own way. Running indoors back to back is tiring and boring. The hardest part was getting each session done early, instead of pushing it to the evening.'],
         facts: [{ l: 'km on foot in those ten weeks', v: n0(sumKm(inRange(acts, `${Y}-02-20`, `${Y}-04-30`))), hot: true }, { l: 'm climbed', v: n0(sumEl(inRange(acts, `${Y}-02-20`, `${Y}-04-30`))) }],
         cap: 'Each bar is a day, taller for more kilometres.', wide: true,
         more: more('/kilimanjaro', 'The Kilimanjaro chapter →'),

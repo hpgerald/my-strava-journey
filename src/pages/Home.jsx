@@ -1169,7 +1169,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
 
       <Part n="2" name="The comeback" years="mid 2021 to 2022" spine="2021" from={heroGap ? heroGap.back : undefined} to="2022-12"
         line={`This time it stayed. ${n0(nOf(2020))} outings in 2020, ${n0(nOf(2021))} the year after.`}
-        story={[`A medical check-up told me to move about 30 minutes a day, so I started again. Since then my longest layoff has been ${NUMWORD[habitMaxBreak] || habitMaxBreak} days.`]}>
+        story={[`A medical check-up reminded me to move about 30 minutes a day, so I started again. Since then my longest layoff has been ${NUMWORD[habitMaxBreak] || habitMaxBreak} days.`]}>
         {plates([2021, 2022])}
         {secStreak}
         {secWork}
@@ -1182,7 +1182,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
 
       <Part n="3" name="The mountains" years="2023" spine="2023" from="2023-01" to="2023-12"
         line="This was the year the habit left the flat ground: Kilimanjaro in March, Hanang in April, and Bondwa Peak, where I trained for Kilimanjaro."
-        story={['In the same March I took a challenge from the Activate Uganda team: 25 km a day for four days in a row, indoors, on dates I chose. Running indoors day after day is tiring and dull, and the hardest part was not putting the sessions off until late at night.']}>
+        story={['In the same March I took a challenge from the Activate Uganda team: 25 km a day for four days in a row, indoors, on dates I chose. Running indoors day after day is tiring and dull. The hardest part was getting each session done early, instead of pushing it to late at night.']}>
         {plates([2023])}
         <Container>
           {book ? <p className="spart-ref">{MOUNTAINS.filter((m) => m.part === 3).map((m) => `${m.name}, chapter ${Number(numOf(m.to))}`).join(' · ')}</p> : (
@@ -1243,9 +1243,9 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
               <h2 id="voice-title" className="section-head__title">Why I call myself an&nbsp;athlete.</h2>
             </div>
             <div className="voice__body">
-              <p>I am not a professional, and I still call myself an athlete. I used to go by one line: it will make you better in every part of life, so just go train. For me the word means a change in how I live, and a little more endurance and fitness each year.</p>
+              <p>I call myself an athlete even though I am not a professional. For me the word means a change in how I live, and a little more endurance and fitness each year. That is why one line stays with me: it will make you better in every part of life, so just go train.</p>
               <p>When people ask why I go out every day, I tell them it is the least I can do for myself, and it goes straight into my health. It is a priority. I also like to explore, and the habit keeps giving me reasons to.</p>
-              <p>I have no race-day ritual. I do enough work in the days before, and then we play like we train. Race day is a celebration, the Kilimanjaro Half most of all. That race now draws people from every part of the country. Running and walking are catching on in Tanzania, and for many people they have become a way to get outside, clear the head and spend time together.</p>
+              <p>I have no race-day ritual. I do enough work in the days before, and then we play like we train. Every race day is a celebration, like the Kilimanjaro Half, which draws people from many countries. Running and walking are catching on in Tanzania, and for many people they have become a way to get outside, clear the head and spend time together.</p>
               <p>I do not train with one club. I keep a few friends in each place I spend time, in Dodoma, in Kilimanjaro and in Dar es Salaam, and we go out together when we can.</p>
               <p>What comes next is trails, trails and more trails. I want to cover as many as I can and enjoy nature as it is, most of all in the rainy season.</p>
             </div>

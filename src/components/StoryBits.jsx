@@ -100,7 +100,7 @@ export function RasPart() {
               to the headland, and counted them in Roman numerals, {first.roman} to {last.roman}.
             </p>
             <p className="ras-row__p">
-              The route runs from the beach to the headland, through baobab trees and then on hard gravel. It misses the morning traffic
+              The route runs from the beach to the headland, through baobab trees and on hard gravel road. It misses the morning traffic
               and the heat of Dar&nbsp;es&nbsp;Salaam.
             </p>
             <p className="ras-row__p">
