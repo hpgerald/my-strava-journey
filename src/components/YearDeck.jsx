@@ -288,22 +288,29 @@ export function ArtDotField({ count, cols = 60 }) {
   return <svg viewBox={`0 0 240 ${H.toFixed(1)}`} className="dart dart--field">{dots}</svg>
 }
 
-// a smooth line adding up, with the ground under it lightly filled
+// a line adding up, drawn as one smooth sweep: the monthly steps are eased
+// out first (each value blended with the months around it), then the line is
+// drawn through a few evenly spaced points, with the ground under it lightly
+// filled
 export function ArtArea({ values }) {
-  const max = Math.max(1e-9, ...values), n = values.length
-  const pts = values.map((v, i) => [4 + (i / Math.max(1, n - 1)) * 232, 112 - (v / max) * 100])
-  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`
-  for (let i = 1; i < n; i++) {
-    const p0 = pts[i - 2] || pts[i - 1], p1 = pts[i - 1], p2 = pts[i], p3 = pts[i + 1] || p2
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
-    d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`
-  }
-  const end = pts[n - 1]
+  const n = values.length
+  if (n < 2) return null
+  const sig = Math.max(1, n / 16), R = Math.ceil(sig * 2.5)
+  const at = (k) => values[Math.min(n - 1, Math.max(0, k))]
+  const sm = values.map((_, i) => { let t = 0, w = 0; for (let k = -R; k <= R; k++) { const g = Math.exp(-(k * k) / (2 * sig * sig)); t += at(i + k) * g; w += g } return t / w })
+  const lo = sm[0], hi = sm[n - 1], top = values[n - 1] || 1
+  const norm = sm.map((v) => ((v - lo) / Math.max(1e-9, hi - lo)) * top)
+  const K = 14
+  const pts = Array.from({ length: K + 1 }, (_, q) => {
+    const x = (q / K) * (n - 1), a = Math.floor(x), b = Math.min(n - 1, a + 1), v = norm[a] + (norm[b] - norm[a]) * (x - a)
+    return [4 + (q / K) * 232, 112 - (v / top) * 100]
+  })
+  const d = smoothPath(pts), end = pts[K]
   return (
     <svg viewBox="0 0 240 120" className="dart dart--area">
       <path d={`${d}L${end[0].toFixed(1)} 116L4 116Z`} className="dart__ground" />
       <path d={d} pathLength="1" className="dart__curve" />
-      <circle cx={end[0]} cy={end[1]} r="5" className="dart__dot" />
+      <circle cx={end[0].toFixed(1)} cy={end[1].toFixed(1)} r="5" className="dart__dot" />
     </svg>
   )
 }
