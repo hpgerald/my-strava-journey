@@ -34,16 +34,76 @@ for (const { url: URL, out: OUT, name: NAME } of JOBS) {
 // The page is laid out at 960 px, where the grid keeps its desktop columns, and
 // scaled down to fit (the print styles size the bleed pages with the same scale).
 const SCALE = 680 / 960
-const page = await browser.newPage({ viewport: { width: 960, height: 1400 }, deviceScaleFactor: 2 })
-await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' })
-await page.goto(URL, { waitUntil: 'networkidle' })
-await page.waitForSelector('.bk-back', { timeout: 60000 })
-await page.evaluate(() => document.fonts.ready)
-// let every chart settle at its final state
-await page.waitForTimeout(5000)
-await page.evaluate((k) => { document.documentElement.classList.add('pdf-scaled'); document.documentElement.style.setProperty('--k', String(k)); window.dispatchEvent(new Event('resize')) }, 680 / 960)
-await page.evaluate((t) => { document.title = t }, NAME)
-await page.waitForTimeout(500)
+// the A4 text block is 265 mm tall, which is this many layout px at the scale
+const PAGE_H = (265 * 96 / 25.4) / SCALE
+const load = async () => {
+  // When Chrome prints this book it reads viewport units and width queries
+  // against the whole sheet (210 mm at this scale, about 1121 px) while the
+  // text block stays 960 px wide. The page is measured the same way: a 1121 px
+  // window with the document held to 960 px, so what is measured is what prints.
+  const pg = await browser.newPage({ viewport: { width: 1121, height: 1414 }, deviceScaleFactor: 2 })
+  await pg.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = 'html{width:960px !important}'; document.head.appendChild(st) }) })
+  await pg.emulateMedia({ media: 'print', reducedMotion: 'reduce' })
+  await pg.goto(URL, { waitUntil: 'networkidle' })
+  await pg.waitForSelector('.bk-back', { timeout: 60000 })
+  await pg.evaluate(() => document.fonts.ready)
+  // let every chart settle at its final state
+  await pg.waitForTimeout(5000)
+  await pg.evaluate((k) => { document.documentElement.classList.add('pdf-scaled'); document.documentElement.style.setProperty('--k', String(k)); window.dispatchEvent(new Event('resize')) }, SCALE)
+  await pg.evaluate((t) => { document.title = t }, NAME)
+  await pg.waitForTimeout(500)
+  await pg.addScriptTag({ path: 'scripts/paginate.js' })
+  return pg
+}
+
+// Cut the book into pages the way a typesetter would (scripts/paginate.js),
+// then check the cut against Chrome's own: print it, find each planned page in
+// the print by the opening words of its first piece, and give any page that
+// ran over a little less room, until every planned page prints as one page.
+const tight = {}
+let rep = null
+for (let round = 0; round < 6; round++) {
+  const pg = await load()
+  rep = await pg.evaluate(([h, t]) => paginate({ pageH: h, tight: t }), [PAGE_H, tight])
+  const probe = OUT.replace(/\.pdf$/, '.probe.pdf')
+  await pg.pdf({ path: probe, printBackground: true, preferCSSPageSize: true, scale: SCALE })
+  await pg.close()
+  const txt = execFileSync('pdftotext', [probe, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\f')
+  fs.unlinkSync(probe)
+  // find each planned page by the opening words of its first piece, in order
+  const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const pagesTxt = txt.map(norm)
+  const at = {}
+  let cur = 0
+  for (let n = 1; n <= rep.pages; n++) {
+    const key = norm(rep.keyText[n - 1] || '').slice(0, 28)
+    if (key.length < 12) continue
+    for (const j of [cur + 1, cur + 2, cur + 3, cur + 4, cur]) if (j < pagesTxt.length && pagesTxt[j].includes(key)) { at[n] = j + 1; cur = j; break }
+  }
+  const over = []
+  let shift = 0
+  for (let n = 1; n <= rep.pages; n++) {
+    if (!(n in at)) continue
+    const want = n + shift
+    if (at[n] > want) { // the planned page before ran onto extra pages
+      let k = n - 1
+      while (k > 1 && !(k in at)) k--
+      over.push(k)
+      shift = at[n] - n
+    } else if (at[n] < want) shift = at[n] - n
+  }
+  const printed = txt.length - 1
+  const extra = printed - rep.pages
+  console.log(`  round ${round + 1}: ${rep.pages} pages planned, ${printed} printed${over.length ? `, ran over on ${over.join(', ')}` : ''}`)
+  if ((!over.length && extra <= 0) || (extra === 0 && round >= 1)) break
+  for (const k of over) { const key = rep.keys[k - 1]; tight[key] = (tight[key] || 0) + 48 }
+}
+const page = await load()
+rep = await page.evaluate(([h, t]) => paginate({ pageH: h, tight: t }), [PAGE_H, tight])
+await page.waitForTimeout(300)
+console.log(`  ${rep.pages} pages: ${rep.split} paragraphs split, ${rep.shrunk} charts eased, ${rep.justified} pages evened, ${rep.floated} notes floated, ${rep.sunk} chapter pages sunk, ${rep.plates} plates${rep.tall ? `, ${rep.tall} pieces taller than a page` : ''}`)
+if (process.env.BOOK_DEBUG) fs.writeFileSync(process.env.BOOK_DEBUG, JSON.stringify(rep.list, null, 1))
+for (const s of rep.short) console.log(`  page ${s.page}${s.plate ? ' set as a plate,' : ''} ${s.room}px left, starting "${s.first}"`)
 
 const footer = `<div style="width:100%;padding:0 15mm;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:7px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b6b;"><span>${NAME.replace(/·/g, '&middot;')}</span><span class="pageNumber"></span></div>`
 

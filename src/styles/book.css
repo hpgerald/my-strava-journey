@@ -165,6 +165,8 @@
 .bk-toc__part ol li { margin: 0 0 var(--sp-1); }
 .bk-toc__part ol a { font-size: var(--fs-base); padding-left: 0; }
 .bk-toc__cn { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted); min-width: 2.9em; font-variant-numeric: tabular-nums; }
+/* page numbers, written in by the page maker when the PDF is printed */
+.bk-toc__pg { margin-left: auto; padding-left: var(--sp-3); font-family: var(--font-sans); font-weight: 500; font-size: var(--fs-sm); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
 
 /* ---- prologue and epilogue ---- */
 .bk-prose p { margin: 0 0 var(--g4); font-size: clamp(1.05rem, 0.92rem + 0.45vw, var(--t1)); line-height: var(--phi); text-wrap: pretty; }
@@ -350,7 +352,7 @@
   .bk-year { break-before: auto; margin-top: var(--g6); }
   .bk-year__n { font-size: var(--t8); }
   /* the prologue and epilogue set one step of phi above the chapters' text */
-  .bk-prose p { font-size: var(--t2); }
+  .bk-prose p { font-size: 1.45rem; }
   .bk-prose .bk-lead { font-size: var(--t3); }
   .bk-made .bk-prose p { font-size: var(--t1); }
   /* contents: one step of phi up, so the list fills its page */

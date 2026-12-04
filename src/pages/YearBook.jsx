@@ -84,6 +84,7 @@ export default function YearBook() {
               <p>This small book is the {Y} chapter of my book {BOOK_TITLE}, printed on its own. It covers every activity I logged in {Y}{partial ? `, up to ${fmtDay(s.endISO)}` : ''}: {n0(s.n)} of them.</p>
               <p>Every number comes from my Strava log, and every chart is drawn from it. Distance and climb only count my four sports on foot: runs, walks, trail runs and hikes. I took out activity names and exact locations before publishing.</p>
               <p>The whole story, all the years together, is on my website, My Strava Journey, and in the full book.</p>
+              <p className="bk-imprint__c">&copy; {last.slice(0, 4)} Gerald Tesha. All rights reserved. No part of this book may be copied or shared for sale without my written permission. Set in Archivo and Inter.</p>
             </div>
           </section>
 

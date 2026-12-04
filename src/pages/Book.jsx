@@ -210,6 +210,7 @@ function TitlePage({ F }) {
         <p>Every number in this book comes from that log, and every chart is drawn from it. Distance and climb only count my four sports on foot: runs, walks, trail runs and hikes. I took out activity names and exact locations before publishing.</p>
         <p>The book is my website, My Strava Journey, put together as one volume. I print a new edition each time the data is refreshed.</p>
         <p>Annex A explains how I made it, and my contact details are on the page before the back cover.</p>
+        <p className="bk-imprint__c">&copy; {F.lastISO.slice(0, 4)} Gerald Tesha. All rights reserved. No part of this book may be copied or shared for sale without my written permission. Set in Archivo and Inter.</p>
       </div>
     </section>
   )
@@ -220,21 +221,21 @@ function Contents() {
     <section className="bk-page bk-toc" aria-labelledby="bk-toc-t">
       <h2 id="bk-toc-t" className="bk-head">Contents</h2>
       <ol className="bk-toc__list">
-        <li className="bk-toc__front"><a href="#/book" onClick={jump('bk-prologue')}>Prologue</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-prologue" onClick={jump('bk-prologue')}>Prologue</a></li>
         {PARTS.map((p) => (
           <li key={p.n} className="bk-toc__part">
-            <a href="#/book" onClick={jump(`bk-part-${p.n}`)} className="bk-toc__pl"><span className="bk-toc__pn">{p.n}</span>{p.title}</a>
+            <a href="#/book" data-target={`bk-part-${p.n}`} onClick={jump(`bk-part-${p.n}`)} className="bk-toc__pl"><span className="bk-toc__pn">{p.n}</span>{p.title}</a>
             <ol>
               {p.chapters.map(([num, t]) => (
-                <li key={num}><a href="#/book" onClick={jump(`bk-ch-${num}`)}><span className="bk-toc__cn">{num}</span>{t}</a></li>
+                <li key={num}><a href="#/book" data-target={`bk-ch-${num}`} onClick={jump(`bk-ch-${num}`)}><span className="bk-toc__cn">{num}</span>{t}</a></li>
               ))}
             </ol>
           </li>
         ))}
-        <li className="bk-toc__front"><a href="#/book" onClick={jump('bk-epilogue')}>Epilogue</a></li>
-        <li className="bk-toc__front"><a href="#/book" onClick={jump('bk-made')}><span className="bk-toc__an">Annex A</span>How this book was made</a></li>
-        <li className="bk-toc__front"><a href="#/book" onClick={jump('bk-notes')}><span className="bk-toc__an">Annex B</span>About the data</a></li>
-        <li className="bk-toc__front"><a href="#/book" onClick={jump('bk-contact')}>Get in touch</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-epilogue" onClick={jump('bk-epilogue')}>Epilogue</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-made" onClick={jump('bk-made')}><span className="bk-toc__an">Annex A</span>How this book was made</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-notes" onClick={jump('bk-notes')}><span className="bk-toc__an">Annex B</span>About the data</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-contact" onClick={jump('bk-contact')}>Get in touch</a></li>
       </ol>
     </section>
   )
@@ -251,7 +252,7 @@ function Prologue({ F }) {
       <p>
         I had heard about Strava and wanted to give it a try, and the push to move came from Jocko Willink and his words, discipline equals freedom.
         The silence came when I changed jobs and moved from Arusha to Kilimanjaro, in the time of COVID-19. A medical check-up brought me back:
-        it told me to move about 30 minutes a day.
+        it reminded me to move about 30 minutes a day.
       </p>
       <p>
         When I started again, I did not stop. Since {fmtMonth(F.habitISO)} I have been out on {n0(F.habitActive)} of {n0(F.habitDays)} days, and my longest layoff has been {word(F.maxAfter)} days.
