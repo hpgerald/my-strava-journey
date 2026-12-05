@@ -23,9 +23,9 @@ const km = (a) => Number(a.distance_km) || 0
 // kilometres on foot and shaded by the sport that carried the day. A day with
 // only other activities is a short grey tick, a zero day a faint dot. The
 // longest run of days in a row is the dark arc outside.
-export function YearRing({ year, acts, startISO, endISO, streak, aria }) {
+export function YearRing({ year, acts, startISO, endISO, streak, aria, max = 560 }) {
   const [ref, width] = useWidth(560)
-  const S = Math.min(560, Math.max(280, width))
+  const S = Math.min(max, Math.max(280, width))
   const narrow = S < 420
   const cx = S / 2, cy = S / 2
   const R0 = S * (narrow ? 0.2 : 0.22), R1 = S * 0.44
@@ -178,6 +178,7 @@ export function RankBoard({ rows, year, partial, aria }) {
             <p className="yrank2__l">{r.label}<b>{ORD[rank - 1]} of {r.values.length}</b></p>
             <div className="yrank2__track">
               {r.values.filter((v) => v.y !== year).map((v) => <span key={v.y} className="yrank2__dot" style={{ left: `${(v.v / max) * 100}%` }} title={`${v.y}: ${r.fmt(v.v)}`} />)}
+              <span className="yrank2__bar" style={{ width: `${(me.v / max) * 100}%` }} />
               <span className="yrank2__me" style={{ left: `${(me.v / max) * 100}%` }} />
               <span className={`yrank2__v${me.v / max > 0.75 ? ' is-left' : ''}`} style={{ left: `${(me.v / max) * 100}%` }}>{r.fmt(me.v)}</span>
             </div>

@@ -290,7 +290,7 @@ html.motion .relief__area { opacity: 0; animation: reliefRise 1.6s var(--ease-ou
   .mtn-scene.lv-measure { align-items: start !important; }
   .mtn-scene.lv-measure .mtn-scene__head { align-self: start !important; }
   .mtn-scene.mtn-scene--stack:not(.book *) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__text > .mtn-scene__head { grid-column: 1; grid-row: 2; }
+  .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__text > .mtn-scene__head { grid-column: 1; grid-row: 2; columns: 2; column-gap: calc(var(--grid-gap) * 1.618); orphans: 2; widows: 2; }
   .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__fig { grid-column: 1; grid-row: 3; }
   .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__text > .mtn-scene__foot { grid-column: 1; grid-row: 4; }
 }

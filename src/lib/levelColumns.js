@@ -12,6 +12,9 @@ const GAP = 24 // px two column ends may differ by
 const BLOCKS = [
   // a year's section: its words, its picture, and the key numbers under the words
   { sel: '.yset__grid', words: ':scope > .yset__words', fig: ':scope > .yset__fig', foot: '.yset__facts', stack: 'yset__grid--wide', skip: (el) => el.classList.contains('yset__grid--wide') && !el.dataset.lvStack },
+  // a finding with its numbers beside it: when one is much taller than the other,
+  // the words go across the full width and the numbers sit in one row under them
+  { sel: '.sgrid:not(.ev-board):not(.yset):not(.sgrid--sticky):not(.sgrid--feature):has(> .odds, > .sgrid__lead > .odds)', words: ':scope > .sgrid__statement, :scope > .sgrid__lead > .sgrid__statement', fig: ':scope > .odds, :scope > .sgrid__lead > .odds', foot: null, stack: 'sgrid--flat', skip: () => false },
   // a mountain scene: its words and its figure
   { sel: '.mtn-scene', words: '.mtn-scene__head', fig: ':scope > .mtn-scene__fig', foot: null, stack: 'mtn-scene--stack', skip: (el) => el.classList.contains('mtn-scene--text') },
 ]

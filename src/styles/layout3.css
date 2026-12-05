@@ -180,13 +180,8 @@ html.motion .eyebrow--n.areveal.is-in .eyebrow__n:where(:not(.book *))::after { 
 html.motion .eyebrow--n.areveal .eyebrow__l:where(:not(.book *)) { opacity: 0; translate: -0.6rem 0; transition: opacity 0.7s var(--ease-out) 0.3s, translate 0.9s var(--ease-out) 0.3s; }
 html.motion .eyebrow--n.areveal.is-in .eyebrow__l:where(:not(.book *)) { opacity: 1; translate: 0 0; }
 
-/* scroll-driven: titles glide in from the right as they rise, and the index
-   figure drifts the other way (each reads its own progress, so a scroll frame
-   restyles only these few elements) */
-@media (min-width: 48rem) {
-  html.motion .sgrid > .sgrid__head > .section-head__title[data-fx]:where(:not(.book *)) { translate: calc((1 - var(--fx-in, 1)) * 2.4vw) 0; }
-  html.motion .sgrid > .sgrid__head > .eyebrow--n[data-fx]:where(:not(.book *)) { translate: 0 calc((1 - var(--fx-in, 1)) * 2.2rem); }
-}
+/* titles and their labels never move with the scroll: a title always starts on
+   the same left edge as its label and its words */
 
 /* reading text wipes in from the top, line after line */
 html.motion .sgrid__statement.areveal:where(:not(.book *)), html.motion .sgrid__statement.reveal:where(:not(.book *)) {
@@ -237,9 +232,6 @@ html.motion .hb__row:where(:not(.book *)) { transition: opacity 0.3s; }
 @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
 html.motion .cb__plot.is-in .cb__bar--big rect:where(:not(.book *)) { animation: breathe 3.4s ease-in-out 1.6s infinite; }
 html.motion .evc__plot.is-in .evc__bar.is-acc:where(:not(.book *)) { animation: breathe 3.4s ease-in-out 1.6s infinite; }
-
-/* the fieldnote's opening mark swings in */
-html.motion .fieldnote__quote[data-fx]:where(:not(.book *)) { translate: calc((1 - min(1, var(--fx-in, 1) * 3)) * -1.5vw) 0; }
 
 /* the year cards and the chapter index deal themselves out */
 html.motion .ycards.areveal:where(:not(.book *)) { opacity: 1; transform: none; }

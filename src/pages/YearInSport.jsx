@@ -22,7 +22,8 @@ import { useTable } from '../context/DataContext.jsx'
 import { useSectionPaging } from '../lib/sections.js'
 import { computeYearStats, YEAR_THEME, YEAR_REPORT } from '../lib/yearStats.js'
 import { buildYearReport } from '../lib/yearReport.js'
-import { yearChapters } from '../lib/yearChapters.jsx'
+import { yearChapters, segmentsCh } from '../lib/yearChapters.jsx'
+import { keepUnits } from '../lib/typeset.js'
 import { soFar } from '../lib/streakTarget.js'
 import { buildUluguru } from '../lib/mountains.js'
 import { fmtInt, toNum } from '../lib/format.js'
@@ -38,6 +39,9 @@ const word = (n) => WORD[n] || String(n)
 const cap = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t)
 const chg = (cur, prv) => (prv > 0 ? (cur - prv) / prv : null)
 const chgTxt = (c) => (c == null ? '' : c >= 2 ? `${Math.round(1 + c)} times as much` : c >= 0 ? `up ${pc(c)}%` : `down ${pc(-c)}%`)
+
+// the two round charts of a year share one size, so they sit as a matched pair
+const RING = 420
 
 export default function YearInSport({ year: bookYear } = {}) {
   const book = useBook()
@@ -168,7 +172,7 @@ export default function YearInSport({ year: bookYear } = {}) {
       if (!g || g.country !== 'Tanzania' || !g.region) continue
       const o = (m[g.region] = m[g.region] || { region: g.region, n: 0, elev: 0 })
       o.n += 1
-      if (FOOTS.has(a.sport_type)) o.elev += toNum(a.elevation_gain_m) || 0
+      if (FOOTS.has(a.sport_type)) { o.elev += toNum(a.elevation_gain_m) || 0; o.km = (o.km || 0) + (toNum(a.distance_km) || 0) }
     }
     return Object.values(m)
   })()
@@ -181,7 +185,7 @@ export default function YearInSport({ year: bookYear } = {}) {
   const num = () => ++secN
   const NOTE = YEAR_NOTES[Y] || {}
   const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, heat: heatRows, gear: gearRows })
-  const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, more, children }) => {
+  const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, side, more, children }) => {
     const o = NOTE[id.replace(/^ys-/, '')] || {}
     const title = o.t || title0, text = (Array.isArray(o.p) ? o.p : null) || text0 || []
     return (
@@ -190,9 +194,10 @@ export default function YearInSport({ year: bookYear } = {}) {
       <section className="sgrid yset" aria-labelledby={idp(id)}>
         <p className="yset__k">{n} · {k}</p>
         <h2 id={idp(id)} className="yset__t">{title}</h2>
-        <div className={`yset__grid${wide ? ' yset__grid--wide' : ''}`}>
+        <div className={`yset__grid${side ? ' yset__grid--side' : wide ? ' yset__grid--wide' : ''}`}>
           <div className="yset__words">
-            {text.filter(Boolean).map((t, i) => <p key={i} className="yset__p">{t}</p>)}
+            {/* a section's words read as one short story: one paragraph, unless a part is not plain text */}
+            {(text.filter(Boolean).every((t) => typeof t === 'string') ? [text.filter(Boolean).join(' ')] : text.filter(Boolean)).map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}
             {facts && facts.filter(Boolean).length ? (
               <dl className="yset__facts">
                 {facts.filter(Boolean).map((f) => <div key={f.l} className={f.hot ? 'is-hot' : ''}><dt>{f.l}</dt><dd>{f.v}</dd></div>)}
@@ -278,7 +283,7 @@ export default function YearInSport({ year: bookYear } = {}) {
 
         {/* ===== the year's own chapters ===== */}
         {CH.chapters.map((ch) => (
-          <Sec key={ch.id} n={num()} id={`ys-c-${ch.id}`} k={ch.k} title={ch.t} text={ch.p} facts={ch.facts} cap={ch.cap} wide={ch.wide} more={ch.more}>
+          <Sec key={ch.id} n={num()} id={`ys-c-${ch.id}`} k={ch.k} title={ch.t} text={ch.p} facts={ch.facts} cap={ch.cap} wide={ch.wide} side={ch.side} more={ch.more}>
             {ch.node}
           </Sec>
         ))}
@@ -302,6 +307,15 @@ export default function YearInSport({ year: bookYear } = {}) {
               return `My longest gap was ${n0(g.len)} days${span}.`
             })() : '',
           ].filter(Boolean)
+          // the surest day of the week and the days with two outings or more
+          const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+          const perDay = {}
+          yearActs.forEach((a) => { const d = (a.date || '').slice(0, 10); perDay[d] = (perDay[d] || 0) + 1 })
+          const wdN = WD.map(() => 0)
+          Object.keys(perDay).forEach((d) => { wdN[new Date(Date.parse(d + 'T00:00:00Z')).getUTCDay()] += 1 })
+          const surest = WD[wdN.indexOf(Math.max(...wdN))]
+          const dbl = Object.values(perDay).filter((n) => n >= 2).length
+          if (s.n >= 30 && !(oh.p || []).join(' ').includes('surest')) dayText.push(`${surest} was my surest day of the week${dbl ? `, and ${n0(dbl)} ${dbl === 1 ? 'day' : 'days'} had two outings or more` : ''}.`)
           const hourText = [
             ...(oh.p || []),
             `${pc(pm >= am ? pm : am)}% of my outings began ${pm >= am ? 'between 4 and 9 in the evening' : 'before 10 in the morning'}, and ${pc(pm >= am ? am : pm)}% ${pm >= am ? 'before 10 in the morning' : 'between 4 and 9 in the evening'}.`,
@@ -315,11 +329,11 @@ export default function YearInSport({ year: bookYear } = {}) {
                 <div className="ydh__cols">
                   <div>
                     <p className="ydh__h">The days</p>
-                    {dayText.map((t, i) => <p key={i} className="yset__p">{t}</p>)}
+                    <p className="yset__p">{keepUnits(dayText.filter(Boolean).join(' '))}</p>
                   </div>
                   <div>
                     <p className="ydh__h">The hours</p>
-                    {hourText.map((t, i) => <p key={i} className="yset__p">{t}</p>)}
+                    <p className="yset__p">{keepUnits(hourText.filter(Boolean).join(' '))}</p>
                   </div>
                 </div>
                 <dl className="yset__facts ydh__facts">
@@ -330,13 +344,13 @@ export default function YearInSport({ year: bookYear } = {}) {
                 <div className="yis-pair ydh__figs">
                   <figure>
                     <figcaption>Every day of the year</figcaption>
-                    <YearRing year={Y} acts={yearActs} startISO={r.startISO} endISO={r.endISO} streak={{ len: s.streakLen, startISO: s.streakStartISO, endISO: s.streakEndISO }}
+                    <YearRing year={Y} acts={yearActs} startISO={r.startISO} endISO={r.endISO} streak={{ len: s.streakLen, startISO: s.streakStartISO, endISO: s.streakEndISO }} max={RING}
                       aria={`Every day of ${Y} as a ring: ${n0(s.activeDays)} days with an outing out of ${n0(span)}, the longest run ${n0(s.streakLen)} days.`} />
                     <p className="yset__cap">A longer spoke is a bigger day. The dark arc is my longest run of days in a row.</p>
                   </figure>
                   <figure>
                     <figcaption>The hour each outing began</figcaption>
-                    <RadialHours counts={s.hours24} unit="activities" max={520} />
+                    <RadialHours counts={s.hours24} unit="activities" max={RING} />
                     <p className="yset__cap">Midnight is at the top and noon at the bottom. A longer spoke is a busier hour.</p>
                   </figure>
                 </div>
@@ -350,6 +364,7 @@ export default function YearInSport({ year: bookYear } = {}) {
             title={(NOTE.where && NOTE.where.t) || ((r.countries.find((c) => c.country === 'Tanzania')?.activities || 0) / Math.max(1, r.located) > 0.8 ? 'Mostly at home.' : 'Across the border.')}
             text={[
               `${NOTE.where && NOTE.where.p ? NOTE.where.p : (() => { const away = r.countries.filter((c) => c.country !== 'Tanzania' && isNamedCountry(c.country)).map((c) => c.country); return away.length ? `Besides Tanzania, I went out in ${away.length > 1 ? `${away.slice(0, -1).join(', ')} and ${away[away.length - 1]}` : away[0]}${othersN ? `, plus ${word(othersN)} ${othersN === 1 ? 'outing' : 'outings'} I count as others` : ''}.` : othersN ? `All but ${word(othersN)} were in Tanzania.` : 'All of them were in Tanzania.' })()}${climbTop && busyTop && climbTop.region !== busyTop.region ? ` I went out most in ${busyTop.region}, and climbed most in ${climbTop.region}.` : climbTop ? ` ${climbTop.region} had the most outings and the most climbing.` : ''}`,
+              busyTop && climbTop ? `${tzRows.length >= 3 ? ` Between them, the top three regions held ${pc(tzRows.slice().sort((a, b) => b.n - a.n).slice(0, 3).reduce((t, x) => t + x.n, 0) / tzN)}% of my outings in Tanzania, and the rest came from trips.` : ''}` : '',
               book && !(NOTE.where && NOTE.where.p) ? (newRegs.length ? `${newRegs.length === 1 ? 'One region was' : `${cap(word(newRegs.length))} regions were`} new to my log this year: ${newRegs.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'No region of Tanzania was new to my log this year.') : '',
             ]}
             facts={[
@@ -357,6 +372,8 @@ export default function YearInSport({ year: bookYear } = {}) {
               { l: r.regionCount === 1 ? 'region of Tanzania' : 'regions of Tanzania', v: n0(r.regionCount), hot: true },
               busyTop ? { l: `of the outings in Tanzania were in ${busyTop.region}`, v: `${pc(busyTop.n / tzN)}%` } : null,
               abroadN ? { l: 'outings outside Tanzania', v: n0(abroadN) } : null,
+              busyTop ? { l: `km on foot in ${busyTop.region}`, v: n0(busyTop.km || 0) } : null,
+              climbTop ? { l: `m climbed in ${climbTop.region}`, v: n0(climbTop.elev) } : null,
             ]}
             cap={`The darker a region, the bigger its share.${noGps ? ` ${n0(noGps)} outings had no place on the map, mostly indoors.` : ''}`}>
             <div className="yis-pair">
@@ -371,11 +388,18 @@ export default function YearInSport({ year: bookYear } = {}) {
             title={firsts.length ? `My best year for ${firsts[0].noun}.` : `${cap(ORD[rankKm - 1])} of ${years.length} for distance.`}
             text={[
               bestKmYear && bestKmYear.year !== Y ? `My best year for distance is still ${bestKmYear.year}, and this one reached ${pc(s.footKm / bestKmYear.footKm)}% of it.` : 'No other year has covered more distance on foot.',
+              firsts.length > 1 ? `It is also my best year for ${firsts.slice(1).map((f) => f.noun).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : '',
+              'Each row puts the eight years on one line, from the least on the left to the most on the right.',
             ]}
-            cap="The orange dot is this year.">
+            cap="The orange dot is this year. The small rings are my other years.">
             <RankBoard rows={rankRows} year={Y} partial={false} aria={`${Y} against the other years: ${rankRows.map((rw) => `${rw.label} ${rw.fmt(rw.values.find((v) => v.y === Y).v)}`).join(', ')}.`} />
           </Sec>
         ) : null}
+
+        {/* the records on Strava segments: which days and which region broke the most */}
+        {(() => { const sc = segmentsCh({ Y, acts: yearActs, geo: geoByKey }); return sc ? (
+          <Sec n={num()} id="ys-segments" k={sc.k} title={sc.t} text={sc.p} facts={sc.facts} cap={sc.cap}>{sc.node}</Sec>
+        ) : null })()}
 
         {book && (<>
         <hr className="rule rule--faint" />

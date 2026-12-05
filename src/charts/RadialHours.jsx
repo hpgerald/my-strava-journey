@@ -63,8 +63,8 @@ export default function RadialHours({ counts, unit = 'activities', max: maxSize 
   const ticks = [[0, '12a'], [3, '3a'], [6, '6a'], [9, '9a'], [12, '12p'], [15, '3p'], [18, '6p'], [21, '9p']]
 
   return (
-    <div ref={ref} style={{ position: 'relative' }}>
-      <svg width="100%" height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Activities by hour of day" style={{ display: 'block', touchAction: 'none' }}>
+    <div ref={ref} style={{ position: 'relative', width: '100%' }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Activities by hour of day" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', touchAction: 'none' }}>
         <circle cx={cx} cy={cy} r={rInner} fill="none" stroke="var(--rule-faint)" strokeWidth="1" />
         <circle cx={cx} cy={cy} r={rOuter} fill="none" stroke="var(--rule-faint)" strokeWidth="1" />
         {spokes.map((s) =>

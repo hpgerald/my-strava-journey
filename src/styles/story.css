@@ -339,13 +339,14 @@ a.slesson__t:focus-visible { outline: 2px solid var(--accent); outline-offset: 4
   .sgrid:not(.book .sgrid):not(.ev-board):not(.yset) .odds__title { margin-bottom: 0; padding-top: 0.35rem; }
 }
 /* a finding with no numbers beside it: the title runs across the page on one
-   line, and its words run the full width under it */
+   line, and its words run the full width under it in two balanced columns that
+   end on one line */
 @media (min-width: 64rem) {
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head { display: contents; }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head > .eyebrow { grid-column: 1 / -1; grid-row: 1; }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head > :not(.eyebrow) { grid-column: 1 / -1; grid-row: 2; }
-  .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__lead > .sgrid__statement, .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__statement { grid-column: 1 / -1; grid-row: 3; margin-top: var(--r3); max-width: none; }
+  .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__lead > .sgrid__statement, .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__statement { grid-column: 1 / -1; grid-row: 3; margin-top: var(--r3); max-width: none; columns: 2; column-gap: calc(var(--grid-gap) * 1.618); orphans: 2; widows: 2; }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > :not(.sgrid__head):not(.sgrid__lead):not(.sgrid__statement) { grid-column: 1 / -1; }
 }
 /* a finding with numbers beside its words: the numbers' last row sits level
@@ -470,4 +471,15 @@ a.slesson__t:focus-visible { outline: 2px solid var(--accent); outline-offset: 4
   .aday__grid > div { display: flex; flex-direction: column; min-width: 0; }
   .aday__grid > div > .aday__links { margin-top: auto; padding-top: var(--sp-4); }
   .aday__grid > div > .aday__years { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+}
+
+/* a finding whose words and numbers would end far apart side by side: the words
+   across the full width in two balanced columns, the numbers in one row under
+   them (src/lib/levelColumns.js decides) */
+@media (min-width: 64rem) {
+  .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .sgrid__statement, .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .sgrid__lead > .sgrid__statement { grid-column: 1 / -1; grid-row: auto; columns: 2; column-gap: calc(var(--grid-gap) * 1.618); orphans: 2; widows: 2; }
+  .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .odds, .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .sgrid__lead > .odds { grid-column: 1 / -1; grid-row: auto; margin-top: var(--r3); padding: var(--r3) 0 0; border-left: 0; border-top: 1px solid var(--rule-faint); }
+  .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) .odds__row { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .odds > .odds__row:last-child, .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .sgrid__lead > .odds > .odds__row:last-child { margin-top: 0; }
+  .sgrid.lv-measure > .sgrid__statement, .sgrid.lv-measure > .sgrid__lead > .sgrid__statement, .sgrid.lv-measure > .odds, .sgrid.lv-measure > .sgrid__lead > .odds { align-self: start !important; }
 }

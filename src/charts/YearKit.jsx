@@ -178,7 +178,8 @@ export function Ladder({ steps, aria }) {
 // props: acts, fromISO, toISO, colorBy 'sport' | 'country' | 'time', geoByKey,
 //   streak { fromISO, toISO, label }, aria
 const TIME_RAMP = ['#ffe0d1', '#ffb38f', '#fc4c02', '#b23400']
-export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, streak, aria }) {
+// upTo: the last day with data; the days after it are drawn as empty squares to come
+export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, streak, aria, upTo }) {
   const [ref, width] = useWidth(720)
   const W = Math.max(280, width), narrow = W < 560
   const byDay = byDayOf(acts.filter((a) => { const d = (a.date || '').slice(0, 10); return d >= fromISO && d <= toISO }), geoByKey)
@@ -216,7 +217,8 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
         if (d < fromISO || d > toISO) continue
         const o = byDay.get(d)
         const cy = oy + 18 + dw * (cell + gap)
-        out.push(o ? <rect key={d} x={cx} y={cy} width={cell} height={cell} fill={fill(o)} /> : <rect key={d} x={cx + 0.5} y={cy + 0.5} width={cell - 1} height={cell - 1} className="ycal__zero" />)
+        if (upTo && d > upTo) out.push(<rect key={d} x={cx + 0.5} y={cy + 0.5} width={cell - 1} height={cell - 1} className="ycal__todo" />)
+        else out.push(o ? <rect key={d} x={cx} y={cy} width={cell} height={cell} fill={fill(o)} /> : <rect key={d} x={cx + 0.5} y={cy + 0.5} width={cell - 1} height={cell - 1} className="ycal__zero" />)
         if (d.slice(8) === '01' || (w === b0 && dw === 0 && d >= fromISO) || d === fromISO) {
           if (cx - lastM >= 30) { out.push(<text key={'m' + d} x={cx} y={oy + 12} className="ycal__m">{MON[parseInt(d.slice(5, 7), 10) - 1]}</text>); lastM = cx }
         }
@@ -240,7 +242,7 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
   return (
     <div ref={ref} className="ycal">
       <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} style={{ display: 'block' }}><g transform={`translate(${ox} 0)`}>{out}</g></svg>
-      <p className="yset__key" style={ox ? { paddingLeft: ox } : undefined}>{keys.map((k) => <span key={k.k}><i style={{ background: k.fill }} />{k.label}</span>)}<span><i className="is-box" />nothing</span></p>
+      <p className="yset__key" style={ox ? { paddingLeft: ox } : undefined}>{keys.map((k) => <span key={k.k}><i style={{ background: k.fill }} />{k.label}</span>)}<span><i className="is-box" />nothing</span>{upTo && upTo < toISO ? <span><i className="is-todo" />still to come</span> : null}</p>
     </div>
   )
 }
@@ -499,7 +501,7 @@ export function RaceStrip({ races, year, aria }) {
           </g>
         ))}
       </svg>
-      <ol className="yrace__list">
+      <ol className="yrace__list" style={{ '--rows': Math.ceil(races.length / 3) }}>
         {races.map((r, i) => (
           <li key={r.date}>
             <span className="yrace__i">{i + 1}</span>
