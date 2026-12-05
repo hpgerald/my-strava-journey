@@ -26,7 +26,7 @@ export const RACES = [
   { date: '2026-02-14', name: 'Kalambo Falls festival race', sport: 'TrailRun' },
   { date: '2026-03-22', name: 'Kilimanjaro Half Marathon', sport: 'Run' },
   { date: '2026-04-15', name: "Pope's Africa Marathon", sport: 'Run', virtual: true },
-  { date: '2026-05-09', name: 'A virtual half marathon', sport: 'Run', virtual: true },
+  { date: '2026-05-09', name: 'RBC Brooklyn Half', sport: 'Run', virtual: true },
   { date: '2026-07-12', name: 'Hanang Adventure Race', sport: 'TrailRun' },
   { date: '2026-08-29', name: 'Dar Night Run', sport: 'Run' },
 ]

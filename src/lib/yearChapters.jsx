@@ -775,7 +775,7 @@ const RACE_NOTE = {
       return [
         k ? 'The year of racing began on the trails, with the Kalambo Falls festival race in Rukwa in February, 15 km and 2 km more as a cool-down.' : '',
         h ? `In March came the Kilimanjaro Half, my quickest edition so far, in ${hmin(h.min)}.` : '',
-        `A virtual race lets me race wherever I am. In April I ran the Pope's Africa Marathon 10 km on my own route in Dar es Salaam${b ? ', and in May a virtual half marathon in Dodoma' : ''}.`,
+        `A virtual race lets me race wherever I am. In April I ran the Pope's Africa Marathon 10 km on my own route in Dar es Salaam${b ? ', and in May the RBC Brooklyn Half, a New York race I ran on my own route in Dodoma' : ''}.`,
         hn ? `In July I went back to Mount Hanang for its adventure race, ${k1(hn.km)} km and ${n0(hn.elev)} m up.` : '',
         a ? `The last race of the year${ctxLast(ctx.all) < '2026-12-31' ? ' so far' : ''} was the Dar Night Run, with ${n0(a.prs)} PRs, the day after my 2,000th activity on Strava.` : '',
       ].filter(Boolean).join(' ')
@@ -868,14 +868,11 @@ function weatherCh(ctx) {
   const hot30 = w.filter((r) => Number(r.tmax_c) >= 30).length
   return {
     id: 'weather', k: 'The weather', t: `Rain on ${pc(nWet / w.length)}% of my days outside.`,
-    p: [(!running && WEATHER_NOTE[Y]) || `The hottest day I went out came in ${MONF[parseInt(hot.date.slice(5, 7), 10) - 1]}, in ${hot.place}, and the wettest in ${MONF[parseInt(wet.date.slice(5, 7), 10) - 1]}, in ${wet.place}${longRun && d10(longRun) === wet.date ? ', the day of my long run' : ''}.`, `${MONF[wetMo - 1]} was the wettest month for my days outside, with rain on ${n0(wm[wetMo].wet)} of them. Rain did not keep me in.${(() => { const byP = {}; w.forEach((r) => { byP[r.place] = byP[r.place] || { n: 0, wet: 0, t: 0 }; byP[r.place].n += 1; byP[r.place].t += Number(r.tmax_c); if (Number(r.rain_mm) >= 1) byP[r.place].wet += 1 }); const ps = Object.entries(byP).filter(([, v]) => v.n >= 15).sort((a, b) => b[1].n - a[1].n); if (ps.length < 2) return ''; const hotP = ps.slice().sort((a, b) => b[1].t / b[1].n - a[1].t / a[1].n)[0]; return hotP[0] === ps[0][0] ? ` Most of my days outside were in ${ps[0][0]}, ${n0(ps[0][1].n)} of them, and it was also the hottest of my usual places, about ${n0(hotP[1].t / hotP[1].n)}°C at the middle of the day.` : ` Most of my days outside were in ${ps[0][0]}, ${n0(ps[0][1].n)} of them, and ${hotP[0]} was the hottest of my usual places, about ${n0(hotP[1].t / hotP[1].n)}°C at the middle of the day.` })()}`],
-    facts: [{ l: 'days outside on foot', v: n0(w.length), hot: true }, { l: 'of them with 1 mm of rain or more', v: n0(nWet) }, { l: 'days outside at 30°C or more', v: n0(hot30) }],
-    cap: 'The weather at the middle of each region, from the Open-Meteo archive.',
+    p: [(!running && WEATHER_NOTE[Y]) || `The hottest day I went out came in ${MONF[parseInt(hot.date.slice(5, 7), 10) - 1]}, in ${hot.place}, and the wettest in ${MONF[parseInt(wet.date.slice(5, 7), 10) - 1]}, in ${wet.place}${longRun && d10(longRun) === wet.date ? ', the day of my long run' : ''}.`, `${MONF[wetMo - 1]} was the wettest month for my days outside, and rain did not keep me in.${(() => { const byP = {}; w.forEach((r) => { byP[r.place] = byP[r.place] || { n: 0, wet: 0, t: 0 }; byP[r.place].n += 1; byP[r.place].t += Number(r.tmax_c); if (Number(r.rain_mm) >= 1) byP[r.place].wet += 1 }); const ps = Object.entries(byP).filter(([, v]) => v.n >= 15).sort((a, b) => b[1].n - a[1].n); if (ps.length < 2) return ''; const hotP = ps.slice().sort((a, b) => b[1].t / b[1].n - a[1].t / a[1].n)[0]; return hotP[0] === ps[0][0] ? ` Most of my days outside were in ${ps[0][0]}, ${n0(ps[0][1].n)} of them, and it was also the hottest of my usual places, about ${n0(hotP[1].t / hotP[1].n)}°C at the middle of the day.` : ` Most of my days outside were in ${ps[0][0]}, ${n0(ps[0][1].n)} of them, and ${hotP[0]} was the hottest of my usual places, about ${n0(hotP[1].t / hotP[1].n)}°C at the middle of the day.` })()}`],
+    facts: [{ l: 'days outside on foot', v: n0(w.length), hot: true }, { l: 'of them with 1 mm of rain or more', v: n0(nWet) }, { l: 'days outside at 30°C or more', v: n0(hot30) }, { l: '°C, the hottest day out', v: Number(hot.tmax_c).toFixed(1) }, { l: 'mm of rain, the wettest day out', v: n0(Number(wet.rain_mm)) }],
     more: more('/where', 'The rain, on Where →'),
-    node: <SlopeCards flat items={[
-      { iso: hot.date, title: 'The hottest day out', v: Number(hot.tmax_c).toFixed(1), u: '°C', note: hot.place, hot: true },
-      { iso: wet.date, title: 'The wettest day out', v: n0(Number(wet.rain_mm)), u: 'mm of rain', note: wet.place },
-    ]} aria={`The weather of my days outside in ${Y}: the hottest ${Number(hot.tmax_c).toFixed(1)} °C, the wettest ${n0(Number(wet.rain_mm))} mm of rain.`} />,
+    cap: 'Each bar is a month of days outside, the orange part the days with rain. The weather is from the Open-Meteo archive.',
+    node: <KitBars items={Array.from({ length: 12 }, (_, m) => wm[m + 1] || { n: 0, wet: 0 }).map((x, m) => ({ label: MON[m], value: x.n, parts: [{ v: x.wet, tone: 'big' }, { v: x.n - x.wet, tone: 'quiet' }], display: m + 1 === wetMo ? `${n0(x.wet)} wet` : '' }))} ticks={[0, 10, 20, 30]} yCap="days outside" keys={[{ tone: 'big', label: 'with rain' }, { tone: 'quiet', label: 'dry' }]} aria={`Days outside on foot each month of ${Y}, and how many had rain.`} />,
   }
 }
 
@@ -883,7 +880,7 @@ function weatherCh(ctx) {
 // Copernicus, 14 January 2026: https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record
 const WORLD = { year: 2025, c: 1.47 }
 const HEAT_NOTE = {
-  2026: 'The year felt hotter as the months went by. It started on Kilimanjaro and in Dodoma, where my days were cooler, and most of the second half was in Dar es Salaam, which heats up from September.',
+  2026: 'The year felt hotter as the months went by. Most of that was the season and the move to Dar es Salaam, which heats up from September.',
 }
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 const listOf = (xs) => xs.join(', ').replace(/, ([^,]*)$/, ' and $1')
@@ -924,20 +921,18 @@ function heatCh(ctx) {
   // the answer to the question: hotter, or the season
   const t = warm.length <= cool.length ? 'Mostly the season.' : `${WORDS[warm.length] || warm.length} months hotter than usual.`
   const normal = months.length - warm.length - cool.length
-  const parts = []
-  if (warm.length) parts.push(`${listOf(warm.map((x) => MONF[x.mo - 1]))} ${warm.length === 1 ? 'was' : 'were'} hotter by half a degree or more`)
-  // after the first, each part drops its verb: "..., February and March cooler and the other five close to it"
-  const be = (n) => (parts.length ? '' : n === 1 ? ' was' : ' were')
-  if (cool.length) parts.push(`${listOf(cool.map((x) => MONF[x.mo - 1]))}${be(cool.length)} cooler`)
-  if (normal) parts.push(`the other ${WORDS[normal].toLowerCase()}${be(normal)} close to it`)
-  let p2 = `Held against the usual for the same place and month in my other years, ${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' and ' : ''}${parts[parts.length - 1]}.`
+  let p2 = 'Held against my usual for the same place and month, most months were close to it.'
   if (warm.length && record) p2 += ` In ${place}, ${MONF[hottest.mo - 1]} was the hottest in my record.`
-  const p3 = 'Everyone is watching the 1.5°C limit of the Paris Agreement. It is counted from the years 1850 to 1900. My usual is my own other years, so the two numbers do not measure the same thing.'
+  const p3 = 'The 1.5°C limit of the Paris Agreement counts from 1850 to 1900, so the world figure and mine do not measure the same thing.'
+  const coolest = months.reduce((b, x) => (x.v < b.v ? x : b), months[0])
   return {
     id: 'heat', k: 'Heat', t,
     p: [HEAT_NOTE[Y], p2, p3].filter(Boolean),
     facts: [
-      { l: '°C above my usual, the hottest month', v: `+${hottest.v.toFixed(1)}`, hot: true },
+      { l: `°C above my usual, ${MONF[hottest.mo - 1]}`, v: `+${hottest.v.toFixed(1)}`, hot: true },
+      { l: `°C below my usual, ${MONF[coolest.mo - 1]}`, v: `\u2212${Math.abs(coolest.v).toFixed(1)}` },
+      { l: 'months hotter by half a degree or more', v: n0(warm.length) },
+      { l: 'months cooler by half a degree or more', v: n0(cool.length) },
       { l: `°C, the world in ${WORLD.year}, above 1850 to 1900`, v: WORLD.c.toFixed(2) },
     ],
     cap: 'Above the line, a month hotter than my usual. Below it, cooler. The world figure is from Copernicus.',
@@ -979,12 +974,16 @@ function cheerCh(ctx) {
   // the rest of the year: kudos an outing, and how they moved between the halves of the year
   const per = (xs) => (xs.length ? xs.reduce((t, a) => t + kd(a), 0) / xs.length : 0)
   const h1 = per(foot.filter((a) => d10(a).slice(5, 7) <= '06')), h2 = per(foot.filter((a) => d10(a).slice(5, 7) > '06'))
-  if (s.kudos >= 50) p = [...p, `Across the year, an outing on foot drew about ${n0(per(foot))} kudos${h1 && h2 && Math.abs(h1 - h2) / Math.max(h1, h2) >= 0.15 ? `, more in the first half of the year than in the second, ${n0(h1)} against ${n0(h2)}` : ''}. Kudos come from the friends who follow me on Strava, and I give them back on their outings almost every day.`]
+  if (s.kudos >= 50) p = [...p, `Kudos come from the friends who follow me on Strava, and I give them back on their outings almost every day.${h1 && h2 && Math.abs(h1 - h2) / Math.max(h1, h2) >= 0.15 ? ` The cheers were ${h1 > h2 ? 'warmer in the first half of the year than in the second' : 'warmer in the second half of the year than in the first'}.` : ''}`]
   return {
     id: 'cheer', k: 'Kudos', t, p,
     facts: s.kudos >= 50 ? [
       { l: 'kudos in the year', v: n0(s.kudos), hot: true },
+      { l: 'kudos an outing on foot', v: n0(per(foot)) },
+      { l: 'an outing, January to June', v: n0(h1) },
+      { l: 'an outing, July to December', v: n0(h2) },
       { l: 'outings on foot with 50 kudos or more', v: n0(foot.filter((a) => kd(a) >= 50).length) },
+      { l: 'outings on foot with a kudo', v: n0(foot.filter((a) => kd(a) > 0).length) },
     ] : undefined,
     cap: 'One dot is one outing on foot, higher for more kudos. The orange one is the most cheered.', wide: true,
     node: <KudosDots acts={acts} year={Y} aria={`Kudos on each outing on foot in ${Y}, the most on ${dayLabel(d10(top))}: ${n0(kd(top))}.`} />,
@@ -1008,6 +1007,8 @@ export function segmentsCh(ctx) {
   const raceOn = (a) => races.find((r) => r.date === d10(a) && r.sport === a.sport_type)
   const best = ok.filter((a) => pr(a) > 0).sort((p, q) => pr(q) - pr(p) || ach(q) - ach(p)).slice(0, 5)
   const NAME = { Run: 'A run', Walk: 'A walk', TrailRun: 'A trail run', Hike: 'A hike' }
+  // the names I gave the outings that are not races
+  const CALLED = { '2026-04-02': 'The Artemis II run', '2026-04-19': 'The long run to Mbweni' }
   const raceDays = best.filter(raceOn).map((a) => raceOn(a).name.replace(/ Marathon$/, ''))
   const sp = (t) => ok.filter((a) => a.sport_type === t).reduce((x, a) => x + pr(a), 0)
   return {
@@ -1019,7 +1020,7 @@ export function segmentsCh(ctx) {
       { l: 'PRs on runs', v: n0(sp('Run') + sp('TrailRun')) },
       { l: 'PRs on walks', v: n0(sp('Walk')) },
     ],
-    cap: 'The five outings with the most PRs, the bar as long as its PRs.',
-    node: <HBars rows={best.map((a, i) => ({ key: i === 0 ? 'ink' : 'quiet', label: raceOn(a) ? raceOn(a).name : NAME[a.sport_type] || 'An outing', value: pr(a), display: `${n0(pr(a))} PRs`, sub: `${dayLabel(d10(a))} · ${k1(kmOf(a))} km` }))} aria={`The outings of ${Y} with the most PRs: ${best.map((a) => `${dayLabel(d10(a))}, ${pr(a)} PRs`).join('; ')}.`} />,
+    cap: 'The five outings with the most PRs. The race days are in orange.',
+    node: <HBars rows={best.map((a) => ({ key: raceOn(a) ? 'accent' : 'quiet', label: raceOn(a) ? raceOn(a).name.replace(/ Marathon$/, '') : CALLED[d10(a)] || NAME[a.sport_type] || 'An outing', value: pr(a), display: `${n0(pr(a))} PRs`, sub: `${dayLabel(d10(a))} · ${k1(kmOf(a))} km` }))} aria={`The outings of ${Y} with the most PRs: ${best.map((a) => `${dayLabel(d10(a))}, ${pr(a)} PRs`).join('; ')}.`} />,
   }
 }

@@ -355,10 +355,10 @@ export default function YearInSport({ year: bookYear } = {}) {
           Object.keys(perDay).forEach((d) => { wdN[new Date(Date.parse(d + 'T00:00:00Z')).getUTCDay()] += 1 })
           const surest = WD[wdN.indexOf(Math.max(...wdN))]
           const dbl = Object.values(perDay).filter((n) => n >= 2).length
-          if (s.n >= 30 && !(oh.p || []).join(' ').includes('surest')) dayText.push(`${surest} was my surest day of the week${dbl ? `, and ${n0(dbl)} ${dbl === 1 ? 'day' : 'days'} had two outings or more` : ''}.`)
+          if (s.n >= 30 && !(oh.p || []).join(' ').includes('surest')) dayText.push(`${surest} was my surest day of the week.`)
           const hourText = [
             ...(oh.p || []),
-            `${pc(pm >= am ? pm : am)}% of my outings began ${pm >= am ? 'between 4 and 9 in the evening' : 'before 10 in the morning'}, and ${pc(pm >= am ? am : pm)}% ${pm >= am ? 'before 10 in the morning' : 'between 4 and 9 in the evening'}.`,
+            (oh.p || []).length ? '' : `${pm >= am ? 'After work, in the evening,' : 'The morning, before the day began,'} was my time.`,
           ]
           return (
             <>
@@ -376,10 +376,14 @@ export default function YearInSport({ year: bookYear } = {}) {
                     <p className="yset__p">{keepUnits(hourText.filter(Boolean).join(' '))}</p>
                   </div>
                 </div>
+                {/* three numbers under the days, three under the hours */}
                 <dl className="yset__facts ydh__facts">
                   <div className="is-hot"><dt>{s.streakGoing ? 'days in a row, still going' : 'days in a row, the longest run'}</dt><dd>{n0(s.streakLen)}</dd></div>
-                  <div><dt>zero days</dt><dd>{n0(r.restDays)}</dd></div>
+                  {r.restDays === 0 ? <div><dt>days out</dt><dd>{n0(s.activeDays)}</dd></div> : <div><dt>zero days</dt><dd>{n0(r.restDays)}</dd></div>}
+                  <div><dt>days with two outings or more</dt><dd>{n0(dbl)}</dd></div>
                   <div><dt>the busiest hour</dt><dd>{fmtH(peak)}</dd></div>
+                  <div><dt>of outings began 4 to 9 pm</dt><dd>{pc(pm)}%</dd></div>
+                  <div><dt>began before 10 am</dt><dd>{pc(am)}%</dd></div>
                 </dl>
                 <div className="yis-pair ydh__figs">
                   <figure>
