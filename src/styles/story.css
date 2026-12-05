@@ -338,16 +338,21 @@ a.slesson__t:focus-visible { outline: 2px solid var(--accent); outline-offset: 4
   .sgrid:not(.book .sgrid):not(.ev-board):not(.yset) > .sgrid__lead > .odds { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--r2); }
   .sgrid:not(.book .sgrid):not(.ev-board):not(.yset) .odds__title { margin-bottom: 0; padding-top: 0.35rem; }
 }
-/* a finding with no numbers beside it puts its title in the short column and
-   its words in the long one: the words keep a reading measure and the section
-   loses a row */
+/* a finding with no numbers beside it: the title runs across the page on one
+   line, and its words take the long column under it, at a reading measure */
 @media (min-width: 64rem) {
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head { display: contents; }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head > .eyebrow { grid-column: 1 / -1; grid-row: 1; }
-  .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head > :not(.eyebrow) { grid-column: 1; grid-row: 2; }
-  .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__lead > .sgrid__statement, .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__statement { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__head > :not(.eyebrow) { grid-column: 1 / -1; grid-row: 2; }
+  .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__lead > .sgrid__statement, .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > .sgrid__statement { grid-column: 2; grid-row: 3; margin-top: 0; }
   .sgrid:has(> .sgrid__statement, > .sgrid__lead > .sgrid__statement):not(.book .sgrid):not(.ev-board):not(.yset):not(:has(> .odds, > .sgrid__lead > .odds)) > :not(.sgrid__head):not(.sgrid__lead):not(.sgrid__statement) { grid-column: 1 / -1; }
+}
+/* a finding with numbers: the title runs across the page on one line, over the
+   words and the numbers beside them */
+@media (min-width: 64rem) {
+  .sgrid:not(.book .sgrid):not(.ev-board):not(.yset):not(.sgrid--sticky):not(.sgrid--feature):has(> .odds, > .sgrid__lead > .odds) > .sgrid__head > .section-head__title { grid-column: 1 / -1; grid-row: 2; margin-top: var(--r2); }
+  .sgrid:not(.book .sgrid):not(.ev-board):not(.yset):not(.sgrid--sticky):not(.sgrid--feature):has(> .odds, > .sgrid__lead > .odds) > .sgrid__statement, .sgrid:not(.book .sgrid):not(.ev-board):not(.yset):not(.sgrid--sticky):not(.sgrid--feature):has(> .odds, > .sgrid__lead > .odds) > .sgrid__lead > .sgrid__statement, .sgrid:not(.book .sgrid):not(.ev-board):not(.yset):not(.sgrid--sticky):not(.sgrid--feature):has(> .odds, > .sgrid__lead > .odds) > .odds, .sgrid:not(.book .sgrid):not(.ev-board):not(.yset):not(.sgrid--sticky):not(.sgrid--feature):has(> .odds, > .sgrid__lead > .odds) > .sgrid__lead > .odds { grid-row: 3; }
 }
 @media (min-width: 64rem) {
   /* a number standing alone beside a statement carries more weight */
@@ -389,8 +394,9 @@ a.slesson__t:focus-visible { outline: 2px solid var(--accent); outline-offset: 4
 .voice__body p + p { margin-top: var(--r2, 1rem); }
 @media (min-width: 64rem) {
   .voice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); column-gap: calc(var(--grid-gap) * 1.618); align-items: start; }
-  .voice__body { margin-top: 0; padding-top: 2.4rem; }
-  .voice__head:where(:not(.book *)) { position: sticky; top: calc(var(--nav-h, 4rem) + 1rem); }
+  /* the title runs across the page on one line, the words under it in the long column */
+  .voice__head { grid-column: 1 / -1; }
+  .voice__body { grid-column: 2; margin-top: var(--r3, 1.618rem); padding-top: 0; }
 }
 
 /* ---- this week: the last full week, Sunday to Saturday, under the cold open ---- */

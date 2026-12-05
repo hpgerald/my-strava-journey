@@ -71,6 +71,8 @@ html[data-mtn-dark]:not(.is-scrolled) .snav:not(.is-open) .snav__btn { backgroun
 .mtn--kilimanjaro .mtn-scene__t { font-stretch: 82%; letter-spacing: -0.02em; }
 .mtn-scene__head > p:not(.mtn-scene__k) { margin: 0 0 var(--sp-4); font-family: var(--font-read); font-size: clamp(1.128rem, 1.05rem + 0.35vw, 1.272rem); line-height: var(--phi); text-wrap: pretty; }
 /* the words start level with the figure and their ledger ends level with it */
+.mtn-scene__top { min-width: 0; }
+.mtn-scene__top > .mtn-scene__t { margin-bottom: 0; }
 .mtn-scene__text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-5); min-width: 0; }
 .mtn-ledger { margin: 0; border-top: 1px solid var(--ink); }
 .mtn-ledger div { display: grid; grid-template-columns: minmax(4.6rem, auto) minmax(0, 1fr); gap: var(--sp-4); align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--rule-faint); }
@@ -95,8 +97,8 @@ html[data-mtn-dark]:not(.is-scrolled) .snav:not(.is-open) .snav__btn { backgroun
   .mtn-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); align-items: stretch; }
   .mtn-scene--text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
   .mtn-scene--text .mtn-scene__text, .mtn-scene--text .mtn-scene__head { display: contents; }
-  .mtn-scene--text .mtn-scene__k { grid-column: 1; grid-row: 1; }
-  .mtn-scene--text .mtn-scene__t { grid-column: 2; grid-row: 1; }
+  /* the title runs across both columns, on one line */
+  .mtn-scene > .mtn-scene__top { grid-column: 1 / -1; grid-row: 1; }
   /* what stands under the words of a text scene sits beside them, under the label */
   .mtn-scene--text .mtn-scene__foot { grid-column: 1; grid-row: 2 / span 2; align-self: start; min-width: 0; }
   .mtn-scene--text .mtn-scene__head > p:not(.mtn-scene__k) { grid-column: 2; font-size: clamp(1.272rem, 1.1rem + 0.6vw, 1.618rem); line-height: 1.5; }
@@ -254,11 +256,11 @@ html.motion .relief__area { opacity: 0; animation: reliefRise 1.6s var(--ease-ou
 /* wide screens: the words and the figure share the first row and end level; the
    ledger or bars under the words run across both columns as a strip of their own */
 @media (min-width: 64rem) {
-  .mtn-scene:not(.mtn-scene--text):not(.book *) { grid-template-rows: auto auto; row-gap: var(--sp-5); }
+  .mtn-scene:not(.mtn-scene--text):not(.book *) { grid-template-rows: auto auto auto; row-gap: var(--sp-5); }
   .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__text { display: contents; }
-  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__text > .mtn-scene__head { grid-column: 1; grid-row: 1; align-self: start; }
-  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__fig { grid-column: 2; grid-row: 1; }
-  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__text > .mtn-scene__foot { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__text > .mtn-scene__head { grid-column: 1; grid-row: 2; align-self: start; }
+  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__fig { grid-column: 2; grid-row: 2; }
+  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__text > .mtn-scene__foot { grid-column: 1 / -1; grid-row: 3; margin: 0; }
   .mtn-scene:not(.mtn-scene--text):not(.book *) .mtn-scene__foot > .mtn-ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: var(--grid-gap); }
   .mtn-scene:not(.mtn-scene--text):not(.book *) .mtn-scene__foot > .mtn-ledger div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; padding: 0.7rem 0; border-bottom: 0; }
 }

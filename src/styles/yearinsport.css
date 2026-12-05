@@ -284,6 +284,10 @@
 }
 .yset__k { margin: 0 0 var(--sp-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); }
 .yset__t { margin: 0; font-family: var(--font-display); font-weight: 640; font-size: clamp(1.9rem, 1.3rem + 2vw, 3.2rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.sgrid.yset { row-gap: 0; }
+.sgrid.yset > .yset__t { margin: 0 0 var(--sp-5); }
+.sgrid.yset > .yset__grid { margin-top: 0; }
+.yset__words > .yset__p:first-child { margin-top: 0; }
 .yset__p { margin: var(--sp-4) 0 0; max-width: none; font-family: var(--font-read); font-size: clamp(1.05rem, 1rem + 0.25vw, 1.236rem); line-height: 1.55; text-wrap: pretty; }
 .yset__p + .yset__p { margin-top: var(--sp-3); }
 .yset__fig { margin: 0; min-width: 0; }

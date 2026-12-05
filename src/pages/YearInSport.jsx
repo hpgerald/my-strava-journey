@@ -187,10 +187,10 @@ export default function YearInSport({ year: bookYear } = {}) {
     <>
       <hr className="rule rule--faint" />
       <section className="sgrid yset" aria-labelledby={idp(id)}>
+        <p className="yset__k">{n} · {k}</p>
+        <h2 id={idp(id)} className="yset__t">{title}</h2>
         <div className={`yset__grid${wide ? ' yset__grid--wide' : ''}`}>
           <div className="yset__words">
-            <p className="yset__k">{n} · {k}</p>
-            <h2 id={idp(id)} className="yset__t">{title}</h2>
             {text.filter(Boolean).map((t, i) => <p key={i} className="yset__p">{t}</p>)}
             {facts && facts.filter(Boolean).length ? (
               <dl className="yset__facts">

@@ -61,7 +61,7 @@ export const BOOK_INTROS = {
   },
   '/what-it-means': {
     paras: [
-      'A medical check-up asked me for thirty minutes a day, and this chapter is what I learned from giving it more. Each section is one lesson, drawn from my own record, about what the habit costs, what keeps it going and how a year adds up.',
+      'A medical check-up reminded me to move thirty minutes a day, and this chapter is what I learned from giving it more. Each section is one lesson, drawn from my own record, about what the habit costs, what keeps it going and how a year adds up.',
       'The lessons are mine and they come from one person’s days. I share them as things that worked for me, and the last section gathers them for anyone starting out.',
       'Usipoziba ufa utajenga ukuta, if you do not fill the crack you will build a wall. Most of the lessons here are about the small cracks: the one zero day that becomes five, the short walk that keeps the chain unbroken.',
     ],

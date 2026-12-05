@@ -373,6 +373,8 @@
   .bk-toc__an { font-size: var(--fs-xs); }
 
   .book .sgrid { break-inside: auto; padding-block: 0 var(--sp-5); display: flow-root; }
+  /* a year's section that fits on one page stays on one page: its words, numbers and chart together */
+  .book .sgrid.yset { break-inside: avoid; }
   .book .sgrid > * + *, .book .sgrid__lead > * + * { margin-top: var(--sp-5); }
   .book .sgrid > .sgrid__lead { display: block; break-inside: avoid; break-after: avoid; }
   .book .sgrid > .sgrid__head, .book .sgrid > .sgrid__statement, .book .sgrid > .odds, .book .sgrid > .rst__head, .book .sgrid > .ev-file { break-after: avoid; }

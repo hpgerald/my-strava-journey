@@ -56,7 +56,7 @@ The site is organised as ten numbered sections plus supporting pages. Each secti
 | 04 | **Records** | Every record on foot and how it got there: the distance and climbing records as staircases, the longest outings, the biggest days, weeks and months, milestones, the Kilimanjaro expedition hut by hut up to Uhuru Peak (with the part of the summit night the watch missed marked as not recorded), the long day on Mount Hanang against the clock beside my longest days out, personal records, streaks, where the big climbs started, and how often a record breaks against chance. |
 | 05 | **Where** | The Africa and Tanzania maps, shaded from each outing's GPS start, with the country ledger, flat home regions against steep ones, the busiest region by year, the map growing, trips abroad, the outings with no place, and how widely the outings spread. |
 | 06 | **Timeline** | The whole record as one chronicle: milestones every 250 outings, the firsts on foot, trips abroad and new regions, every pair of shoes, the streaks and silences, the pace of the habit, and every moment written out year by year. |
-| 07 | **Goals** | The same three targets (1,000 km walking, 1,000 km running, 24,000 m of foot climbing) held against every year: each year raced against the calendar, the rings year by year, the odds that the open climbing ring closes (a resampling of the year's days), the Kilimanjaro Half with all editions raced at once, the fifty trips to Ras Kilomoni as a tally, the unbroken run of months, and a goal book. |
+| 07 | **Goals** | The same three targets (1,200 km walking, 1,200 km running, 24,000 m of foot climbing) held against every year: each year raced against the calendar, the rings year by year, the odds that the open climbing ring closes (a resampling of the year's days), the Kilimanjaro Half with all editions raced at once, the fifty trips to Ras Kilomoni as a tally, the unbroken run of months, and a goal book. |
 | 08 | **What It Means** | The record read back as lessons, in the first person: what the habit costs in time (a clock per year), counting days before kilometres, the small days that kept it going, the weekly floor, how long days arrive in blocks, and the two levers of a yearly total. |
 | 09 | **The Habit on Trial** | Thirteen claims about the habit, each tested with two to four statistical methods (logistic and hazard models, survival fits, changepoints, harmonic regression, rank tests, bootstraps) and a Holm correction across all tests, with a verdict for each: proven, supported or not proven. `scripts/build_evidence.py` writes every number to `public/data/evidence.json`. |
 | 10 | **My Book** | The whole site set as one sports memoir, *Showing Up*: cover, contents, prologue, six parts and an epilogue, with every chapter drawn live from the data. Prints as an A4 book; `scripts/book_pdf.mjs` renders the downloadable PDF into `public/book/` (re-run it after each data refresh). |
@@ -159,18 +159,23 @@ The project is already configured for Pages either way: Vite uses `base: './'` f
 
 ## Updating the data
 
-Because the site is data-driven, a refresh is mostly a data swap:
+The weekly refresh is one command. Download the new Strava export (`strava_activities_raw.csv`), then from the project folder run:
 
-1. Regenerate the CSVs in `public/data/` from a new Strava export using the scripts in `scripts/`.
-2. Set `STRAVA_SOURCE` to the private workbook path before running `python scripts/extract_workbook.py`. The geo pass additionally reads `STRAVA_GEO_RAW` and `STRAVA_CITIES`; all scripts default their output to `public/data/` and can be redirected with `STRAVA_OUTPUT`.
-3. Weather: run `python scripts/build_weather.py` on a computer with open internet (it fetches the daily rain and heat for the middle of each region from Open-Meteo into `public/data/weather_daily.csv`), then `python3 scripts/build_weather_days.py` to give each day its place and rain (`weather_days.csv`, `weather_months.csv`).
-4. Run `python3 scripts/build_evidence.py` to re-run the statistical tests behind chapter 09 (`public/data/evidence.json`).
-5. Run `npm run seo` to rewrite the search and sharing data (title, description, JSON-LD, sitemap and the share image) with the new numbers.
-6. Run `npm run sanitize:data` to remove activity titles, Strava identifiers, exact timestamps and precise GPS coordinates from the public files.
-7. Run `npm run check`, start `npx vite preview --port 4173`, then `node scripts/book_pdf.mjs` for My Book and `node scripts/book_pdf.mjs --year 2026` for the running year's small book (`--years` renders every year).
-8. Commit and push. The Action rebuilds and redeploys.
+```
+npm run refresh -- path/to/strava_activities_raw.csv --weather
+```
 
-The pipeline is incremental where it matters, so existing figures stay stable and only the rows a new export touches are recomputed.
+It runs every step in order and stops at the first one that fails:
+
+1. The data: rebuild from the raw export (`rebuild_from_raw.py`, with the data-cleaning list), foot-only distance and climb (`apply_foot_only.py`), the derived tables (`build_derived.py`), the weather (`--weather` first fetches the daily rain and heat from Open-Meteo, which needs open internet; then `build_weather_days.py`), the public-data clean-up (`sanitize_public_data.py`) and the data checks (`validate.py`).
+2. The statistical tests behind The Habit on Trial (`build_evidence.py`) and the README highlights (`update_readme.py`).
+3. The search and sharing data (`build_seo.mjs`): title, page descriptions, structured data, sitemap, the share image and the share cards, all from the new numbers.
+4. The site checks and the build (`npm run check`).
+5. The books: My Book and the running year's small book. Add `--all-years` to print every year's book, or `--no-books` to skip them. Books need Playwright; without it the step is skipped with a note.
+
+Python writes CSV files with Windows line endings, so the script puts each data file back to the line endings it had, and `git status` shows only real changes. Leave out `--weather` when the weather file is already up to date.
+
+When it ends, look over `git status`, then commit, push and deploy. The private workbook path (`STRAVA_SOURCE`) and the geo inputs (`STRAVA_GEO_RAW`, `STRAVA_CITIES`) are only needed for the older full extraction (`extract_workbook.py`); `STRAVA_OUTPUT` redirects any script's output away from `public/data/`.
 
 ## Google search
 

@@ -8,7 +8,8 @@ Generated for Phase 1 of the "my-strava-journey" build.
 Coverage: 2019-08-17 through 2026-11-30 (2,080 activities). Last refreshed 2026-11-30.
 Figures below from the original Phase-1 build are retained for provenance; current totals
 come from the weekly rebuild (`rebuild_from_raw.py` → `apply_foot_only.py` →
-`build_derived.py` → `sanitize_public_data.py` → `validate.py` → `build_evidence.py` → `update_readme.py` → `build_seo.mjs`).
+`build_derived.py` → `build_weather_days.py` → `sanitize_public_data.py` → `validate.py` → `build_evidence.py` → `update_readme.py` → `build_seo.mjs`),
+all run in order by `npm run refresh -- path/to/strava_activities_raw.csv` (`scripts/refresh.mjs`).
 `build_seo.mjs` (`npm run seo`) rewrites the search and sharing data from the same refresh: the title,
 description, Open Graph and JSON-LD block in `index.html`, `seo.json` (one description per chapter),
 `sitemap.xml` and the `og.png` share image.

@@ -501,8 +501,7 @@ export default function Where() {
           odds={{
             title: 'Outside Tanzania',
             items: [
-              { num: P.abroadN, unit: '', label: 'outings outside Tanzania', tone: 'move' },
-              { book: true, num: awayNamed.length, unit: '', label: 'other countries', tone: 'move' },
+              { num: awayNamed.length, unit: '', label: 'other countries', tone: 'move' },
               { num: P.abroad.reduce((s, c) => s + c.km, 0), unit: ' km', label: 'on foot abroad', tone: 'move' },
               { book: true, num: P.abroad.reduce((s, c) => s + c.days, 0), unit: ' days', label: 'out abroad', tone: 'rest' },
             ],

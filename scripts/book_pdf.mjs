@@ -95,7 +95,7 @@ for (let round = 0; round < 6; round++) {
   const printed = txt.length - 1
   const extra = printed - rep.pages
   console.log(`  round ${round + 1}: ${rep.pages} pages planned, ${printed} printed${over.length ? `, ran over on ${over.join(', ')}` : ''}`)
-  if ((!over.length && extra <= 0) || (extra === 0 && round >= 1)) break
+  if (!over.length && extra <= 0) break
   for (const k of over) { const key = rep.keys[k - 1]; tight[key] = (tight[key] || 0) + 48 }
 }
 const page = await load()

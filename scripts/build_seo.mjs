@@ -66,6 +66,13 @@ const F = {
   regions: regions.length,
   firstYear: first.slice(0, 4), lastYear: last.slice(0, 4),
 }
+// the yearly targets, read from the same table the Goals page uses
+const GOALS = (() => {
+  const src = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'goalsReport.js'), 'utf8')
+  const t = {}
+  for (const m of src.matchAll(/key: '(\w+)'[^}]*?target: (\d+)/g)) t[m[1]] = Number(m[2])
+  return t
+})()
 const byYear = {}
 for (const a of acts) byYear[a.date.slice(0, 4)] = (byYear[a.date.slice(0, 4)] || 0) + 1
 let E = null
@@ -85,14 +92,14 @@ const routes = {
   '/kilimanjaro': { title: 'Kilimanjaro', description: 'Kilimanjaro by the Marangu route, one hut at a time: the GPS line of the climb, every stage, and the summit night my watch did not finish.' },
   '/hanang': { title: 'Hanang', description: 'Mount Hanang, my longest day on foot: the hike told by the clock from before sunrise to after midnight, and the two races that took me back.' },
   '/uluguru': { title: 'Uluguru', description: 'Bondwa Peak in the Uluguru Mountains, the mountain I go back to: every trip drawn on one chart, and my biggest climb in one outing.' },
-  '/ngong': { title: 'Ngong Hills', description: 'The Ngong Hills in Kenya, the ridge across the border: the GPS line out along the tops and back, the altitude of every top, and my biggest climb outside Tanzania.' },
+  '/ngong': { title: 'Ngong Hills', description: 'The Ngong Hills in Kenya, the ridge across the border: the GPS line out along the tops and back, the height of each top, and my biggest climb outside Tanzania.' },
   '/what-it-means': { title: 'What It Means', description: `What ${word(years)} years of logging taught me about keeping a habit, in my own words, with the numbers behind each lesson.` },
   '/year-in-sport': { title: 'Year in Sport', description: `Every year of my log as its own report, from ${n0(byYear[F.firstYear])} outings in ${F.firstYear} to ${n0(byYear[F.lastYear])} in ${F.lastYear}${last.slice(5) < '12-31' ? ' so far' : ''}.` },
   '/sports': { title: 'Sports', description: `My four sports on foot: ${n0(F.runKm)} km of running and ${n0(F.walkKm)} km of walking, with trail runs and hikes, and the treadmill kept apart from the road.` },
   '/records': { title: 'Records', description: `My longest, highest and hardest days on foot: ${F.longest.toFixed(1)} km in one outing, ${n0(F.climb)} m of climbing in one outing, and a ${n0(F.streak)}-day streak.` },
   '/where': { title: 'Where', description: `Where I go out: ${word(F.countries)} African countries and ${word(F.regions)} regions of Tanzania, mapped from where each outing started.` },
   '/timeline': { title: 'Timeline', description: `${cap(word(years))} years in the order they happened: milestones, firsts on foot, trips, streaks and breaks.` },
-  '/goals': { title: 'Goals', description: 'The same three targets held against every year: 1,000 km of walking, 1,000 km of running and 24,000 m of climbing on foot.' },
+  '/goals': { title: 'Goals', description: `The same three targets held against every year: ${n0(GOALS.walk)} km of walking, ${n0(GOALS.run)} km of running and ${n0(GOALS.elev)} m of climbing on foot.` },
   '/on-trial': { title: 'The Habit on Trial', description: E ? `Thirteen things I believe about my habit, tested with statistics against the log: ${word(vc('proven'))} proven, ${word(vc('supported'))} supported and ${word(vc('not'))} not proven.` : 'Thirteen things I believe about my habit, tested with statistics against the log.' },
   '/book': { title: 'My Book', description: `Showing Up, the whole story as a free book, with every chart drawn from the log up to ${fmtDay(last)}. Read it online or download the PDF.` },
   '/about': { title: 'About', description: 'How this site was made, what the data covers and how to reach me.' },
@@ -181,7 +188,8 @@ html = html.includes('<!-- SEO:BODY:START')
 fs.writeFileSync(IDX, html)
 
 // ---------------------------------------------------------------- the sitemap
-fs.writeFileSync(path.join(ROOT, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+// written after the share cards (below), so it lists their pages too
+const writeSitemap = () => fs.writeFileSync(path.join(ROOT, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${SITE}</loc>
@@ -200,6 +208,12 @@ ${fs.readdirSync(path.join(ROOT, 'public', 'book')).filter((f) => /^showing-up-\
     <lastmod>${refreshed}</lastmod>
     <changefreq>${f.includes(refreshed.slice(0, 4)) ? 'weekly' : 'yearly'}</changefreq>
     <priority>0.6</priority>
+  </url>
+`).join('')}${fs.readdirSync(path.join(ROOT, 'public', 'share')).filter((f) => f.endsWith('.html')).sort().map((f) => `  <url>
+    <loc>${SITE}share/${f}</loc>
+    <lastmod>${refreshed}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
 `).join('')}</urlset>
 `)
@@ -260,5 +274,6 @@ async function drawOg() {
 await drawOg()
 // a share card and page for each part of the story and each mountain
 await import('./build_share.mjs')
+writeSitemap()
 
 console.log(`SEO refreshed for ${refreshed}: ${n0(F.n)} outings, ${n0(F.km)} km, ${n0(F.streak)}-day streak, ${Object.keys(routes).length} chapter descriptions`)

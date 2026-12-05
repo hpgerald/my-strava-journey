@@ -179,7 +179,7 @@ export default function Sports() {
           </div>
           <Reveal as="p" className="sgrid__statement">
             What my log calls the treadmill is running indoors, wherever I am: at first a loop inside, and the marathon was one, later
-            running in place, sometimes barefoot on a carpet. No machine is needed. It is not the most effective way, but I sweat and the
+            running in place, sometimes barefoot on a carpet. No machine is needed. It does less than running outside. I still sweat and the
             body stays active. It is flat, quick and always the same, so on this page I keep it apart, and in the chart below it sits
             alone on the left.
           </Reveal>
@@ -919,7 +919,7 @@ export default function Sports() {
               'Every week since 2021 as a dot: across is the kilometres I ran that week and up is the kilometres I walked. A flat line and a number near zero mean the two did not move together.',
             ]}
           story={[
-              `The link on the treadmill is ${strength(F.r)}, so it is a tendency and not a rule. Plenty of short runs were quick and some long ones were slow. On average, each extra kilometre came with about ${secPerKm} seconds quicker per kilometre.`,
+              `The link on the treadmill is ${strength(F.r)}, so it is a tendency only. Plenty of short runs were quick and some long runs were slow. On average, each extra kilometre came with about ${secPerKm} seconds quicker per kilometre.`,
               'The weeks show a calm picture. A week with a lot of running could have almost any amount of walking. From one week to the next there is a small pull between the two, and The Habit on Trial tests it in case 10.',
             ]}
           source={`Activity Log · least-squares fits; treadmill runs quicker than ${pace(TREAD_MIN)} a km left out`}

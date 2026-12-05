@@ -192,10 +192,10 @@ export default function Timeline() {
             In {lastYear}{so} there has been no break at all.
           </>}
           odds={{
-            title: 'Every 250 outings',
+            title: 'Days for each step',
             items: [
-              { num: firstStep.days, unit: ' days', label: `to the ${ORD(firstStep.n)}`, tone: 'rest' },
-              { num: fastest.days, unit: ' days', label: `the quickest 250, to the ${ORD(fastest.n)}`, tone: 'move' },
+              { num: firstStep.days, unit: ' days', label: 'the first step, with the long gap', tone: 'rest' },
+              { num: fastest.days, unit: ' days', label: `the quickest, to the ${ORD(fastest.n)}`, tone: 'move' },
               { book: true, num: slowest.days, unit: ' days', label: `the slowest since, to the ${ORD(slowest.n)}`, tone: 'rest' },
               { book: true, num: steps[steps.length - 1].days, unit: ' days', label: `to the ${ORD(steps[steps.length - 1].n)}, the latest`, tone: 'move' },
             ],

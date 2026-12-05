@@ -114,7 +114,7 @@ export default function WhatItMeans() {
           </div>
           <Reveal as="p" className="sgrid__statement">
             The habit costs me about a long lunch break a day, and nothing about it is heavy: mostly walking, some easy running.
-            The check-up asked for thirty minutes. I give it more than twice that.
+            The check-up reminded me to move thirty minutes a day. I give it more than twice that.
           </Reveal>
           <NumberDeck label="What it cost" plain={(
             <OddsRow

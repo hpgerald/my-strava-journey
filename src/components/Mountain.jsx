@@ -168,10 +168,12 @@ export function Scene({ label, title, children, foot, figTitle, fig, note, read,
   }, [])
   return (
     <div className={`mtn-scene${hasFig ? '' : ' mtn-scene--text'}`}>
+      <div className="mtn-scene__top">
+        {label ? <p className="mtn-scene__k">{label}</p> : null}
+        <h2 className="mtn-scene__t">{title}</h2>
+      </div>
       <div className="mtn-scene__text" ref={text}>
         <div className="mtn-scene__head">
-          {label ? <p className="mtn-scene__k">{label}</p> : null}
-          <h2 className="mtn-scene__t">{title}</h2>
           {children}
         </div>
         {foot ? <div className="mtn-scene__foot">{foot}</div> : null}
