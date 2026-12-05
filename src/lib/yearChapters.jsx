@@ -569,7 +569,7 @@ const BUILD = {
     const eds = (kili || []).map((k) => ({ y: String(k.year), t: Number(k.moving_min) }))
     const quick = eds.reduce((b, e) => (!b || e.t < b.t ? e : b), null)
     const mandara = act(acts, `${Y}-03-24`)
-    const trails = [[`${Y}-02-13`, 'Mbeya region'], [`${Y}-02-14`, 'The Kalambo Falls festival race'], [`${Y}-04-04`, 'Pwani region'], [`${Y}-04-11`, 'The Ngong Hills'], [`${Y}-05-30`, 'Bondwa Peak'], [`${Y}-06-21`, 'The trails of Kitulo'], [`${Y}-07-05`, 'Morogoro region'], [`${Y}-07-17`, 'Kilimanjaro region'], [`${Y}-09-11`, 'Arusha region'], [`${Y}-11-22`, 'Morogoro region']].map(([iso, t]) => slope(act(acts, iso, 'TrailRun'), t)).filter(Boolean)
+    const trails = [[`${Y}-02-13`, 'The Mbeya town trails'], [`${Y}-02-14`, 'The Kalambo Falls festival race'], [`${Y}-04-04`, 'The Pugu Kazimzumbwi forest'], [`${Y}-04-11`, 'The Ngong Hills'], [`${Y}-05-30`, 'Bondwa Peak'], [`${Y}-06-21`, 'The trails of Kitulo'], [`${Y}-07-05`, 'The Sanje Waterfalls trail'], [`${Y}-07-17`, 'The Marangu trails'], [`${Y}-09-11`, 'The Mount Meru foothills'], [`${Y}-11-22`, 'The Choma Waterfalls trail']].map(([iso, t]) => slope(act(acts, iso, 'TrailRun'), t)).filter(Boolean)
     const trailDays = daysOut(acts.filter((a) => a.sport_type === 'TrailRun' || a.sport_type === 'Hike'))
     const runs = acts.filter((a) => a.sport_type === 'Run' || a.sport_type === 'TrailRun')
     const longRun = runs.reduce((b, a) => (!b || kmOf(a) > kmOf(b) ? a : b), null)

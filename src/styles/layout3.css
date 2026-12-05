@@ -467,3 +467,6 @@ html.motion.pre-on .hx--bare .hx__sub, html.motion.pre-on .hx--bare .hx__top, ht
 @keyframes tickOn { from { background: #3a3a3a; } }
 @keyframes flIn { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hx--bare * { animation: none !important; } }
+
+/* a short text runs across the width in one column (src/lib/levelColumns.js) */
+[data-cols="1"]:where(:not(.book *)) { columns: auto !important; }

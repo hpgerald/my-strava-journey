@@ -58,14 +58,14 @@ export const YEAR_PHOTOS = {}
 
 // The opening words of each year's page (and of its share card).
 export const YEAR_OPEN = {
-  2019: 'I heard about Strava and decided to give it a try, with a new watch on my wrist. Most of that first year was runs indoors, and by December I had run my first half marathon.',
-  2020: 'The year began early in the morning, before work, and by June I was going out more than ever. Then life moved: a new job, a new town and COVID-19, and the log went quiet for almost a year.',
-  2021: 'A check-up sent me back out in June, and this time I stayed. In six months I went further than in any year before, often twice a day, and found my first hill and my first trail.',
-  2022: 'My fullest year: more outings than any other, a marathon in May and the first real mountains. It was also the year the walks began to pass the runs.',
-  2023: 'I began the year knowing nothing about climbing. By the end of April I had run my first Kilimanjaro Half, reached Uhuru Peak and climbed Hanang.',
-  2024: 'A remote job and a few consultancies took me across borders, and the shoes always came along. The distance fell, the days held, and from the end of October I went out every day.',
-  2025: 'A hard year in work. The habit held all the same: my running moved outside, the hills came back, and in the last days of December I decided to stop missing days.',
-  2026: 'No zero day, on purpose. A countdown and my quickest Kilimanjaro Half, fifty trips to Ras Kilomoni, and a year of trails from Kalambo to Kitulo.',
+  2019: 'I heard about Strava and decided to give it a try, with a new watch on my wrist. Most of that first year was runs indoors, on a loop, testing the watch and learning the app as I went. Every few weeks I went a little further than before, and by December I had run my first half marathon. It was a small beginning, a few days a month, and the start of everything that follows.',
+  2020: 'The year began early in the morning, before work, and by June I was going out more than ever. In March I ran past the half marathon distance for the first time. Then life moved: a new job, a new town and COVID-19, and the log went quiet for almost a year.',
+  2021: 'A check-up sent me back out in June, and this time I stayed. Two outings a day became normal, a group of friends in Dodoma kept me going, and from the end of August to the middle of December I did not miss a day. In six months I went further than in any year before, and found my first hill and my first trail.',
+  2022: 'My fullest year: more outings than any other, a marathon in May and the first real mountains. In January I went out with the group six or seven days a week, until our schedules began to clash. From May the Uluguru Mountains became my training ground, in December I went out in Kenya for the first time, and by the end of the year the walks had passed the runs.',
+  2023: 'I began the year knowing nothing about climbing. Weekends in the Uluguru Mountains got me ready, and by the end of April I had run my first Kilimanjaro Half, reached Uhuru Peak and climbed Hanang. The middle of the year brought five races in nine weeks, and after that the year went quieter, a breather before I kicked it back again.',
+  2024: 'A remote job and a few consultancies took me across borders, to South Africa, Kenya, Rwanda and Malawi, and the shoes always came along. The distance fell and work kept me busy, but the days held. From the end of October I went out every day, much of it in Malawi, and the run of days carried on into the new year.',
+  2025: 'A hard year in work: USAID funding was cut and the job ended. The habit held all the same. The walks carried the year, my running moved outside, the hills came back with my biggest climb on Bondwa Peak, and in the last days of December I decided to stop missing days.',
+  2026: 'The year I stopped missing days. The streak that began in the last days of 2025 has held every day since, and it carried everything else. In March I counted down 21 days to the Kilimanjaro Half and ran my quickest edition. In August came my fiftieth trip to Ras Kilomoni, which was also my 2,000th activity on Strava. In between came a year of trails, from the Kalambo Falls race in Rukwa to Kitulo in Njombe, and for the first time my walks went further than my runs on the road and indoors.',
 }
 
 // The moments numbered on each year's band (shown only when the log has an outing that day).

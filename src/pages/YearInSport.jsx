@@ -1,4 +1,5 @@
-import { useMemo, useState, useRef, useEffect } from 'react'
+import { useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react'
+import { SceneH } from '../components/SceneContext.js'
 import { numOf } from '../lib/chapters.js'
 import Eyebrow from '../components/Eyebrow.jsx'
 import ShareLink from '../components/ShareLink.jsx'
@@ -42,6 +43,45 @@ const chgTxt = (c) => (c == null ? '' : c >= 2 ? `${Math.round(1 + c)} times as 
 
 // the two round charts of a year share one size, so they sit as a matched pair
 const RING = 420
+
+// The picture beside a year's words grows to end on their last line: it measures
+// the room left between the chart and its caption and hands the chart the
+// height that fills it (charts read it with useSceneH).
+function FitFig({ children }) {
+  const ref = useRef(null)
+  const [want, setWant] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return undefined
+    const measure = () => {
+      const grid = el.closest('.yset__grid')
+      if (!grid || grid.classList.contains('yset__grid--wide') || grid.classList.contains('yset__grid--side') || window.innerWidth < 1024) { setWant(0); return }
+      const svg = el.querySelector('svg'), next = el.nextElementSibling
+      if (!svg || !next) return
+      const room = next.getBoundingClientRect().top - el.getBoundingClientRect().bottom - 16
+      const cur = svg.getBoundingClientRect().height
+      const v = Math.max(0, Math.round(cur + room))
+      setWant((p) => (Math.abs(p - v) > 3 ? v : p))
+    }
+    const ro = new ResizeObserver(() => requestAnimationFrame(measure))
+    const grid = el.closest('.yset__grid')
+    if (grid) { ro.observe(grid); const w = grid.querySelector('.yset__words'); if (w) ro.observe(w) }
+    const t = setTimeout(measure, 600)
+    return () => { ro.disconnect(); clearTimeout(t) }
+  }, [])
+  return <div ref={ref} className="yset__chart"><SceneH.Provider value={want}>{children}</SceneH.Provider></div>
+}
+
+// a long story reads better in two paragraphs: the sentences split where the
+// two halves come closest to the same length
+function twoParas(text) {
+  if (text.length < 360) return [text]
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
+  if (parts.length < 3) return [text]
+  let best = 1, bestD = Infinity, acc = 0
+  parts.forEach((p, i) => { acc += p.length + 1; const d = Math.abs(acc - text.length / 2); if (i < parts.length - 1 && d < bestD) { bestD = d; best = i + 1 } })
+  return [parts.slice(0, best).join(' '), parts.slice(best).join(' ')]
+}
 
 export default function YearInSport({ year: bookYear } = {}) {
   const book = useBook()
@@ -197,7 +237,7 @@ export default function YearInSport({ year: bookYear } = {}) {
         <div className={`yset__grid${side ? ' yset__grid--side' : wide ? ' yset__grid--wide' : ''}`}>
           <div className="yset__words">
             {/* a section's words read as one short story: one paragraph, unless a part is not plain text */}
-            {(text.filter(Boolean).every((t) => typeof t === 'string') ? [text.filter(Boolean).join(' ')] : text.filter(Boolean)).map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}
+            {(text.filter(Boolean).every((t) => typeof t === 'string') ? twoParas(text.filter(Boolean).join(' ')) : text.filter(Boolean)).map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}
             {facts && facts.filter(Boolean).length ? (
               <dl className="yset__facts">
                 {facts.filter(Boolean).map((f) => <div key={f.l} className={f.hot ? 'is-hot' : ''}><dt>{f.l}</dt><dd>{f.v}</dd></div>)}
@@ -205,7 +245,7 @@ export default function YearInSport({ year: bookYear } = {}) {
             ) : null}
           </div>
           <figure className="yset__fig">
-            {children}
+            <FitFig>{children}</FitFig>
             {cap ? <figcaption className="yset__cap">{cap}</figcaption> : null}
             {more && !book ? <p className="yset__more"><Link to={more.to}>{more.label}</Link></p> : null}
           </figure>

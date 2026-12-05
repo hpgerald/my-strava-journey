@@ -49,11 +49,26 @@ function level(root) {
   }
 }
 
+// Text set in two columns must fill them: a short text in two columns leaves
+// the second hanging. Below about seven full lines it runs across the width in
+// one column instead (CSS: [data-cols="1"]).
+const COLS = '.yset__grid--wide > .yset__words, .yset__grid--side > .yset__words > .yset__p, .sgrid > .sgrid__statement, .sgrid > .sgrid__lead > .sgrid__statement, .mtn-scene--stack .mtn-scene__head, .voice__body'
+function cols(root) {
+  root.querySelectorAll(COLS).forEach((el) => {
+    if (el.closest('.book')) return
+    const ps = el.matches('.yset__words') ? [...el.querySelectorAll(':scope > .yset__p')] : [el]
+    const n = ps.reduce((t, p) => t + p.textContent.trim().length, 0)
+    const v = n >= 560 ? '2' : '1'
+    if (el.dataset.cols !== v) el.dataset.cols = v
+  })
+}
+
 export function watchLevel(root) {
   if (!root || typeof window === 'undefined') return () => {}
   let t = 0
-  const run = (ms = 250) => { clearTimeout(t); t = setTimeout(() => level(root), ms) }
-  const timers = [900, 2000, 4000].map((ms) => setTimeout(() => level(root), ms))
+  const run = (ms = 250) => { clearTimeout(t); t = setTimeout(() => { cols(root); level(root) }, ms) }
+  cols(root)
+  const timers = [900, 2000, 4000].map((ms) => setTimeout(() => { cols(root); level(root) }, ms))
   const mo = new MutationObserver(() => run(400))
   mo.observe(root, { childList: true, subtree: true })
   const onResize = () => run(300)

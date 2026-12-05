@@ -1,4 +1,7 @@
 import { useWidth } from './useWidth.js'
+import { useSceneH } from '../components/SceneContext.js'
+// a chart beside words grows to end on their last line (never past 1.6 times its own height)
+const grow = (own, want) => (want > own ? Math.round(Math.min(want, own * 1.6)) : own)
 import { SPORT_FILL, SPORT_NAME } from './YearSet.jsx'
 import { isNamedCountry } from '../lib/geo.js'
 
@@ -59,6 +62,7 @@ export function byDayOf(acts, geoByKey = {}) {
 //   colorBy 'sport' | 'country', geoByKey, aria, showList (default true)
 export function YearMoments({ acts, fromISO, toISO, events = [], measure = 'km', colorBy = 'sport', geoByKey, aria, showList = true }) {
   const [ref, width] = useWidth(720)
+  const want = useSceneH()
   const W = Math.max(280, width), narrow = W < 560
   const days = Math.round((tOf(toISO) - tOf(fromISO)) / DAY) + 1
   const byDay = byDayOf(acts.filter((a) => { const d = (a.date || '').slice(0, 10); return d >= fromISO && d <= toISO }), geoByKey)
@@ -79,7 +83,7 @@ export function YearMoments({ acts, fromISO, toISO, events = [], measure = 'km',
   })
   const nl = Math.max(1, lanes.length)
   const top = 8 + nl * (2 * R + 6)
-  const barH = narrow ? 110 : 150
+  const barH = grow(narrow ? 110 : 150, want - top - 30)
   const H = top + barH + 30
   const base = top + barH
   const y = (v) => base - (v > 0 ? 4 + (barH - 4) * Math.sqrt(v / max) : 0)
@@ -146,7 +150,7 @@ export function YearMoments({ acts, fromISO, toISO, events = [], measure = 'km',
 export function Ladder({ steps, aria }) {
   const [ref, width] = useWidth(640)
   const W = Math.max(280, width), narrow = W < 520
-  const H = narrow ? 230 : 280
+  const H = grow(narrow ? 230 : 280, useSceneH())
   const m = { t: 30, r: 4, b: 40, l: 4 }
   const n = steps.length
   const tw = (W - m.l - m.r) / n
@@ -306,7 +310,8 @@ export function DayStack({ items, aria }) {
 export function KitBars({ items, every = 1, ticks = [], tickFmt = (v) => n0(v), yCap, line, keys, aria, H: Hd }) {
   const [ref, width] = useWidth(640)
   const W = Math.max(280, width), narrow = W < 520
-  const H0 = Hd || (narrow ? 230 : 280)
+  const wantK = useSceneH()
+  const H0 = Hd || grow(narrow ? 230 : 280, wantK - (line ? 84 : 0))
   const m = { t: yCap ? 34 : 22, r: 6, b: 28, l: ticks.length ? 40 : 4 }
   const LH = line ? 84 : 0
   const H = H0 + LH
@@ -369,7 +374,7 @@ export function KitBars({ items, every = 1, ticks = [], tickFmt = (v) => n0(v), 
 export function HeatBars({ items, aria }) {
   const [ref, width] = useWidth(640)
   const W = Math.max(280, width), narrow = W < 520
-  const H = narrow ? 230 : 270
+  const H = grow(narrow ? 230 : 270, useSceneH())
   const m = { t: 24, r: 6, b: 26, l: 6 }
   // room above the line for the hottest month, below it for the coolest, with space for their values
   const up = Math.max(0, ...items.map((d) => d.v)) * 1.15 + 0.3
@@ -407,7 +412,7 @@ export function HeatBars({ items, aria }) {
 export function Profile({ pts, label, aria }) {
   const [ref, width] = useWidth(640)
   const W = Math.max(280, width), narrow = W < 520
-  const H = narrow ? 200 : 240
+  const H = grow(narrow ? 200 : 240, useSceneH())
   const m = { t: 30, r: 8, b: 30, l: 62 }
   if (!pts || pts.length < 2) return <div ref={ref} />
   const maxD = pts[pts.length - 1].d
@@ -520,7 +525,7 @@ export function RaceStrip({ races, year, aria }) {
 export function KudosDots({ acts, year, aria }) {
   const [ref, width] = useWidth(720)
   const W = Math.max(280, width), narrow = W < 520
-  const H = narrow ? 190 : 220
+  const H = grow(narrow ? 190 : 220, useSceneH())
   const m = { t: 30, r: 10, b: 26, l: 40 }
   const foot = acts.filter((a) => FOOT.includes(a.sport_type))
   if (!foot.length) return <div ref={ref} />
@@ -555,7 +560,7 @@ export function KudosDots({ acts, year, aria }) {
 export function RainDays({ days, aria }) {
   const [ref, width] = useWidth(720)
   const W = Math.max(280, width), narrow = W < 520
-  const H = narrow ? 200 : 230
+  const H = grow(narrow ? 200 : 230, useSceneH())
   const m = { t: 30, r: 6, b: 46, l: 40 }
   const max = Math.max(10, ...days.map((d) => d.mm)) * 1.08
   const n = days.length
@@ -591,7 +596,7 @@ export function RainDays({ days, aria }) {
 export function MarkLines({ series, target, year, toISO, aria }) {
   const [ref, width] = useWidth(720)
   const W = Math.max(280, width), narrow = W < 520
-  const H = narrow ? 230 : 270
+  const H = grow(narrow ? 230 : 270, useSceneH())
   const m = { t: 30, r: narrow ? 70 : 96, b: 26, l: 48 }
   const t0 = tOf(`${year}-01-01`), t1 = tOf(`${year}-12-31`)
   const x = (iso) => m.l + ((tOf(iso) - t0) / (t1 - t0)) * (W - m.l - m.r)
