@@ -3,7 +3,7 @@
 // the words and the caption at the foot of the picture. What CSS cannot fix is
 // a picture much taller than its words with nothing at their foot (or words
 // much longer than the picture). Such a block is set one above the other
-// instead: the words at a reading measure, the picture under them.
+// instead: the words across the full width, the picture under them.
 //
 // Measured once the charts have drawn, again when the window changes width and
 // whenever a block's content changes (a new year on Year in Sport).

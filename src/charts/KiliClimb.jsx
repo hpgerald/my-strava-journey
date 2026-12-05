@@ -55,9 +55,10 @@ export default function KiliClimb({ stages, profile, peaks, aria }) {
     { x: x(spans[2].x1), alt: stages[2].end, name: 'Kibo Hut', anchor: 'end', dx: -8 },
   ]
   const labels = [
-    { x: x(s4.x1), y: y(s4.high), t: narrow ? 'Watch stopped' : 'The watch stopped', v: s4.high, anchor: 'end', dx: -8, dy: 20 },
+    // each label in its own corner, so none runs into another however short the chart is
+    { x: x(s4.x1), y: y(s4.high), t: narrow ? 'Watch stopped' : 'The watch stopped', v: s4.high, anchor: 'start', dx: 8, dy: 20 },
     { x: gx(0.2), y: y(peaks.rim), t: "Gilman's Point", v: peaks.rim, anchor: 'end', dx: -8, dy: -8 },
-    { x: gx(0.42), y: y(peaks.top), t: 'Uhuru Peak', v: peaks.top, anchor: 'middle', dx: 0, dy: -12, top: true },
+    { x: gx(0.42), y: y(peaks.top), t: 'Uhuru Peak', v: peaks.top, anchor: 'start', dx: 10, dy: 4, top: true },
   ]
   const days = [
     { a: spans[0], t: 'Day 1' }, { a: spans[1], t: 'Day 2' }, { a: spans[2], t: 'Day 3' },

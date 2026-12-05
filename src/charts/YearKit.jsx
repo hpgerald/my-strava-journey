@@ -202,6 +202,9 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
     : colorBy === 'time' ? [{ k: 'a', fill: TIME_RAMP[0], label: 'under 40 min' }, { k: 'b', fill: TIME_RAMP[1], label: '40 to 90 min' }, { k: 'c', fill: TIME_RAMP[2], label: '90 min to 4 h' }, { k: 'd', fill: TIME_RAMP[3], label: '4 h or more' }]
       : FOOT.filter((k) => [...byDay.values()].some((o) => o.sport === k)).map((k) => ({ k, fill: SPORT_FILL[k], label: SPORT_NAME[k] }))
   const H = blocks.length * blockH
+  // a short run of weeks sits in the middle of the width, its key under it
+  const used = lab + Math.min(per, weeks) * (cell + gap) - gap
+  const ox = Math.max(0, Math.round((W - used) / 2))
   const out = []
   blocks.forEach(([b0, b1], bi) => {
     const oy = bi * blockH
@@ -228,7 +231,7 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
         const xa = lab + (s0 - b0) * (cell + gap), xb = lab + (s1 - b0) * (cell + gap) + cell
         out.push(<line key={'k' + bi} x1={xa} x2={xb} y1={yy} y2={yy} className="ycal__streak" />)
         if (bi === Math.floor(Math.max(0, wOf(streak.fromISO < fromISO ? fromISO : streak.fromISO)) / per) && streak.label) {
-          const right = xa > W * 0.55
+          const right = xa + ox > W * 0.55
           out.push(<text key={'kl' + bi} x={right ? xb : xa} y={yy + 18} textAnchor={right ? 'end' : 'start'} className="ycal__sl">{streak.label}</text>)
         }
       }
@@ -236,8 +239,8 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
   })
   return (
     <div ref={ref} className="ycal">
-      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} style={{ display: 'block' }}>{out}</svg>
-      <p className="yset__key">{keys.map((k) => <span key={k.k}><i style={{ background: k.fill }} />{k.label}</span>)}<span><i className="is-box" />nothing</span></p>
+      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} style={{ display: 'block' }}><g transform={`translate(${ox} 0)`}>{out}</g></svg>
+      <p className="yset__key" style={ox ? { paddingLeft: ox } : undefined}>{keys.map((k) => <span key={k.k}><i style={{ background: k.fill }} />{k.label}</span>)}<span><i className="is-box" />nothing</span></p>
     </div>
   )
 }

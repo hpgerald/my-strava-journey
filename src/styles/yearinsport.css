@@ -352,8 +352,6 @@
   /* measuring: each column at its own height (src/lib/levelColumns.js) */
   .yset__grid.lv-measure, .yset__grid.lv-measure > * { align-items: start !important; align-self: start !important; }
   .yset__grid.lv-measure > .yset__fig > :first-child { margin-bottom: 0; }
-  /* words set over the picture keep a reading measure */
-  .yset__grid--wide > .yset__words > .yset__p { max-width: 50rem; }
 }
 .yset__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--sp-3) var(--grid-gap); margin: var(--sp-5) 0 0; padding: var(--sp-4) 0 0; border-top: 1px solid var(--rule-faint); }
 .yset__grid:not(.yset__grid--wide) > .yset__words > .yset__facts { margin-top: auto; }

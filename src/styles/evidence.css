@@ -134,11 +134,13 @@ html.motion .ev-dk__file { animation: evOpen 0.6s var(--ease-out, ease) both; }
 /* ---- the glossary ---- */
 .ev-gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--r4, 2.5rem) var(--grid-gap); }
 .ev-gloss > div { border-top: 1px solid var(--rule-faint); padding-top: 1rem; min-width: 0; }
+/* an odd last method takes the whole row, so no column is left empty beside it */
+.ev-gloss > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ev-gloss h3 { color: var(--fg); font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 1rem + 0.5vw, 1.45rem); letter-spacing: -0.02em; text-transform: none; margin-bottom: 0.7rem; }
-.ev-gloss p { margin: 0 0 0.75rem; font-size: 0.97rem; line-height: 1.6; color: var(--fg); text-wrap: pretty; max-width: 40rem; }
+.ev-gloss p { margin: 0 0 0.75rem; font-size: 0.97rem; line-height: 1.6; color: var(--fg); text-wrap: pretty; max-width: none; }
 .ev-gloss p:last-child { margin-bottom: 0; }
 .ev-gloss__k { margin-top: var(--r4, 2.5rem); }
-.ev-colophon { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--fg-muted); max-width: 46rem; }
+.ev-colophon { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--fg-muted); max-width: none; }
 
 /* wide screens: the reading and the notes sit in the words column */
 @media (min-width: 64rem) {

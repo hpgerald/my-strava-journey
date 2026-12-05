@@ -285,7 +285,7 @@ export default function Where() {
             <figcaption className="sgrid__figtitle">Tanzania, by region</figcaption>
             <PlaceMap
               src="data/tz_regions.geojson" nameKey="region" values={tzValues} metrics={metrics}
-              labels={R.filter((r) => r.n >= 24).map((r) => r.region)} nudge={{ 'Dar es Salaam': [0.06, -0.03], Pwani: [0.03, 0.07], Kilimanjaro: [0.05, -0.02], Arusha: [-0.03, -0.03] }} maxHeight={book ? 680 : 480}
+              labels={R.filter((r) => r.n >= 24).map((r) => r.region)} nudge={{ 'Dar es Salaam': [0.06, -0.03], Pwani: [0.03, 0.07], Kilimanjaro: [0.07, 0.025], Arusha: [-0.03, -0.03] }} maxHeight={book ? 680 : 480}
               pins={book ? [] : MOUNTAINS.filter((m) => m.country === 'Tanzania').map((m) => ({ key: m.id, label: m.peak, at: m.pin, to: m.to, side: m.id === 'kilimanjaro' ? 'r' : 'l' }))}
               aria="Map of Tanzania's regions."
             />

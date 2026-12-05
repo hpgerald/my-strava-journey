@@ -71,7 +71,7 @@ export default function DetailFrame({ crumbs = [], number, title, subtitle, lede
             </nav>
           )}
           {number ? <span className="sopen__num" aria-hidden="true" data-speed="0.18">{number}</span> : null}
-          <h1 id="sopen-title" className="sopen__t">
+          <h1 id="sopen-title" className="sopen__t" style={{ '--len': String(title || '').length }}>
             <span className="visually-hidden">{title}</span>
             <span aria-hidden="true">
               {String(title || '').split(' ').map((w, wi, ws) => (
