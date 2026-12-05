@@ -31,7 +31,7 @@ export const YEAR_NOTES = {
     hours: { p: ['After work on weekdays, and the Sabbath was my surest day.'] },
     ring: { t: 'Fewer days, higher ones.', p: ['I went out less often than in 2022, and I went higher.'] },
     rank: { p: ['It went less far than 2022, and much higher.'] },
-    where: { t: 'Twelve regions, no border.' },
+    where: { t: 'No trip across the border.' },
   },
   2024: {
     hours: { p: ['Work set the hours, and the late afternoon became my time. Saturday and Sunday were my surest days.'] },

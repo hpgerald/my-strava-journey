@@ -307,7 +307,7 @@ export default function Goals() {
             <hr className="rule rule--faint" />
             <StorySection
               id="gl-odds"
-              eyebrow={`${num()} · Will it close?`}
+              eyebrow={`${num()} · The open ring`}
               title='Close, but not yet.'
               statement={<>
                 {cur.walk.closed == null && cur.partial && W.target - cur.walk.total < 150 ? `Walking needs only ${n0(W.target - cur.walk.total)} km more, so the climb is the ring in doubt. ` : ''}If I keep

@@ -986,7 +986,7 @@ export default function Evidence() {
           <hr className="rule rule--faint" />
           <section className="sgrid ev-board" aria-labelledby="ev-board-t">
             <div className="sgrid__head">
-              <Eyebrow>The verdicts</Eyebrow>
+              <Eyebrow>Results</Eyebrow>
               <h2 id="ev-board-t" className="section-head__title"><Words>{tie('The verdict board.')}</Words></h2>
             </div>
             <div className="ev-tally" role="group" aria-label="Show the cases with one verdict">
@@ -1014,7 +1014,7 @@ export default function Evidence() {
       <hr className="rule rule--faint" />
       <section className="sgrid ev-holm" aria-labelledby="ev-holm-t">
         <div className="sgrid__head">
-          <Eyebrow>How the tests were run</Eyebrow>
+          <Eyebrow>Method</Eyebrow>
           <h2 id="ev-holm-t" className="section-head__title"><Words>{tie('Correcting for many tests.')}</Words></h2>
         </div>
         <Reveal as="p" className="sgrid__statement">

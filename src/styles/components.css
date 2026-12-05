@@ -2654,6 +2654,8 @@ body[data-chapter] .chapter__ghost { color: color-mix(in srgb, var(--chapter-hue
 /* ---- Ras Kilomoni on Home: the wall of trips left, its story right ---- */
 .ras-row__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5) var(--grid-gap); align-items: start; }
 @media (min-width: 60rem) { .ras-row__grid { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); } }
+/* the trips and the words end on one line: the numbers sit at the foot of the words, the key at the foot of the trips */
+@media (min-width: 60rem) { .ras-row__grid { align-items: stretch; } .ras-row__fig { display: flex; flex-direction: column; } .ras-row__fig > :last-child { margin-top: auto; } .ras-row__words > .ras-row__facts { margin-top: auto; } }
 .ras-row__fig { margin: 0; min-width: 0; }
 .ras-row__words { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
 .ras-row__words .sgrid__statement { margin: 0; }

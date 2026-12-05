@@ -280,3 +280,17 @@ html.motion .relief__area { opacity: 0; animation: reliefRise 1.6s var(--ease-ou
 .about-sheets .factsheet > .eyebrow { margin: 0 0 var(--sp-3); }
 @media (min-width: 64rem) { .about-sheets { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .about-data .ds-lede { margin-top: var(--sp-3); }
+
+/* wide screens: the figure's note sits at its foot, level with the foot of the
+   words. A scene whose figure is much taller than its words (or the other way)
+   is set one above the other: the words at a reading measure, the figure under
+   them (src/lib/levelColumns.js decides) */
+@media (min-width: 56rem) {
+  .mtn-scene:not(.mtn-scene--text):not(.book *) > .mtn-scene__fig > .mtn-scene__note { margin-top: auto; padding-top: var(--sp-4); }
+  .mtn-scene.lv-measure { align-items: start !important; }
+  .mtn-scene.lv-measure .mtn-scene__head { align-self: start !important; }
+  .mtn-scene.mtn-scene--stack:not(.book *) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__text > .mtn-scene__head { grid-column: 1; grid-row: 2; max-width: 50rem; }
+  .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__fig { grid-column: 1; grid-row: 3; }
+  .mtn-scene.mtn-scene--stack:not(.book *) > .mtn-scene__text > .mtn-scene__foot { grid-column: 1; grid-row: 4; }
+}

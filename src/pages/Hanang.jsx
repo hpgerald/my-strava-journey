@@ -122,7 +122,7 @@ export default function Hanang() {
       {HN.longest && HN.longest.length > 1 ? (
         <Band>
           <Scene
-            label="Against my other days"
+            label="The record"
             title={HN.first ? 'No other day in my log is this long.' : 'Among my longest days.'}
             figTitle="My longest days out on foot, from the start to the finish"
             fig={<HBars

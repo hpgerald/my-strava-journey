@@ -108,7 +108,7 @@ const BUILD = {
     const walks = acts.filter((a) => a.sport_type === 'Walk')
     return [
       {
-        id: 'watch', k: 'Learning the watch', t: 'A new watch, and a lot to learn.',
+        id: 'watch', k: 'The first weeks', t: 'A new watch, and a lot to learn.',
         p: ['Before 2019 I went out here and there, with nothing to record it. When I decided to start properly I got a Samsung Gear S3 Frontier, and the first runs were indoors, testing the watch and learning Strava as I went.', 'On my second day I already ran 10 km. The first month was the busiest of the year, while everything was still new.'],
         facts: [{ l: 'outings in the first 30 days', v: n0(month1.length), hot: true }, { l: 'km on foot in those days', v: n0(sumKm(month1)) }],
         cap: 'Each bar is a day, taller for more kilometres.', wide: true,
@@ -122,7 +122,7 @@ const BUILD = {
         node: <Ladder steps={ladder} aria={`Each new longest run of ${Y}: ${ladder.map((s) => `${dayLabel(s.iso)} ${k1(s.km)} km`).join(', ')}.`} />,
       } : null,
       runs.length ? {
-        id: 'indoors', k: 'Indoors, by choice', t: `${n0(indoor.length)} of ${n0(runs.length)} runs were indoors.`,
+        id: 'indoors', k: 'The treadmill', t: `${n0(indoor.length)} of ${n0(runs.length)} runs were indoors.`,
         p: ['Most of my running that first year was indoors, on a loop. The walks came later in the year, and there were only a few.'],
         facts: [{ l: 'km run indoors', v: n0(indoor.reduce((t, a) => t + kmOf(a), 0)), hot: true }, { l: 'walks', v: n0(walks.length) }],
         cap: 'One dot is one outing, bigger for a longer one, in the order they came.',
@@ -161,21 +161,21 @@ const BUILD = {
     const mayIn = acts.filter((a) => d10(a).slice(5, 7) === '05' && tread(a))
     return [
       top && top.hot ? {
-        id: 'past21', k: 'Past 21 km', t: `${k1(top.km)} km, one step past the half.`,
+        id: 'past21', k: 'A new longest run', t: `${k1(top.km)} km, one step past the half.`,
         p: [`In March I ran ${k1(top.km)} km indoors, further than the half marathon of December.${beaten ? ` It stayed my longest run until ${MONF[parseInt(d10(beaten).slice(5, 7), 10) - 1]} ${d10(beaten).slice(0, 4)}, after the comeback.` : ''}`],
         facts: (() => { const r = all.find((a) => d10(a) === top.iso && Math.abs(kmOf(a) - top.km) < 0.01); return r ? [{ l: 'moving time', v: hmin(minOf(r)), hot: true }, { l: 'a km on average', v: pace(minOf(r) / kmOf(r)) }] : [] })(),
         cap: 'Each step is a new longest run since my first day. The orange step is this year.',
         node: <Ladder steps={ladder} aria={`Each new longest run since 2019: ${ladder.map((x) => `${dayLabel(x.iso)} ${x.iso.slice(0, 4)} ${k1(x.km)} km`).join(', ')}.`} />,
       } : null,
       may.length && mayWet.mm >= 20 ? {
-        id: 'rains', k: 'The long rains', t: 'When the rains came, I ran indoors.',
+        id: 'rains', k: 'May', t: 'When the rains came, I ran indoors.',
         p: [`Having a loop indoors meant the rain did not decide my day. In May the long rains came to Dar es Salaam. I walked outside twice in the middle of the month, and every other outing was a run indoors, the ${parseInt(mayWet.iso.slice(8), 10)}th included, when ${n0(mayWet.mm)} mm of rain fell.`],
         facts: [{ l: 'runs indoors in May', v: n0(mayIn.length), hot: true }, { l: 'mm of rain in May', v: n0(may.reduce((t, d) => t + d.mm, 0)) }],
         cap: 'Each bar is a day of May and its rain. The dot under it is an outing.', wide: true,
         node: <RainDays days={may} aria={`Rain each day of May ${Y} in Dar es Salaam, with my outings: ${n0(mayIn.length)} runs indoors and two walks outside.`} />,
       } : null,
       {
-        id: 'june', k: 'June, the last good month', t: `June: ${n0(jun.length)} outings.`,
+        id: 'june', k: 'Before the gap', t: `June: ${n0(jun.length)} outings.`,
         p: ['The outings picked up in May and June, most of them short runs indoors before work. June was my busiest month of the year.', 'Then July came, and after the first week the log stops.'],
         facts: [{ l: 'km, the longest outing in June', v: k1(Math.max(0, ...jun.filter(isFoot).map(kmOf))), hot: true }, { l: 'km on foot in June', v: n0(sumKm(jun)) }],
         cap: 'Each bar is a week, Sunday to Saturday, as tall as its kilometres on foot.', wide: true,
@@ -224,14 +224,14 @@ const BUILD = {
         node: <KitBars items={mo.map((m) => ({ label: MON[m.i], value: m.v, display: `${pc(m.v)}%`, tone: m.v === Math.max(...mo.map((x) => x.v)) ? 'big' : 'mid' }))} ticks={[0, 0.5, 1]} tickFmt={(v) => `${pc(v)}%`} yCap="days with two outings or more" aria={`Share of days out with two outings or more, by month of ${Y}: ${mo.map((m) => `${MONF[m.i]} ${pc(m.v)}%`).join(', ')}.`} />,
       },
       {
-        id: 'august', k: `August, ${n0(sumKm(aug))} km`, t: 'My biggest month ever.',
+        id: 'august', k: 'August', t: 'My biggest month ever.',
         p: ['I still had the drive to do as many kilometres a day as I could, to see quick results. That month I also took on a big one, the Athletic Brewing 70.3 challenge.', `Morning and evening sessions, and a push here and there: ${n0(augDoubles)} days of the month had two outings or more. And every month from July to December went past ${n0(Math.floor(Math.min(...perMonth(acts, Y, sumKm, 6, 11).map((m) => m.v)) / 10) * 10)} km on foot.`],
         facts: [{ l: 'km on foot in August', v: n0(sumKm(aug)), hot: true }, { l: 'outings', v: n0(aug.length) }, { l: 'km, the longest day', v: k1(Math.max(...aug.filter(isFoot).map(kmOf))) }],
         cap: 'Each bar is a day of August, taller for more kilometres.', wide: true,
         node: <YearMoments acts={all} fromISO={`${Y}-08-01`} toISO={`${Y}-08-31`} events={[{ iso: `${Y}-08-14`, label: 'First 30 km, indoors' }, ...(big ? [{ iso: big.from, label: `The ${big.len}-day streak begins` }] : [])].filter((e) => e.iso.slice(5, 7) === '08')} aria={`Every day of August ${Y}: ${n0(sumKm(aug))} km on foot in ${aug.length} outings.`} />,
       },
       big ? {
-        id: 'streak', k: 'One hundred and nine days', t: `${n0(big.len)} days in a row.`,
+        id: 'streak', k: 'The long streak', t: `${n0(big.len)} days in a row.`,
         p: [`From the end of ${MONF[parseInt(big.from.slice(5, 7), 10) - 1]} to the middle of ${MONF[parseInt(big.to.slice(5, 7), 10) - 1]} I did not miss a day.${second ? ` The streak before it had run ${n0(second.len)} days.` : ''}`, 'I do not remember what ended them, maybe a busy day here and there and no target to hold me. I remember it was painful to miss a day.'],
         facts: [{ l: 'km on foot in those days', v: n0(sumKm(inRange(all, big.from, big.to))), hot: true }, { l: 'outings in those days', v: n0(inRange(all, big.from, big.to).length) }],
         cap: 'Weeks run Sunday to Saturday. The orange line under the calendar is the long streak.', wide: true,
@@ -245,7 +245,7 @@ const BUILD = {
         node: <KitBars items={kud.map((m) => ({ label: MON[m.i], value: m.v, display: n0(m.v), tone: m.v === kudMax ? 'big' : 'mid' }))} ticks={ticksTo(kudMax, kudMax > 40 ? 20 : 10)} yCap="kudos an outing" aria={`Average kudos an outing, by month of ${Y}: ${kud.map((m) => `${MONF[m.i]} ${n0(m.v)}`).join(', ')}.`} />,
       },
       thirty.length >= 4 ? {
-        id: 'thirty', k: 'Thirty, twice in a row', t: 'Two days of 30 km, twice.',
+        id: 'thirty', k: 'Back to back', t: 'Two days of 30 km, twice.',
         p: ['Twice in December I ran 30 km indoors on two days in a row: in the middle of the month, and again on the last two days of the year.', (() => { const eve = act(acts, `${Y}-12-24`, 'Run'); return `The month came to ${n0(sumKm(acts.filter((a) => d10(a).slice(5, 7) === '12')))} km on foot.${eve ? ` On Christmas Eve I ran ${k1(kmOf(eve))} km as part of a 300K endurance challenge.` : ''}` })()],
         facts: [{ l: 'km in those four days', v: n0(thirty.reduce((t, a) => t + kmOf(a), 0)), hot: true }],
         cap: 'The four days of 30 km, two pairs.',
@@ -312,7 +312,7 @@ const BUILD = {
         node: <BestDay acts={acts} aria={`The marathon, ${k1(kmOf(mara))} km, against every other outing of ${Y}.`} />,
       } : null,
       run300.length >= 2 ? {
-        id: 'run300', k: 'Months of 300 km', t: `${run300.length === 5 ? 'Five' : n0(run300.length)} months of 300 km running.`,
+        id: 'run300', k: 'Consistency', t: `${run300.length === 5 ? 'Five' : n0(run300.length)} months of 300 km running.`,
         p: [`The running was at its height in the first half of the year. I ran 300 km or more in ${listOf(run300.map((m) => MONF[m.i]))}.`, since ? `${MONF[lastBig.i]} was the last month like that. No month since has reached 300 km of running, and the nearest was ${MONF[parseInt(since.ym.slice(5), 10) - 1]} ${since.ym.slice(0, 4)}, at ${n0(since.v)} km.` : ''],
         facts: [{ l: 'km run, the biggest month', v: n0(runMax), hot: true }],
         cap: 'Each bar is a month of running, trail runs included. The orange months passed 300 km.',
@@ -326,7 +326,7 @@ const BUILD = {
         node: <KitBars items={elMo.map((m) => ({ label: MON[m.i], value: m.v, display: named[m.i] && m.v >= 300 ? (m.v >= elMax * 0.99 ? `${n0(m.v)} m` : '') : '', tone: named[m.i] ? 'big' : 'mid' }))} ticks={ticksTo(elMax, elMax > 2000 ? 1000 : 500)} yCap="m climbed" keys={[{ tone: 'big', label: 'a month with a mountain day' }, { tone: 'mid', label: 'other months' }]} aria={`Climbing on foot each month of ${Y}: ${elMo.map((m) => `${MONF[m.i]} ${n0(m.v)} m`).join(', ')}.`} />,
       },
       {
-        id: 'walks', k: 'Walking passes running', t: nW > nR ? 'More walks than runs.' : 'Walks and runs, side by side.',
+        id: 'walks', k: 'A change', t: nW > nR ? 'More walks than runs.' : 'Walks and runs, side by side.',
         p: [`${n0(nW)} walks against ${n0(nR)} runs${nW > nR ? ': the first year my walks outnumbered my runs' : ''}.`, cross > 0 ? `The lead changed hands during the year, and the walks only went ahead for good in ${MONF[cross]}.` : cross === 0 ? 'The walks were ahead all year.' : ''],
         facts: [{ l: 'km walked', v: n0(acts.filter((a) => a.sport_type === 'Walk').reduce((t, a) => t + kmOf(a), 0)), hot: true }, { l: 'km run', v: n0(acts.filter((a) => a.sport_type === 'Run').reduce((t, a) => t + kmOf(a), 0)) }],
         cap: 'Both lines add up through the year. Where the orange line passes the grey one, the walks took the lead.',
@@ -402,13 +402,13 @@ const BUILD = {
         node: <YearMoments acts={all} fromISO={`${Y}-02-20`} toISO={`${Y}-04-30`} events={[{ iso: `${Y}-02-26`, label: 'The Kilimanjaro Half' }, { iso: `${Y}-03-06`, label: 'Kilimanjaro, four days' }, { iso: `${Y}-03-24`, label: 'The challenge, four days of 25 km' }, { iso: `${Y}-04-30`, label: 'Mount Hanang' }]} aria={`Every day from late February to the end of April ${Y}.`} />,
       },
       strength.length >= 5 ? {
-        id: 'strength', k: 'Runs and strength', t: 'A short run, then 50 squats.',
+        id: 'strength', k: 'Strength', t: 'A short run, then 50 squats.',
         p: [`From the middle of April I often finished a short run with 50 squats or 50 push-ups. There were ${n0(strength.length)} such runs on ${n0(new Set(strength.map((x) => d10(x.a))).size)} days of the year${strengthNext ? `, and the habit came back in ${Y + 1}, with ${n0(strengthNext)} more` : ''}.`],
         cap: 'One dot is one run, bigger for a longer one, in the order they came.',
         node: <DotRows rows={[{ label: 'with squats', acts: strength.filter((x) => x.kind === 'S').map((x) => x.a), hot: true }, { label: 'with push-ups', acts: strength.filter((x) => x.kind === 'P').map((x) => x.a) }, { label: 'with both', acts: strength.filter((x) => x.kind === 'B').map((x) => x.a) }]} aria={`Runs of ${Y} finished with squats or push-ups: ${strength.length} in all.`} />,
       } : null,
       {
-        id: 'breather', k: 'The breather', t: 'After the spring, a breather.',
+        id: 'breather', k: 'The quiet months', t: 'After the spring, a breather.',
         p: [`After so much in the spring, the rest of the year went quieter. ${MONF[light[0].i]} and ${MONF[light[1].i]} were my lightest months. Quiet months like these come naturally for me, a breather after the fatigue of the months before, and then I kick it back again.`],
         facts: [{ l: 'km on foot from January to April', v: n0(spring.reduce((t, m) => t + m.v, 0)), hot: true }, { l: 'km in the eight months after', v: n0(rest.reduce((t, m) => t + m.v, 0)) }],
         cap: 'Each bar is a month, as tall as its kilometres on foot. The grey months came after the spring.',
@@ -452,21 +452,21 @@ const BUILD = {
         node: <SlopeCards items={jan.map((a, i) => slope(a, i === jan.length - 1 ? 'Up to Mweka Gate' : 'Trail run on Kilimanjaro', { hot: i === jan.length - 1 }))} aria="Three trail runs on Kilimanjaro in January." />,
       } : null,
       named.length ? {
-        id: 'countries', k: `${countries.length === 5 ? 'Five' : countries.length} countries`, t: `The habit came with me to ${countries.length === 5 ? 'five' : countries.length} countries.`,
+        id: 'countries', k: 'Travel', t: `The habit came with me to ${countries.length === 5 ? 'five' : countries.length} countries.`,
         p: [`That year I switched to a remote job, and consultancies took me to ${named.slice(0, -1).join(', ')} and ${named[named.length - 1]}. In South Africa I toured Pilanesberg National Park and took a morning walk to Waterfall City in Sandton.`, 'Wherever the work was, I found time to go out, even when a day only had room for a short outing.'],
         facts: [{ l: 'outings outside Tanzania', v: n0(acts.filter((a) => { const c = (geo[a.activity_key] || {}).country; return c && c !== 'Tanzania' }).length), hot: true }],
         cap: 'Each bar is a day, taller for more kilometres, in the colour of its country. The palest bars have no place on the map, mostly indoors.', wide: true,
         node: <YearMoments acts={all} fromISO={`${Y}-01-01`} toISO={`${Y}-12-31`} colorBy="country" geoByKey={geo} events={[{ iso: `${Y}-04-27`, label: 'South Africa' }, { iso: `${Y}-05-28`, label: 'Kenya' }, { iso: `${Y}-08-18`, label: 'Rwanda' }, { iso: `${Y}-10-20`, label: 'Malawi' }]} aria={`Every day of ${Y}, in the colour of the country: ${countries.join(', ')}.`} />,
       } : null,
       {
-        id: 'september', k: 'The quiet September', t: `${MONF[moMin.i]}, the quietest month.`,
+        id: 'september', k: 'A pause', t: `${MONF[moMin.i]}, the quietest month.`,
         p: ['I was juggling several jobs: the remote job, travel for a retreat and preparing for a consultancy in Malawi, and at the same time a camping trip to Mikumi. The busy schedule left me little room to log anything.'],
         facts: [{ l: 'outings in September', v: n0(sep.length), hot: true }, { l: 'km on foot', v: n0(sumKm(sep)) }],
         cap: 'Each bar is a month, as tall as its number of outings.',
         node: <KitBars items={mo.map((m) => ({ label: MON[m.i], value: m.v, display: m.i === moMin.i || m.v === Math.max(...mo.map((x) => x.v)) ? n0(m.v) : '', tone: m.i === moMin.i ? 'big' : 'mid' }))} ticks={ticksTo(Math.max(...mo.map((m) => m.v)), 10)} yCap="outings" aria={`Outings each month of ${Y}: ${mo.map((m) => `${MONF[m.i]} ${m.v}`).join(', ')}.`} />,
       },
       st && st.fullLen >= 30 ? {
-        id: 'streak', k: `${st.fullLen === 67 ? 'Sixty-seven' : n0(st.fullLen)} days`, t: `${n0(st.fullLen)} days in a row, into the new year.`,
+        id: 'streak', k: 'The long streak', t: `${n0(st.fullLen)} days in a row, into the new year.`,
         p: [`From the last day of ${MONF[parseInt(st.from.slice(5, 7), 10) - 1]} I went out every day, much of it in Malawi, and the run of days carried on into ${Y + 1}.`, (() => { const h = act(acts, `${Y}-11-10`, 'Run'); return `In its first days I counted down to Poppy Day on 11 November, with a run every day${h && kmOf(h) >= 21 ? ` and a half marathon${tread(h) ? ' indoors' : ''} on the Sunday before` : ''}.` })()],
         facts: [{ l: `outings in ${MONF[10]}`, v: n0(acts.filter((a) => d10(a).slice(5, 7) === '11').length), hot: true }, { l: `km on foot in ${MONF[10]}`, v: n0(sumKm(acts.filter((a) => d10(a).slice(5, 7) === '11'))) }],
         cap: 'Weeks run Sunday to Saturday, each day in the colour of its country; the palest days have no place on the map. The orange line is the streak.', wide: true,
@@ -516,7 +516,7 @@ const BUILD = {
         node: <YearMoments acts={all} fromISO={`${Y}-01-01`} toISO={raceISO} events={[{ iso: `${Y}-01-11`, label: 'A long run, 27.2 km' }, { iso: `${Y}-02-19`, label: 'Mweka Gate and down to Kibosho' }, { iso: raceISO, label: 'The Kilimanjaro Half' }]} aria={`Every day of ${Y} up to the Kilimanjaro Half.`} />,
       } : null,
       trip ? {
-        id: 'bondwa', k: 'Bondwa in the rain', t: 'My biggest climb, in the rain.',
+        id: 'bondwa', k: 'Bondwa Peak', t: 'My biggest climb, in the rain.',
         p: [`At the end of March I went back to Bondwa Peak. The rain was so heavy that everything was slippery, and I climbed ${n0(trip.climb)} m, more than on any other outing I have done.`],
         facts: [{ l: 'km', v: k1(trip.km), hot: true }, { l: 'moving time', v: hmin(trip.moving) }],
         cap: 'Every trip to Bondwa Peak: height against the distance walked. The orange line is this one.',
@@ -524,21 +524,21 @@ const BUILD = {
         node: <BondwaClimbs trips={ulu.trips} feature={trip.trip} aria={`Every trip to Bondwa Peak, with ${Y} in orange: ${n0(trip.climb)} m climbed.`} />,
       } : null,
       han.length >= 2 ? {
-        id: 'hanang', k: 'The Hanang race', t: 'Back on Hanang, for a race.',
+        id: 'hanang', k: 'The mountain', t: 'Back on Hanang, for a race.',
         p: ['At the end of May I went back to Hanang for the adventure race, out to Little Ngorongoro. With the camping, it gave me a few days away from the busy city.'],
         cap: 'My days on Hanang. Each shape is one outing: wider for more distance, taller for more climb.',
         more: more('/hanang', 'The Hanang chapter →'),
         node: <SlopeCards items={han.map((a) => slope(a, d10(a).startsWith(String(Y)) ? 'The adventure race' : d10(a) < `${Y}` ? 'The first day on Hanang' : 'The race again', { hot: d10(a).startsWith(String(Y)) }))} aria="My days on Hanang." />,
       } : null,
       bigMo.i === 6 ? {
-        id: 'july', k: 'The big July', t: 'July, my month of the year.',
+        id: 'july', k: 'Midyear', t: 'July, my month of the year.',
         p: [`July went furthest, ${n0(bigMo.v)} km on foot, against ${n0(nextMo.v)} in ${MONF[nextMo.i]}, the next best. In the middle of the month I also took on 10,000 steps a day for 21 days.`],
         facts: [{ l: 'outings in July', v: n0(jul.length), hot: true }, { l: 'days out in July', v: n0(daysOut(jul)) }],
         cap: 'Each bar is a month, as tall as its kilometres on foot.',
         node: <KitBars items={kmMo.map((m) => ({ label: MON[m.i], value: m.v, display: m === bigMo || m === nextMo ? `${n0(m.v)} km` : '', tone: m === bigMo ? 'big' : 'mid' }))} ticks={ticksTo(bigMo.v, 100)} yCap="km on foot" aria={`Kilometres on foot each month of ${Y}: ${kmMo.map((m) => `${MONF[m.i]} ${n0(m.v)} km`).join(', ')}.`} />,
       } : null,
       {
-        id: 'outside', k: 'Running goes outside', t: 'My running moved outside.',
+        id: 'outside', k: 'Off the treadmill', t: 'My running moved outside.',
         p: [`${n0(outY.length)} runs outside and ${n0(outY.reduce((t, a) => t + kmOf(a), 0))} km in ${Y}, against ${n0(prevOut.length)} runs and ${n0(prevOut.reduce((t, a) => t + kmOf(a), 0))} km the year before.`],
         facts: [{ l: 'km, the longest run outside', v: k1(Math.max(0, ...outY.map(kmOf))), hot: true }, { l: 'm up on runs outside', v: n0(outY.reduce((t, a) => t + elOf(a), 0)) }],
         cap: 'Each bar is a month of running: grey indoors, orange outside.',
@@ -593,7 +593,7 @@ const BUILD = {
     const site = inRange(acts, `${Y}-10-06`, `${Y}-10-13`).filter(isFoot)
     return [
       st ? {
-        id: 'everyday', k: 'Every day', t: goal.met ? 'The finish line.' : s.activeDays === Math.round((tOf(last) - tOf(`${Y}-01-01`)) / DAY) + 1 ? 'Every day, on purpose.' : `${n0(st.len)} days in a row.`,
+        id: 'everyday', k: 'The streak', t: goal.met ? 'The finish line.' : s.activeDays === Math.round((tOf(last) - tOf(`${Y}-01-01`)) / DAY) + 1 ? 'Every day, on purpose.' : `${n0(st.len)} days in a row.`,
         p: [goal.met ? 'I started this streak to stop missing days, and the first target was 31 December. I reached it. The next is 31 December 2028, three calendar years, and after that five.' : 'I started this streak to stop missing days. The first target is 31 December, and after that three years, then five.', 'Goals and targets get me out of the door on a tired evening, and so does the pain of missing a day. Once I get the rhythm, a missed day feels like a debt I have to repay.'],
         facts: [{ l: 'days in a row, still going', v: n0(st.fullLen), hot: true }, { l: 'days this year', v: n0(s.activeDays) }],
         cap: 'Weeks run Sunday to Saturday, each day in the colour of its longest outing. The orange line is the streak.', wide: true,
@@ -615,7 +615,7 @@ const BUILD = {
         ),
       } : null,
       rk && rk.length ? {
-        id: 'fifty', k: 'Fifty trips', t: rk.length >= 50 ? 'Trip L, and 2,000 on Strava.' : `${rk.length} trips to Ras Kilomoni.`,
+        id: 'fifty', k: 'Ras Kilomoni', t: rk.length >= 50 ? 'Trip L, and 2,000 on Strava.' : `${rk.length} trips to Ras Kilomoni.`,
         p: ['Going to Ras Kilomoni 50 times is no joke, given its terrain and the weather. I knew trip L would also be my 2,000th activity on Strava, and I had been waiting patiently for the badge it gives.', 'It was a beautiful day, and it is what pushed me to start this site and tell my story.', act(acts, `${Y}-08-12`, 'Walk') ? 'Two weeks before it, I marked seven years on Strava with a short evening walk.' : ''],
         facts: [{ l: 'km on those trips', v: n0(rk.reduce((t, r) => t + r.km, 0)), hot: true }, { l: 'km a trip on average', v: k1(rk.reduce((t, r) => t + r.km, 0) / rk.length) }],
         cap: 'One tile is one trip, numbered in Roman numerals.', wide: true,
@@ -623,13 +623,13 @@ const BUILD = {
         node: <RasKilomoni rows={rk} mark={rkLast && rk.length >= 50 ? { n: 50, note: 'trip L, my 2,000th on Strava' } : null} aria={`${rk.length} tiles, one for each trip to Ras Kilomoni.`} />,
       } : null,
       trails.length ? {
-        id: 'trails', k: 'Trails, trails and more trails', t: `${n0(trailDays)} days on trails and hills.`,
+        id: 'trails', k: 'Off road', t: `${n0(trailDays)} days on trails and hills.`,
         p: ['Beyond the streak, the dream is trails: as many as I can, for the beauty of raw nature, especially in the rainy season.', 'In Rukwa I ran the Kalambo Falls festival race, 15 km that came to 17 km on my watch. In Njombe I finally went to Kitulo National Park, on my bucket list for years, and I will be back to spend more time on its trails.'],
         cap: 'Five trail days of the year. Each shape is one outing: wider for more distance, taller for more climb.', wide: true,
         node: <SlopeCards items={trails.map((t) => ({ ...t, hot: t.elev === Math.max(...trails.map((x) => x.elev)) }))} aria="Five trail days of the year." />,
       } : null,
       weru && pande ? {
-        id: 'longtrails', k: 'Two long trail days', t: 'The two longest trail days of the year.',
+        id: 'longtrails', k: 'Big days out', t: 'The two longest trail days of the year.',
         p: ['The longest was a survey of the Weruweru route in Kilimanjaro region in January, as I got ready for the Half. The second came in June, in the Pande Game Reserve.'],
         cap: 'Each shape is one outing: wider for more distance, taller for more climb.',
         node: <SlopeCards items={[slope(weru, 'The Weruweru route', { hot: true }), slope(pande, 'Pande Game Reserve')]} aria={`The two longest trail days of ${Y}: ${k1(kmOf(weru))} km and ${k1(kmOf(pande))} km.`} />,
@@ -641,7 +641,7 @@ const BUILD = {
         node: <SlopeCards items={water} aria="Walks to the Materuni Waterfalls, Lake Ngosi and the Kapologwe Waterfalls." />,
       } : null,
       longRun ? {
-        id: 'long', k: 'The long run', t: `${k1(kmOf(longRun))} km, my longest run outside.`,
+        id: 'long', k: 'Mbweni and back', t: `${k1(kmOf(longRun))} km, my longest run outside.`,
         p: ['A friend and I set out to try 30 km as a long run for the weekend, out to Mbweni and Ras Kilomoni and back. Morning showers kept us cool, and it was one of my best days out, and a good test of endurance.'],
         facts: [{ l: 'moving time', v: hmin(minOf(longRun)), hot: true }, { l: 'm up', v: n0(elOf(longRun)) }],
         cap: 'The orange dot is the long run. The small dots are all my other runs of the year.', wide: true,
@@ -662,13 +662,13 @@ const BUILD = {
         node: <TwoLines years={MON.slice(0, lastMo + 1)} xLabels={MON.slice(0, lastMo + 1)} xCap="month" yCap={`km${SO}`} a={{ label: 'Runs', values: Rk }} b={{ label: 'Walks', values: Wk }} cross={cross} aria={`Kilometres walked and run adding up through ${Y}: ${n0(Wk[Wk.length - 1])} km walked and ${n0(Rk[Rk.length - 1])} km run on the road and indoors.`} />,
       } : null,
       marks.every((x) => x.hit) ? {
-        id: 'thousand', k: 'Three times 1,000 km', t: '1,000 km, three times over.',
+        id: 'thousand', k: 'The totals', t: '1,000 km, three times over.',
         p: [`I passed 1,000 km on foot in ${MONF[parseInt(marks[0].hit.slice(5, 7), 10) - 1]}, 1,000 km of running, trail runs included, in ${MONF[parseInt(marks[1].hit.slice(5, 7), 10) - 1]}, and 1,000 km of walking in ${MONF[parseInt(marks[2].hit.slice(5, 7), 10) - 1]}.`, 'My goal for the year is 1,200 km of each.'],
         cap: 'Each line adds up its kilometres through the year. The dot is the day it passed 1,000 km.',
         node: <MarkLines series={marks} target={1000} year={Y} toISO={last} aria={`Kilometres adding up through ${Y}: 1,000 km on foot by ${dayLabel(marks[0].hit)}, of running by ${dayLabel(marks[1].hit)}, of walking by ${dayLabel(marks[2].hit)}.`} />,
       } : null,
       site.length >= 4 ? {
-        id: 'site', k: 'Building this site', t: 'Building this site, and still going out.',
+        id: 'site', k: 'The project', t: 'Building this site, and still going out.',
         p: ['While I built this site I kept the streak going, often with a run late at night.'],
         facts: [{ l: 'outings on foot, 6 to 13 October', v: n0(site.length), hot: true }, { l: 'km on foot', v: n0(sumKm(site)) }],
         cap: 'Each bar is a day, taller for more kilometres.', wide: true,
@@ -714,19 +714,19 @@ const hm = (min) => hmin(min)
 const raceBy = (rs, iso) => rs.find((r) => r.date === iso)
 
 const RACE_NOTE = {
-  2021: (rs) => ({ k: 'My first races', t: 'Two races, both 10 km.', p: [
+  2021: (rs) => ({ k: 'Start lines', t: 'Two races, both 10 km.', p: [
     (() => { const a = raceBy(rs, '2021-11-07'); return a ? `My first race was the NBC Dodoma Marathon, 10 km with ${n0(a.prs)} PRs on the way.` : '' })(),
     'Before it, in October, I ran a survey of a marathon route in the city. Four weeks after Dodoma came my second race, the UDSM Marathon in Dar es Salaam.',
   ] }),
-  2022: (rs) => ({ k: 'Four races', t: 'Four races, and my first Selous.', p: [
+  2022: (rs) => ({ k: 'Start lines', t: 'Four races, and my first Selous.', p: [
     (() => { const a = raceBy(rs, '2022-08-20'); return a ? `The Selous Trail Marathon in Morogoro was the biggest climb of them, ${n0(a.elev)} m up, and with ${n0(a.kudos)} kudos it became my most cheered outing of the year.` : '' })(),
     'Before it came a virtual half marathon, indoors in May, then the NBC Marathon in Dodoma and the CRDB Marathon in Dar es Salaam, 10 km each, and I walked both.',
   ], cheered: true }),
-  2023: () => ({ k: 'Race season', t: 'Five races in nine weeks.', p: [
+  2023: () => ({ k: 'Start lines', t: 'Five races in nine weeks.', p: [
     'Racing took over the middle of the year. From the end of June to the end of August came the JKT Marathon and the NBC Marathon in Dodoma, 10 km each, the CRDB Marathon in Dar es Salaam, the Selous Trail Marathon in Morogoro, and a week after Selous the Dar Night Run.',
     'Between them I took a short evening walk at Magoroto Lake in Tanga region, my first outing there.',
   ] }),
-  2024: (rs, ctx) => ({ k: 'Three races', t: 'Three races, one of them in the rain.', p: [
+  2024: (rs, ctx) => ({ k: 'Start lines', t: 'Three races, one of them in the rain.', p: [
     (() => { const a = raceBy(rs, '2024-02-25'), prev = (ctx.kili || []).find((k) => String(k.year) === '2023'); return a ? `The second Kilimanjaro Half went better than the first${prev && Number(prev.moving_min) > a.min ? `, ${n0(Number(prev.moving_min) - a.min)} minutes quicker` : ''}, with ${n0(a.prs)} PRs on the way.` : '' })(),
     (() => { const w = (ctx.weather || []).filter((r) => Number(r.outdoor_foot) > 0); const d = w.find((r) => r.date === '2024-05-05'); const top = w.reduce((b, r) => (Number(r.rain_mm) > Number(b.rain_mm) ? r : b), w[0] || {}); return `The Dar City Marathon in May fell on ${d && top && top.date === d.date ? 'the wettest day I have ever gone out in' : 'one of the wettest days I have gone out in'}, and I walked its 10 km all the same. In July I walked the NBC Dodoma Marathon, 10 km again.` })(),
   ] }),
@@ -734,7 +734,7 @@ const RACE_NOTE = {
     (() => { const a = raceBy(rs, '2025-07-27'), b = raceBy(rs, '2025-09-28'); return a && b ? `The longer races came in the second half of the year. I ran the NBC Dodoma Half in July${a.indoor ? ' indoors' : ''}, and in September I walked the Saifee Hospital Half Marathon in Dar es Salaam.` : '' })(),
     (() => { const a = raceBy(rs, '2025-08-23'); return a ? `In between I went back to the Selous Trail for the third time, and climbed ${n0(a.elev)} m.` : '' })(),
   ] }),
-  2026: (rs, ctx) => ({ k: 'Six races', t: 'Six races, two of them virtual.', p: [
+  2026: (rs, ctx) => ({ k: 'Start lines', t: 'Six races, two of them virtual.', p: [
     (() => { const b = raceBy(rs, '2026-05-09'); return `A virtual race lets me race wherever I am. In April I ran the Pope's Africa Marathon 10 km on my own route in Dar es Salaam${b ? `, and in May a virtual half marathon in Dodoma` : ''}.` })(),
     (() => { const a = raceBy(rs, '2026-08-29'); return a ? `The last race of the year${ctxLast(ctx.all) < '2026-12-31' ? ' so far' : ''} was the Dar Night Run, with ${n0(a.prs)} PRs, the day after my 2,000th activity on Strava.` : '' })(),
   ] }),
@@ -747,7 +747,7 @@ function racesCh(ctx) {
   const o = RACE_NOTE[Y] ? RACE_NOTE[Y](rs, ctx) : {}
   const km = rs.reduce((t, r) => t + r.km, 0)
   return {
-    id: 'races', k: o.k || `${WORDN[rs.length] || n0(rs.length)} ${rs.length === 1 ? 'race' : 'races'}`,
+    id: 'races', k: o.k || 'Start lines',
     t: o.t || `${WORDN[rs.length] || n0(rs.length)} ${rs.length === 1 ? 'race' : 'races'}.`,
     p: o.p || [`I took part in ${rs.map((r) => r.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
     facts: [{ l: 'km raced', v: n0(km), hot: true }, { l: 'm climbed on race days', v: n0(rs.reduce((t, r) => t + r.elev, 0)) }],
@@ -853,7 +853,7 @@ function cheerCh(ctx) {
     p = [`My most cheered outing of the year came on ${dayLabel(d10(top))}, a ${({ Run: 'run', Walk: 'walk', TrailRun: 'trail run', Hike: 'hike' })[top.sport_type]} of ${k1(kmOf(top))} km.`]
   }
   return {
-    id: 'cheer', k: 'The most cheered outing', t, p,
+    id: 'cheer', k: 'Kudos', t, p,
     cap: 'One dot is one outing on foot, higher for more kudos. The orange one is the most cheered.', wide: true,
     node: <KudosDots acts={acts} year={Y} aria={`Kudos on each outing on foot in ${Y}, the most on ${dayLabel(d10(top))}: ${n0(kd(top))}.`} />,
   }

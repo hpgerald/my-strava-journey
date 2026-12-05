@@ -305,7 +305,7 @@ export default function WhatItMeans() {
         <hr className="rule rule--faint" />
         <StorySection
           id="wm-long"
-          eyebrow={`${num()} · Long days together`}
+          eyebrow={`${num()} · Clusters`}
           title="Long days come in bunches."
           statement={<>
             A long day rarely comes alone. The days before it are busier than usual, and the day after I am usually out again, often

@@ -271,7 +271,7 @@ export default function Records() {
         <hr className="rule rule--faint" />
         <StorySection
           id="rc-long"
-          eyebrow={`${num()} · The longest outings`}
+          eyebrow={`${num()} · Distance`}
           title='The longest days.'
           statement={<>
             The long days left the treadmill. Every run past 30 km on it came between {fmtMonth(treadOver30[0]?.date)} and{' '}
@@ -423,7 +423,7 @@ export default function Records() {
             <hr className="rule rule--faint" />
             <section className="sgrid" aria-labelledby="rc-mtn">
               <div className="sgrid__head">
-                <Eyebrow>{num()} · The mountains</Eyebrow>
+                <Eyebrow>{num()} · High ground</Eyebrow>
                 <h2 id="rc-mtn" className="section-head__title">Three records were set on&nbsp;mountains.</h2>
               </div>
               <ul className="bk-refs">
@@ -436,7 +436,7 @@ export default function Records() {
             <hr className="rule rule--faint" />
             <section className="sgrid" aria-labelledby="rc-mtn">
               <div className="sgrid__head">
-                <Eyebrow>{num()} · The mountains</Eyebrow>
+                <Eyebrow>{num()} · High ground</Eyebrow>
                 <h2 id="rc-mtn" className="section-head__title">Three records were set on&nbsp;mountains.</h2>
               </div>
               <ul className="spart-doors">
@@ -658,7 +658,7 @@ export default function Records() {
         <hr className="rule rule--faint" />
         <StorySection
           id="rc-maths"
-          eyebrow={`${num()} · Records and chance`}
+          eyebrow={`${num()} · Odds`}
           title={dP.length > R.expected ? 'More records than chance.' : 'Fewer records than chance.'}
           statement={<>
             My records were not luck alone. If my outings had come in a random order, the distance record would have broken far fewer

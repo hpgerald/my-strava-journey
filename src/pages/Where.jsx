@@ -595,7 +595,7 @@ export default function Where() {
             <hr className="rule rule--faint" />
             <StorySection
               id="wh-rain"
-              eyebrow={`${num()} · Rain`}
+              eyebrow={`${num()} · Weather`}
               title="Out in the rain too."
               cases={[13]}
               statement={<>
@@ -647,7 +647,7 @@ export default function Where() {
         <hr className="rule rule--faint" />
         <StorySection
           id="wh-maths"
-          eyebrow={`${num()} · How spread out`}
+          eyebrow={`${num()} · Reach`}
           title="How widely they spread."
           leftNote={<>A year that scores four is as spread out as four regions with equal shares. Years with fewer than 50 outings in Tanzania are left out.</>}
           statement={<>
@@ -699,7 +699,7 @@ export default function Where() {
         <hr className="rule rule--faint" />
         <section className="sgrid" aria-labelledby="wh-places">
           <div className="sgrid__head">
-            <Eyebrow>{num()} · Each place on its own</Eyebrow>
+            <Eyebrow>{num()} · Every region</Eyebrow>
             <h2 id="wh-places" className="section-head__title">The places, one by&nbsp;one.</h2>
           </div>
           <ul className="sp-cards wh-cards">

@@ -293,7 +293,7 @@ export default function Timeline() {
             <hr className="rule rule--faint" />
             <section className="sgrid" aria-labelledby="tl-day">
               <div className="sgrid__head">
-                <Eyebrow>{num()} · Any day</Eyebrow>
+                <Eyebrow>{num()} · Explore</Eyebrow>
                 <h2 id="tl-day" className="section-head__title">Pick a day, any&nbsp;day.</h2>
               </div>
               <p className="sgrid__statement">Every day from my first upload to the latest refresh: what I did, where the day sat in the habit, and the same date in the other years.</p>

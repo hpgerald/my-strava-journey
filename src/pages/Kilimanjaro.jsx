@@ -130,7 +130,7 @@ export default function Kilimanjaro() {
 
       <Band at={[s[1].end, s[2].end]}>
         <Scene
-          label="One hut at a time"
+          label="Stage by stage"
           title="I almost quit at the first hut."
           figTitle="The climb, stage by stage"
           fig={<KiliClimb stages={s} profile={KX.profile} peaks={{ rim: KX_RIM, top: KX_TOP }}

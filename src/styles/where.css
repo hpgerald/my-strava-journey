@@ -94,3 +94,10 @@
 .rmo__sw--dot { border-radius: 50%; background: var(--accent); }
 .book .rmo__dot, .rmo--still .rmo__dot { transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .rmo__dot { transform: none; transition: none; } }
+
+/* the map and the country list end on one line: the map's key sits at its foot */
+@media (min-width: 60.01rem) {
+  .wh-africa { align-items: stretch; }
+  .wh-africa__map { display: flex; flex-direction: column; }
+  .wh-africa__map > :last-child { margin-top: auto; }
+}

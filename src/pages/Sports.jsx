@@ -336,7 +336,7 @@ export default function Sports() {
         <hr className="rule rule--faint" />
         <StorySection
           id="sp-tread"
-          eyebrow={`${num()} · ${book ? 'The treadmill' : 'Indoors and out'}`}
+          eyebrow={`${num()} · ${book ? 'The treadmill' : 'Where I run'}`}
           title={`${pc(treadShare)}% of running was indoors.`}
           statement={<>
             More of my running is outside every year. The treadmill years peaked with a full marathon in one room, 42.7 km, and in 2026,
@@ -393,7 +393,7 @@ export default function Sports() {
         <hr className="rule rule--faint" />
         <StorySection
           id="sp-pace"
-          eyebrow={`${num()} · Pace`}
+          eyebrow={`${num()} · Speed`}
           title="Each sport has its pace."
           statement={<>
             The treadmill makes me look faster than I am. On it my usual kilometre takes under six minutes; on the road at the
@@ -454,7 +454,7 @@ export default function Sports() {
             <hr className="rule rule--faint" />
             <StorySection
               id="sp-walks"
-              eyebrow={`${num()} · The walks`}
+              eyebrow={`${num()} · Distance`}
               title="The typical walk grew."
               statement={<>
                 My walks got longer. From {w0.year} to 2024, about half of them were short, under 3 km. In 2025 that started to change,
@@ -514,7 +514,7 @@ export default function Sports() {
         <hr className="rule rule--faint" />
         <StorySection
           id="sp-long"
-          eyebrow={`${num()} · The long days`}
+          eyebrow={`${num()} · Endurance`}
           title={earlyLong && earlyLong === earlyTread && lastLongOut > latest.long.tread ? 'Long days moved outdoors.' : `${n0(longAll)} half marathons or more.`}
           statement={<>
             Long days used to mean the treadmill. Before my first half marathon outside, 22.7 km on the trails of Morogoro in 2023,
@@ -570,7 +570,7 @@ export default function Sports() {
         <hr className="rule rule--faint" />
         <StorySection
           id="sp-climb"
-          eyebrow={`${num()} · The climb`}
+          eyebrow={`${num()} · Elevation`}
           title="Hikes climb the most."
           leftNote={<>I drew the slopes steeper than they really are.</>}
           statement={<>
@@ -683,7 +683,7 @@ export default function Sports() {
         <hr className="rule rule--faint" />
         <StorySection
           id="sp-doubles"
-          eyebrow={`${num()} · A run and a walk on the same day`}
+          eyebrow={`${num()} · Doubles`}
           title='A run and a walk, hours apart.'
           statement={<>
             As the habit settled, I stopped splitting my days. In the early years I often did doubles, a run in the
@@ -933,7 +933,7 @@ export default function Sports() {
         <hr className="rule rule--faint" />
         <section className="sgrid" aria-labelledby="sp-edges">
           <div className="sgrid__head">
-            <Eyebrow>{num()} · Biggest days</Eyebrow>
+            <Eyebrow>{num()} · Peaks</Eyebrow>
             <h2 id="sp-edges" className="section-head__title">Each sport&rsquo;s biggest&nbsp;day.</h2>
           </div>
           <ul className="yrecs">

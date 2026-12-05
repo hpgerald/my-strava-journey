@@ -143,7 +143,7 @@ export function Scene({ label, title, children, foot, figTitle, fig, note, read,
   const text = useRef(null)
   const figure = useRef(null)
   const [want, setWant] = useState(0)
-  // when the words run longer than the figure, the figure grows to end with them
+  // the chart beside the words takes the height that makes both end on one line
   useLayoutEffect(() => {
     const t = text.current, f = figure.current
     if (!t || !f || typeof ResizeObserver === 'undefined') return undefined
@@ -152,17 +152,22 @@ export function Scene({ label, title, children, foot, figTitle, fig, note, read,
       const beside = f.getBoundingClientRect().left > head.getBoundingClientRect().left + 10
       if (!beside) { setWant(0); return }
       // on a wide screen the ledger runs under both columns, so only the words
-      // above it set the height the figure should reach
+      // above it set the line both columns should end on
       const kids = [...t.children].filter((k) => !k.classList.contains('mtn-scene__foot') || k.getBoundingClientRect().width < f.getBoundingClientRect().width)
-      const gap = parseFloat(getComputedStyle(t).rowGap) || 0
-      const words = kids.reduce((s, k) => s + k.getBoundingClientRect().height, 0) + gap * Math.max(0, kids.length - 1)
-      const around = [...f.children].filter((k) => !k.hasAttribute('data-scene-chart')).reduce((s, k) => { const c = getComputedStyle(k); return s + k.getBoundingClientRect().height + parseFloat(c.marginTop) + parseFloat(c.marginBottom) }, 0)
-      const next = Math.max(0, Math.round(words - around))
+      const wordsEnd = Math.max(...kids.map((k) => k.getBoundingClientRect().bottom))
+      const last = [...f.children].filter((k) => k.getBoundingClientRect().height > 0).pop()
+      const figEnd = last ? last.getBoundingClientRect().bottom : f.getBoundingClientRect().bottom
+      // the chart's drawing takes up the difference, so both columns end level
+      const svg = f.querySelector('[data-scene-chart] svg')
+      const cur = svg ? svg.getBoundingClientRect().height : 0
+      if (!cur) return
+      const next = Math.max(0, Math.round(cur + (wordsEnd - figEnd)))
       setWant((prev) => (Math.abs(prev - next) > 2 ? next : prev))
     }
     measure()
     const ro = new ResizeObserver(measure)
     ;[...t.children].forEach((k) => ro.observe(k))
+    ro.observe(f)
     window.addEventListener('resize', measure)
     return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
   }, [])

@@ -1,0 +1,60 @@
+// Words beside a picture must start and end on the same lines. CSS does most of
+// it: the two columns stretch to one height, the key numbers sit at the foot of
+// the words and the caption at the foot of the picture. What CSS cannot fix is
+// a picture much taller than its words with nothing at their foot (or words
+// much longer than the picture). Such a block is set one above the other
+// instead: the words at a reading measure, the picture under them.
+//
+// Measured once the charts have drawn, again when the window changes width and
+// whenever a block's content changes (a new year on Year in Sport).
+
+const GAP = 24 // px two column ends may differ by
+const BLOCKS = [
+  // a year's section: its words, its picture, and the key numbers under the words
+  { sel: '.yset__grid', words: ':scope > .yset__words', fig: ':scope > .yset__fig', foot: '.yset__facts', stack: 'yset__grid--wide', skip: (el) => el.classList.contains('yset__grid--wide') && !el.dataset.lvStack },
+  // a mountain scene: its words and its figure
+  { sel: '.mtn-scene', words: '.mtn-scene__head', fig: ':scope > .mtn-scene__fig', foot: null, stack: 'mtn-scene--stack', skip: (el) => el.classList.contains('mtn-scene--text') },
+]
+
+const keyOf = (el) => `${Math.round(window.innerWidth)}|${(el.closest('section, .mtn-scene') || el).querySelector('h2')?.textContent || ''}|${el.textContent.length}`
+
+function level(root) {
+  if (!root || !window.matchMedia('(min-width: 64rem)').matches) return
+  for (const b of BLOCKS) {
+    root.querySelectorAll(b.sel).forEach((el) => {
+      if (el.closest('.book')) return
+      // a block set by this script whose own class React has since reset
+      if (el.dataset.lvStack && !el.classList.contains(b.stack)) { delete el.dataset.lvStack; delete el.dataset.lvKey }
+      if (b.skip(el)) return
+      const key = keyOf(el)
+      if (el.dataset.lvKey === key) return
+      // undo an earlier decision, then measure each column at its own height
+      if (el.dataset.lvStack) { el.classList.remove(b.stack); delete el.dataset.lvStack }
+      const words = el.querySelector(b.words), fig = el.querySelector(b.fig)
+      if (!words || !fig) return
+      el.classList.add('lv-measure')
+      const w = words.getBoundingClientRect(), f = fig.getBoundingClientRect()
+      el.classList.remove('lv-measure')
+      if (w.height < 2 || f.height < 2) return // not drawn yet
+      if (f.left < w.left + 10) return // already one above the other
+      const hasFoot = b.foot && words.querySelector(b.foot)
+      const figTaller = f.height - w.height > GAP && !hasFoot
+      const wordsMuchTaller = w.height - f.height > 120 && w.height > f.height * 1.8
+      if (figTaller || wordsMuchTaller) { el.classList.add(b.stack); el.dataset.lvStack = '1' }
+      el.dataset.lvKey = keyOf(el)
+    })
+  }
+}
+
+export function watchLevel(root) {
+  if (!root || typeof window === 'undefined') return () => {}
+  let t = 0
+  const run = (ms = 250) => { clearTimeout(t); t = setTimeout(() => level(root), ms) }
+  const timers = [900, 2000, 4000].map((ms) => setTimeout(() => level(root), ms))
+  const mo = new MutationObserver(() => run(400))
+  mo.observe(root, { childList: true, subtree: true })
+  const onResize = () => run(300)
+  window.addEventListener('resize', onResize)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => run(100))
+  return () => { mo.disconnect(); window.removeEventListener('resize', onResize); clearTimeout(t); timers.forEach(clearTimeout) }
+}
