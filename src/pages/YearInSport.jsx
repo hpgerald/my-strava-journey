@@ -49,6 +49,7 @@ export default function YearInSport({ year: bookYear } = {}) {
   const tripRows = useTable('mountain_trips')
   const profileRows = useTable('bondwa_profiles')
   const weatherRows = useTable('weather_days')
+  const heatRows = useTable('weather_heat')
   const gearRows = useTable('gear')
   const { prev, next } = useSectionPaging('/year-in-sport')
 
@@ -179,7 +180,7 @@ export default function YearInSport({ year: bookYear } = {}) {
   let secN = 0
   const num = () => ++secN
   const NOTE = YEAR_NOTES[Y] || {}
-  const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, gear: gearRows })
+  const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, heat: heatRows, gear: gearRows })
   const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, more, children }) => {
     const o = NOTE[id.replace(/^ys-/, '')] || {}
     const title = o.t || title0, text = (Array.isArray(o.p) ? o.p : null) || text0 || []

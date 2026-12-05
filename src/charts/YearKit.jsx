@@ -357,6 +357,46 @@ export function KitBars({ items, every = 1, ticks = [], tickFmt = (v) => n0(v), 
   )
 }
 
+// ---------------------------------------------------------------- heat
+// each month of a year, held against the usual for the same place and month:
+// a bar up for hotter, down for cooler, the value at its end
+// props: items [{ label, v (°C, + hotter) }], aria
+export function HeatBars({ items, aria }) {
+  const [ref, width] = useWidth(640)
+  const W = Math.max(280, width), narrow = W < 520
+  const H = narrow ? 230 : 270
+  const m = { t: 24, r: 6, b: 26, l: 6 }
+  // room above the line for the hottest month, below it for the coolest, with space for their values
+  const up = Math.max(0, ...items.map((d) => d.v)) * 1.15 + 0.3
+  const dn = Math.max(0, ...items.map((d) => -d.v)) * 1.15 + 0.3
+  const k = (H - m.t - m.b - 14) / (up + dn)
+  const mid = m.t + up * k
+  const n = items.length
+  const slot = (W - m.l - m.r) / n
+  const bw = Math.max(4, slot * 0.56)
+  const bx = (i) => m.l + slot * i + (slot - bw) / 2
+  const fmt = (v) => `${v > 0.05 ? '+' : v < -0.05 ? '\u2212' : ''}${Math.abs(v).toFixed(1)}`
+  const tone = (v) => (v >= 0.5 ? 'big' : v <= -0.5 ? 'mid' : 'quiet')
+  return (
+    <div ref={ref} className="ykb">
+      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} style={{ display: 'block' }}>
+        {items.map((d, i) => {
+          const h = Math.max(1.5, Math.abs(d.v) * k)
+          const y0 = d.v >= 0 ? mid - h : mid
+          return (
+            <g key={i}>
+              <rect x={bx(i)} y={y0} width={bw} height={h} className={`ykb__b ykb__b--${tone(d.v)}`} />
+              <text x={bx(i) + bw / 2} y={d.v >= 0 ? y0 - 6 : y0 + h + 14} textAnchor="middle" className={`ykb__v${tone(d.v) === 'big' ? ' is-hot' : ''}`}>{fmt(d.v)}</text>
+              <text x={bx(i) + bw / 2} y={H - 6} textAnchor="middle" className="ykb__gl">{d.label}</text>
+            </g>
+          )
+        })}
+        <line x1={m.l} x2={W - m.r} y1={mid} y2={mid} className="ykb__axis" />
+      </svg>
+    </div>
+  )
+}
+
 // ---------------------------------------------------------------- profile
 // props: pts [{ d, alt }], label (said at the top right), aria
 export function Profile({ pts, label, aria }) {

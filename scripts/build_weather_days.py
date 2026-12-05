@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The weather of my days (weather_days.csv) and the rains of each place
-(weather_months.csv), from weather_daily.csv and the activity log.
+"""The weather of my days (weather_days.csv), the rains of each place
+(weather_months.csv) and the heat of each place, month by month and year by
+year (weather_heat.csv), from weather_daily.csv and the activity log.
 
 Every day of the record gets one place: the region (or African country) where
 most of that day's kilometres on foot started. A day with no place on the map,
@@ -21,6 +22,7 @@ D_ = os.path.join("public", "data")
 SRC = os.path.join(D_, "weather_daily.csv")
 OUT_DAYS = os.path.join(D_, "weather_days.csv")
 OUT_MONTHS = os.path.join(D_, "weather_months.csv")
+OUT_HEAT = os.path.join(D_, "weather_heat.csv")
 FOOT = {"Run", "Walk", "TrailRun", "Hike"}
 
 
@@ -73,7 +75,15 @@ def main():
     M = M.rename(columns={"region": "place"})
     M["source_page"] = "Open-Meteo archive, middle of the region"
     M[["place", "month", "wet_share", "rain_mm", "days", "years", "source_page"]].to_csv(OUT_MONTHS, index=False, lineterminator="\n")
-    print(f"wrote {OUT_DAYS}: {len(T)} days, {T['date'].iloc[0]} to {T['date'].iloc[-1]}; {OUT_MONTHS}: {M['place'].nunique()} places")
+
+    # the heat of each place: the average daily high of every month of every
+    # year, so a year can be held against the same place and month in the others
+    H = W.groupby(["region", "year", "month"]).agg(tmax_c=("tmax_c", "mean"), days=("tmax_c", "size")).reset_index()
+    H = H[H["tmax_c"].notna()].rename(columns={"region": "place"})
+    H["tmax_c"] = H["tmax_c"].round(2)
+    H["source_page"] = "Open-Meteo archive, middle of the region"
+    H[["place", "year", "month", "tmax_c", "days", "source_page"]].to_csv(OUT_HEAT, index=False, lineterminator="\n")
+    print(f"wrote {OUT_DAYS}: {len(T)} days, {T['date'].iloc[0]} to {T['date'].iloc[-1]}; {OUT_MONTHS}: {M['place'].nunique()} places; {OUT_HEAT}: {len(H)} months")
 
 
 if __name__ == "__main__":

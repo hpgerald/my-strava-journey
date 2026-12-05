@@ -3,7 +3,7 @@ import RasKilomoni from '../charts/RasKilomoni.jsx'
 import BondwaClimbs from '../charts/BondwaClimbs.jsx'
 import { RaceCountdown } from '../charts/KiliHalf.jsx'
 import { BestDay } from '../charts/YearSet.jsx'
-import { YearMoments, Ladder, StreakCal, SlopeCards, DayStack, KitBars, Profile, SilenceBand, DotRows, RaceStrip, KudosDots, RainDays, MarkLines, dayLabel } from '../charts/YearKit.jsx'
+import { YearMoments, Ladder, StreakCal, SlopeCards, DayStack, KitBars, HeatBars, Profile, SilenceBand, DotRows, RaceStrip, KudosDots, RainDays, MarkLines, dayLabel } from '../charts/YearKit.jsx'
 import HBars from '../charts/HBars.jsx'
 import { racesOf } from './races.js'
 import { buildCountdown } from './countdown.js'
@@ -87,7 +87,7 @@ export function yearChapters(ctx) {
   const events = (EVENTS[Y] || []).filter(([iso]) => has.has(iso)).map(([iso, label]) => ({ iso, label }))
   const build = BUILD[Y]
   const own = build ? build({ ...ctx, has }).filter(Boolean) : []
-  const common = [racesCh, shoesCh, weatherCh, cheerCh].map((f) => f({ ...ctx, has })).filter(Boolean)
+  const common = [racesCh, shoesCh, weatherCh, heatCh, cheerCh].map((f) => f({ ...ctx, has })).filter(Boolean)
   return { open: OPEN[Y] || null, events, chapters: [...own, ...common] }
 }
 
@@ -799,25 +799,94 @@ const WEATHER_NOTE = {
   2023: 'Morogoro gave me both ends of the weather. The wettest day was the first of my two days on its trails in January, and the hottest came a month later.',
   2024: 'The hottest day I went out was in Malawi, in my first week there.',
   2025: 'Both came in Morogoro: the wettest on the weekend of Bondwa in the rain, the hottest at the end of November.',
-  2026: 'April gave me both. The hottest day out was in Kenya, on the trip to the Ngong Hills, and the wettest came a week later in Dar es Salaam, the day of my long run.',
 }
 
 function weatherCh(ctx) {
-  const { Y, weather } = ctx
+  const { Y, weather, all, acts } = ctx
   const w = (weather || []).filter((r) => r.date.startsWith(String(Y)) && Number(r.outdoor_foot) > 0)
   if (w.length < 20) return null
   const hot = w.reduce((b, r) => (Number(r.tmax_c) > Number(b.tmax_c) ? r : b), w[0])
   const wet = w.reduce((b, r) => (Number(r.rain_mm) > Number(b.rain_mm) ? r : b), w[0])
   const nWet = w.filter((r) => Number(r.rain_mm) >= 1).length
+  // the running year changes every week, so its line is written from the data
+  const running = all.length && Y === Number(d10(all[all.length - 1]).slice(0, 4))
+  const outRuns = acts.filter((a) => a.sport_type === 'Run' && !tread(a))
+  const longRun = outRuns.length ? outRuns.reduce((b, a) => (kmOf(a) > kmOf(b) ? a : b), outRuns[0]) : null
   return {
     id: 'weather', k: 'The weather', t: `Rain on ${pc(nWet / w.length)}% of my days outside.`,
-    p: [WEATHER_NOTE[Y] || `The hottest day I went out was in ${hot.place}, and the wettest in ${wet.place}.`],
+    p: [(!running && WEATHER_NOTE[Y]) || `The hottest day I went out came in ${MONF[parseInt(hot.date.slice(5, 7), 10) - 1]}, in ${hot.place}, and the wettest in ${MONF[parseInt(wet.date.slice(5, 7), 10) - 1]}, in ${wet.place}${longRun && d10(longRun) === wet.date ? ', the day of my long run' : ''}.`],
     cap: 'The weather at the middle of each region, from the Open-Meteo archive.',
     more: more('/where', 'The rain, on Where →'),
     node: <SlopeCards flat items={[
       { iso: hot.date, title: 'The hottest day out', v: Number(hot.tmax_c).toFixed(1), u: '°C', note: hot.place, hot: true },
       { iso: wet.date, title: 'The wettest day out', v: n0(Number(wet.rain_mm)), u: 'mm of rain', note: wet.place },
     ]} aria={`The weather of my days outside in ${Y}: the hottest ${Number(hot.tmax_c).toFixed(1)} °C, the wettest ${n0(Number(wet.rain_mm))} mm of rain.`} />,
+  }
+}
+
+// The world's warming as the Paris Agreement counts it, from 1850 to 1900.
+// Copernicus, 14 January 2026: https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record
+const WORLD = { year: 2025, c: 1.47 }
+const HEAT_NOTE = {
+  2026: 'The year felt hotter as the months went by. It started on Kilimanjaro and in Dodoma, where my days were cooler, and most of the second half was in Dar es Salaam, which heats up from September.',
+}
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+const listOf = (xs) => xs.join(', ').replace(/, ([^,]*)$/, ' and $1')
+
+// Hotter than usual, or just the season? Each day out is held against the
+// average high of the same place and month in my other years; a month is the
+// average of its days. Shown for the running year only.
+function heatCh(ctx) {
+  const { Y, all, weather, heat } = ctx
+  if (!heat || !heat.length || !all.length || Y !== Number(d10(all[all.length - 1]).slice(0, 4))) return null
+  // the usual high of a place in a month: its other years, whole months only
+  const usual = {}
+  for (const r of heat) {
+    if (Number(r.year) === Y || Number(r.days) < 20) continue
+    const key = `${r.place}|${Number(r.month)}`
+    ;(usual[key] = usual[key] || []).push(Number(r.tmax_c))
+  }
+  const avg = (xs) => xs.reduce((t, v) => t + v, 0) / xs.length
+  const days = (weather || []).filter((r) => r.date.startsWith(String(Y)) && Number(r.outings) > 0 && r.tmax_c !== '')
+  const by = {}
+  for (const r of days) {
+    const mo = parseInt(r.date.slice(5, 7), 10), u = usual[`${r.place}|${mo}`]
+    if (!u || u.length < 3) continue
+    ;(by[mo] = by[mo] || []).push(Number(r.tmax_c) - avg(u))
+  }
+  const months = Object.keys(by).map(Number).sort((a, b) => a - b).filter((mo) => by[mo].length >= 10).map((mo) => ({ mo, v: avg(by[mo]) }))
+  if (months.length < 6) return null
+  const warm = months.filter((x) => x.v >= 0.5), cool = months.filter((x) => x.v <= -0.5)
+  const hottest = months.reduce((b, x) => (x.v > b.v ? x : b), months[0])
+  // the place of the hottest month, against the same month in its other years
+  const inMo = days.filter((r) => parseInt(r.date.slice(5, 7), 10) === hottest.mo)
+  const cnt = {}
+  inMo.forEach((r) => { cnt[r.place] = (cnt[r.place] || 0) + 1 })
+  const place = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]
+  const same = heat.filter((r) => r.place === place && Number(r.month) === hottest.mo && Number(r.days) >= 15)
+  const mine = same.find((r) => Number(r.year) === Y)
+  const record = mine && same.length >= 4 && same.every((r) => Number(r.year) === Y || Number(r.tmax_c) < Number(mine.tmax_c))
+  // the answer to the question: hotter, or the season
+  const t = warm.length <= cool.length ? 'Mostly the season.' : `${WORDS[warm.length] || warm.length} months hotter than usual.`
+  const normal = months.length - warm.length - cool.length
+  const parts = []
+  if (warm.length) parts.push(`${listOf(warm.map((x) => MONF[x.mo - 1]))} ${warm.length === 1 ? 'was' : 'were'} hotter by half a degree or more`)
+  // after the first, each part drops its verb: "..., February and March cooler and the other five close to it"
+  const be = (n) => (parts.length ? '' : n === 1 ? ' was' : ' were')
+  if (cool.length) parts.push(`${listOf(cool.map((x) => MONF[x.mo - 1]))}${be(cool.length)} cooler`)
+  if (normal) parts.push(`the other ${WORDS[normal].toLowerCase()}${be(normal)} close to it`)
+  let p2 = `Held against the usual for the same place and month in my other years, ${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' and ' : ''}${parts[parts.length - 1]}.`
+  if (warm.length && record) p2 += ` In ${place}, ${MONF[hottest.mo - 1]} was the hottest in my record.`
+  const p3 = 'Everyone is watching the 1.5°C limit of the Paris Agreement. It is counted from the years 1850 to 1900. My usual is my own other years, so the two numbers do not measure the same thing.'
+  return {
+    id: 'heat', k: 'Heat', t,
+    p: [HEAT_NOTE[Y], p2, p3].filter(Boolean),
+    facts: [
+      { l: '°C above my usual, the hottest month', v: `+${hottest.v.toFixed(1)}`, hot: true },
+      { l: `°C, the world in ${WORLD.year}, above 1850 to 1900`, v: WORLD.c.toFixed(2) },
+    ],
+    cap: 'Above the line, a month hotter than my usual. Below it, cooler. The world figure is from Copernicus.',
+    node: <HeatBars items={months.map((x) => ({ label: MON[x.mo - 1], v: x.v }))} aria={`Each month of ${Y} against my usual for the same place and month: ${months.map((x) => `${MONF[x.mo - 1]} ${x.v >= 0 ? '+' : ''}${x.v.toFixed(1)} °C`).join(', ')}.`} />,
   }
 }
 
