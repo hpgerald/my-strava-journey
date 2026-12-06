@@ -58,9 +58,26 @@ function FitFig({ children }) {
       if (!grid || grid.classList.contains('yset__grid--wide') || grid.classList.contains('yset__grid--side') || window.innerWidth < 1024) { setWant(0); return }
       const svg = el.querySelector('svg'), next = el.nextElementSibling
       if (!svg || !next) return
-      const room = next.getBoundingClientRect().top - el.getBoundingClientRect().bottom - 16
+      // numbers in their own row: the chart ends level with the caption and link under the words
+      if (grid.classList.contains('yset__grid--row')) {
+        const left = [...grid.querySelectorAll(':scope > .yset__fig > .yset__cap, :scope > .yset__fig > .yset__more')].pop()
+        if (!left) return
+        const cur = svg.getBoundingClientRect().height
+        const v = Math.max(0, Math.round(cur + left.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom))
+        setWant((p) => (Math.abs(p - v) > 3 ? v : p))
+        return
+      }
+      // the words at their own height: the story, then the numbers under it
+      const words = grid.querySelector(':scope > .yset__words'), fig = el.parentElement
+      const ps = words ? [...words.querySelectorAll(':scope > .yset__p')] : []
+      const facts = words && words.querySelector(':scope > .yset__facts')
+      const wordsH = ps.length ? ps[ps.length - 1].getBoundingClientRect().bottom - words.getBoundingClientRect().top + (facts ? facts.getBoundingClientRect().height + 28 : 0) : 0
+      // the picture at its own height: everything in it but the room under the chart
+      const gapUnder = next.getBoundingClientRect().top - el.getBoundingClientRect().bottom
+      const figH = fig.lastElementChild.getBoundingClientRect().bottom - fig.getBoundingClientRect().top - gapUnder + 16
       const cur = svg.getBoundingClientRect().height
-      const v = Math.max(0, Math.round(cur + room))
+      // the chart grows or gives a little height so both halves end level
+      const v = Math.max(0, Math.round(cur + (wordsH ? wordsH - figH : gapUnder - 16)))
       setWant((p) => (Math.abs(p - v) > 3 ? v : p))
     }
     const ro = new ResizeObserver(() => requestAnimationFrame(measure))
@@ -73,7 +90,7 @@ function FitFig({ children }) {
 }
 
 // a long story reads better in two paragraphs: the sentences split where the
-// two halves come closest to the same length
+// two halves come closest to the same length (paragraphs written as such are kept)
 function twoParas(text) {
   if (text.length < 360) return [text]
   const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
@@ -225,20 +242,24 @@ export default function YearInSport({ year: bookYear } = {}) {
   const num = () => ++secN
   const NOTE = YEAR_NOTES[Y] || {}
   const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, heat: heatRows, gear: gearRows })
-  const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, side, more, children }) => {
+  const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, side, more, one, children }) => {
     const o = NOTE[id.replace(/^ys-/, '')] || {}
-    const title = o.t || title0, text = (Array.isArray(o.p) ? o.p : null) || text0 || []
+    const title = o.t || title0, text0b = (Array.isArray(o.p) ? o.p : null) || text0 || []
+    // a story written as one paragraph stays one
+    const text = one ? [text0b.filter(Boolean).join(' ')] : text0b
+    // five or six numbers beside a picture get a row of their own under both halves
+    const rowFacts = !wide && !side && facts && facts.filter(Boolean).length >= 5
     return (
     <>
       <hr className="rule rule--faint" />
       <section className="sgrid yset" aria-labelledby={idp(id)}>
         <p className="yset__k">{n} · {k}</p>
         <h2 id={idp(id)} className="yset__t">{title}</h2>
-        <div className={`yset__grid${side ? ' yset__grid--side' : wide ? ' yset__grid--wide' : ''}`}>
+        <div className={`yset__grid${side ? ' yset__grid--side' : wide ? ' yset__grid--wide' : rowFacts ? ' yset__grid--row' : ''}`}>
           <div className="yset__words">
             {/* a section's words read as one short story: one paragraph, unless a part is not plain text */}
-            {(text.filter(Boolean).every((t) => typeof t === 'string') ? twoParas(text.filter(Boolean).join(' ')) : text.filter(Boolean)).map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}
-            {facts && facts.filter(Boolean).length ? (
+            {side ? <div className="yset__ps">{(text.filter(Boolean).every((t) => typeof t === 'string') ? ((one || (text.filter(Boolean).length >= 2 && text.filter(Boolean).every((t) => t.length >= 160))) ? text.filter(Boolean) : twoParas(text.filter(Boolean).join(' '))) : text.filter(Boolean)).map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}</div> : (text.filter(Boolean).every((t) => typeof t === 'string') ? ((one || (text.filter(Boolean).length >= 2 && text.filter(Boolean).every((t) => t.length >= 160))) ? text.filter(Boolean) : twoParas(text.filter(Boolean).join(' '))) : text.filter(Boolean)).map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}
+            {facts && facts.filter(Boolean).length && !rowFacts ? (
               <dl className="yset__facts">
                 {facts.filter(Boolean).map((f) => <div key={f.l} className={f.hot ? 'is-hot' : ''}><dt>{f.l}</dt><dd>{f.v}</dd></div>)}
               </dl>
@@ -249,6 +270,11 @@ export default function YearInSport({ year: bookYear } = {}) {
             {cap ? <figcaption className="yset__cap">{cap}</figcaption> : null}
             {more && !book ? <p className="yset__more"><Link to={more.to}>{more.label}</Link></p> : null}
           </figure>
+          {rowFacts ? (
+            <dl className="yset__facts yset__facts--row">
+              {facts.filter(Boolean).map((f) => <div key={f.l} className={f.hot ? 'is-hot' : ''}><dt>{f.l}</dt><dd>{f.v}</dd></div>)}
+            </dl>
+          ) : null}
         </div>
       </section>
     </>
@@ -323,7 +349,7 @@ export default function YearInSport({ year: bookYear } = {}) {
 
         {/* ===== the year's own chapters ===== */}
         {CH.chapters.map((ch) => (
-          <Sec key={ch.id} n={num()} id={`ys-c-${ch.id}`} k={ch.k} title={ch.t} text={ch.p} facts={ch.facts} cap={ch.cap} wide={ch.wide} side={ch.side} more={ch.more}>
+          <Sec key={ch.id} n={num()} id={`ys-c-${ch.id}`} k={ch.k} title={ch.t} text={ch.p} facts={ch.facts} cap={ch.cap} wide={ch.wide} side={ch.side} more={ch.more} one={ch.one}>
             {ch.node}
           </Sec>
         ))}
@@ -376,24 +402,27 @@ export default function YearInSport({ year: bookYear } = {}) {
                     <p className="yset__p">{keepUnits(hourText.filter(Boolean).join(' '))}</p>
                   </div>
                 </div>
-                {/* three numbers under the days, three under the hours */}
-                <dl className="yset__facts ydh__facts">
-                  <div className="is-hot"><dt>{s.streakGoing ? 'days in a row, still going' : 'days in a row, the longest run'}</dt><dd>{n0(s.streakLen)}</dd></div>
-                  {r.restDays === 0 ? <div><dt>days out</dt><dd>{n0(s.activeDays)}</dd></div> : <div><dt>zero days</dt><dd>{n0(r.restDays)}</dd></div>}
-                  <div><dt>days with two outings or more</dt><dd>{n0(dbl)}</dd></div>
-                  <div><dt>the busiest hour</dt><dd>{fmtH(peak)}</dd></div>
-                  <div><dt>of outings began 4 to 9 pm</dt><dd>{pc(pm)}%</dd></div>
-                  <div><dt>began before 10 am</dt><dd>{pc(am)}%</dd></div>
-                </dl>
                 <div className="yis-pair ydh__figs">
                   <figure>
                     <figcaption>Every day of the year</figcaption>
+                    {/* the numbers of the days, beside their ring */}
+                    <dl className="yset__facts ydh__facts">
+                      <div className="is-hot"><dt>{s.streakGoing ? 'days in a row, still going' : 'days in a row, the longest run'}</dt><dd>{n0(s.streakLen)}</dd></div>
+                      {/* the ring already shows the days out in its middle */}
+                      <div><dt>of the days with an outing</dt><dd>{pc(s.activeDays / Math.max(1, span))}%</dd></div>
+                      <div><dt>days with two outings or more</dt><dd>{n0(dbl)}</dd></div>
+                    </dl>
                     <YearRing year={Y} acts={yearActs} startISO={r.startISO} endISO={r.endISO} streak={{ len: s.streakLen, startISO: s.streakStartISO, endISO: s.streakEndISO }} max={RING}
                       aria={`Every day of ${Y} as a ring: ${n0(s.activeDays)} days with an outing out of ${n0(span)}, the longest run ${n0(s.streakLen)} days.`} />
                     <p className="yset__cap">A longer spoke is a bigger day. The dark arc is my longest run of days in a row.</p>
                   </figure>
                   <figure>
                     <figcaption>The hour each outing began</figcaption>
+                    <dl className="yset__facts ydh__facts">
+                      <div><dt>the busiest hour</dt><dd>{fmtH(peak)}</dd></div>
+                      <div><dt>of outings began 4 to 9 pm</dt><dd>{pc(pm)}%</dd></div>
+                      <div><dt>began before 10 am</dt><dd>{pc(am)}%</dd></div>
+                    </dl>
                     <RadialHours counts={s.hours24} unit="activities" max={RING} />
                     <p className="yset__cap">Midnight is at the top and noon at the bottom. A longer spoke is a busier hour.</p>
                   </figure>

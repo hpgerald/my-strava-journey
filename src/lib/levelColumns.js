@@ -40,7 +40,7 @@ function level(root) {
       el.classList.remove('lv-measure')
       if (w.height < 2 || f.height < 2) return // not drawn yet
       if (f.left < w.left + 10) return // already one above the other
-      const hasFoot = b.foot && words.querySelector(b.foot)
+      const hasFoot = b.foot && (words.querySelector(b.foot) || el.querySelector(':scope > .yset__facts--row'))
       const figTaller = f.height - w.height > GAP && !hasFoot
       const wordsMuchTaller = w.height - f.height > 120 && w.height > f.height * 1.8
       if (figTaller || wordsMuchTaller) { el.classList.add(b.stack); el.dataset.lvStack = '1' }
@@ -52,11 +52,11 @@ function level(root) {
 // Text set in two columns must fill them: a short text in two columns leaves
 // the second hanging. Below about seven full lines it runs across the width in
 // one column instead (CSS: [data-cols="1"]).
-const COLS = '.yset__grid--wide > .yset__words, .yset__grid--side > .yset__words > .yset__p, .sgrid > .sgrid__statement, .sgrid > .sgrid__lead > .sgrid__statement, .mtn-scene--stack .mtn-scene__head, .voice__body'
+const COLS = '.yset__grid--wide > .yset__words, .yset__grid--side > .yset__words > .yset__ps, .sgrid > .sgrid__statement, .sgrid > .sgrid__lead > .sgrid__statement, .mtn-scene--stack .mtn-scene__head, .voice__body'
 function cols(root) {
   root.querySelectorAll(COLS).forEach((el) => {
     if (el.closest('.book')) return
-    const ps = el.matches('.yset__words') ? [...el.querySelectorAll(':scope > .yset__p')] : [el]
+    const ps = el.matches('.yset__words, .yset__ps') ? [...el.querySelectorAll(':scope > .yset__p')] : [el]
     const n = ps.reduce((t, p) => t + p.textContent.trim().length, 0)
     const v = n >= 560 ? '2' : '1'
     if (el.dataset.cols !== v) el.dataset.cols = v

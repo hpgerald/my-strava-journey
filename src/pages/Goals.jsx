@@ -371,7 +371,7 @@ export default function Goals() {
               statement={split && downGain > upGain ? <>
                 This is the race in Moshi, my hometown, and I go back every year.{countdown ? <> In {last.year} it moved from February to {parseInt(countdown.raceISO.slice(8, 10), 10)} {MONTH[parseInt(countdown.raceISO.slice(5, 7), 10) - 1]},
                 to make room for the fasting before Eid, and I turned the three weeks before it into a countdown: {countdown.days[0].target} km
-                on the first day, one less each day after, and never under 5 km in the last days. A walking challenge with a friend in Addis
+                on the first day, one less each day after, and never under 5 km in the last days. A walking challenge with three friends in Addis
                 Ababa added more on top, and the first week became my biggest week ever.</> : null} Most of what I gained came on the way back down.
                 Going up to the turnaround I kept much the same speed after my
                 first year. Coming down I got quicker {downEachYear ? 'every year' : 'over the years'}{last.runKm > 4 ? <>, and in {last.year} I ran two long stretches of the descent</> : null}.

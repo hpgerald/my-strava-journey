@@ -1,7 +1,9 @@
 import { useWidth } from './useWidth.js'
 import { useSceneH } from '../components/SceneContext.js'
 // a chart beside words grows to end on their last line (never past 1.6 times its own height)
-const grow = (own, want) => (want > own ? Math.round(Math.min(want, own * 1.6)) : own)
+// a chart beside words takes the height that ends it level with them: up to 1.6
+// times its own, or down to 0.8 times when the words are short
+const grow = (own, want) => (want > 0 ? Math.round(Math.max(own * 0.8, Math.min(want, own * 1.6))) : own)
 import { SPORT_FILL, SPORT_NAME } from './YearSet.jsx'
 import { isNamedCountry } from '../lib/geo.js'
 
@@ -104,6 +106,9 @@ export function YearMoments({ acts, fromISO, toISO, events = [], measure = 'km',
       const d = isoOf(tOf(fromISO) + i * DAY)
       if (d.slice(8) === '01' || i === 0) ticks.push({ i, t: narrow ? MON[parseInt(d.slice(5, 7), 10) - 1][0] : MON[parseInt(d.slice(5, 7), 10) - 1] })
     }
+  } else if (days <= 10) {
+    // a week or so: every day named
+    for (let i = 0; i < days; i++) ticks.push({ i, t: narrow ? isoOf(tOf(fromISO) + i * DAY).slice(8).replace(/^0/, '') : dayLabel(isoOf(tOf(fromISO) + i * DAY)) })
   } else {
     const step = days > 35 ? (narrow ? 14 : 7) : narrow ? 7 : 7
     let last = -99
