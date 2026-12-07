@@ -483,3 +483,11 @@ a.slesson__t:focus-visible { outline: 2px solid var(--accent); outline-offset: 4
   .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .odds > .odds__row:last-child, .sgrid.sgrid--flat.sgrid--flat:not(.book .sgrid):not(.ev-board):not(.yset) > .sgrid__lead > .odds > .odds__row:last-child { margin-top: 0; }
   .sgrid.lv-measure > .sgrid__statement, .sgrid.lv-measure > .sgrid__lead > .sgrid__statement, .sgrid.lv-measure > .odds, .sgrid.lv-measure > .sgrid__lead > .odds { align-self: start !important; }
 }
+
+/* the year cards of a part: every card shares the same rows (year, name, line,
+   numbers, strip), so a line that runs to two lines in one card moves the rest
+   of the row down in every card, and the cards end level */
+.ycards__row { grid-auto-rows: auto; }
+.ycards__cell { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+.ycards__cell > .ycard { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; row-gap: var(--sp-2); align-content: start; }
+.ycards__cell > .ycard > .ycard__nums, .ycards__cell > .ycard > .ycard__strip { align-self: end; }

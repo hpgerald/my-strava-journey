@@ -215,7 +215,7 @@ export const YEAR_CHARACTERS = {
     const lwTop = lw && all.every((o) => o.year === s.year || !o.longestWalk || o.longestWalk.km < lw.km)
     return `I chose walking, outside and for the long hours: ${pc0(s.walkShare)}% of my outings${lw && lwTop ? `, and my longest walk, ${num0(lw.km)} km` : ''}.`
   } },
-  2026: { label: 'Every day', line: (s) => `One outing a day, and a longer one, about ${num0(s.avgOutingMin)} minutes.` },
+  2026: { label: 'Every day', line: (s) => `I set out to stop missing days${s.streakGoing && String(s.streakStartISO) < `${s.year}-01-01` ? ', and so far I have not missed one' : ''}: one outing a day, and a longer one, about ${num0(s.avgOutingMin)} minutes.` },
 }
 
 // A longer read of each year for the Year in Sport report hero, in my own voice.

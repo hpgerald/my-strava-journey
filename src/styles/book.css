@@ -67,7 +67,8 @@
 
 /* ---- the parts of The Journey in the book: a ruled sub-head, not a stage ---- */
 .book .spart { margin-top: var(--g6); border-top: 3px solid var(--ink); }
-.book .spart__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); column-gap: var(--g5); align-items: end; padding-block: var(--g3) var(--g4); }
+/* the numeral, and the name right beside it, as on the site */
+.book .spart__head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--g5); align-items: end; padding-block: var(--g3) var(--g4); }
 .book .spart__k { grid-column: 1 / -1; }
 .book .spart__n { grid-column: 1; grid-row: 2 / span 2; font-size: var(--t8); line-height: 0.8; margin-top: var(--g3); transform: none; }
 .book .spart__t { grid-column: 2; grid-row: 2; margin-top: var(--g3); font-size: var(--t4); line-height: 1; }
@@ -316,6 +317,9 @@
   :root { --k: 1; }
   html.pdf-scaled { --k: 0.7083; }
   html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* the cover and the part openers run past the 960 px text block to the edge
+     of the sheet: nothing may clip them */
+  html, body { overflow: visible !important; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .skip-link, .nav, .spine, .footer, .crumbs, .detail-head, .prevnext, .bk-bar,
   main > .container > .fieldnote, main > .container > hr.rule { display: none !important; }
