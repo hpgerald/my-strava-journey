@@ -13,14 +13,15 @@ import Where from './Where.jsx'
 import Timeline from './Timeline.jsx'
 import Goals from './Goals.jsx'
 import WhatItMeans from './WhatItMeans.jsx'
-import Evidence from './Evidence.jsx'
+import Evidence, { EvidenceMethods } from './Evidence.jsx'
 import Kilimanjaro from './Kilimanjaro.jsx'
 import Hanang from './Hanang.jsx'
 import Uluguru from './Uluguru.jsx'
 import { useTable } from '../context/DataContext.jsx'
 import { useSectionPaging } from '../lib/sections.js'
 import { buildBookFacts } from '../lib/bookFacts.js'
-import { assignLessons } from '../lib/vizLessons.jsx'
+import { assignLessons, LESSONS } from '../lib/vizLessons.jsx'
+import { BOOK_INTROS } from '../lib/bookIntros.js'
 import { BookIntro } from '../components/BookStory.jsx'
 
 // My Book: the whole site set as one sports memoir. Every chapter is the real
@@ -197,30 +198,47 @@ function Cover({ F }) {
   )
 }
 
-function TitlePage({ F }) {
+// The title page: the title alone on its page, set on the golden section,
+// with the author under it. The edition details have their own page after it.
+function TitlePage() {
   return (
     <section className="bk-page bk-title" aria-label="Title page">
       <div className="bk-title__main">
         <p className="bk-title__t">Showing up<b>.</b></p>
         <p className="bk-title__s">{BOOK_SUB}</p>
-        <p className="bk-title__a">Gerald Tesha</p>
       </div>
-      <div className="bk-imprint">
-        <p>This edition covers every activity I logged on Strava from {fmtDay(F.firstISO)} to {fmtDay(F.lastISO)}: {n0(F.n)} of them.</p>
-        <p>Every number in this book comes from that log, and every chart is drawn from it. Distance and climb only count my four sports on foot: runs, walks, trail runs and hikes. I took out activity names and exact locations before publishing.</p>
-        <p>The book is my website, My Strava Journey, put together as one volume. I print a new edition each time the data is refreshed.</p>
-        <p>Annex A explains how I made it, and my contact details are on the page before the back cover.</p>
-        <p className="bk-imprint__c">&copy; {F.lastISO.slice(0, 4)} Gerald Tesha. All rights reserved. No part of this book may be copied or shared for sale without my written permission. Set in Archivo and Inter.</p>
-      </div>
+      <p className="bk-title__a">Gerald Tesha</p>
     </section>
   )
 }
+
+// The edition page: what this edition covers, where the numbers come from,
+// how it was set, and the rights, in one quiet block at the foot of the page.
+export function EditionPage({ rows, rights }) {
+  return (
+    <section className="bk-page bk-edition" aria-label="About this edition">
+      <dl className="bk-edition__list">
+        {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p className="bk-edition__c">{rights}</p>
+    </section>
+  )
+}
+const editionRows = (F) => [
+  ['This edition', `Every activity I logged on Strava from ${fmtDay(F.firstISO)} to ${fmtDay(F.lastISO)}: ${n0(F.n)} of them. I print a new edition each time the data is refreshed.`],
+  ['The numbers', 'Every number in this book comes from that log, and every chart is drawn from it. Distance and climb count only my four sports on foot: runs, walks, trail runs and hikes.'],
+  ['Privacy', 'Activity names, Strava IDs and exact GPS points were taken out before publishing. Places are kept to country and region.'],
+  ['The book', 'This book is my website, My Strava Journey, set as one volume. Annex A explains how it was made, and my contact details are on the page before the back cover.'],
+  ['Type', 'Set in Archivo and Inter, both under the SIL Open Font License. A4, printed from the site with headless Chromium.'],
+]
+const RIGHTS = (y) => `© ${y} Gerald Tesha. All rights reserved. No part of this book may be copied or shared for sale without my written permission. Strava is a trademark of Strava, Inc. This is a personal project, not affiliated with or endorsed by Strava.`
 
 function Contents() {
   return (
     <section className="bk-page bk-toc" aria-labelledby="bk-toc-t">
       <h2 id="bk-toc-t" className="bk-head">Contents</h2>
       <ol className="bk-toc__list">
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-howto" onClick={jump('bk-howto')}>How to read this book</a></li>
         <li className="bk-toc__front"><a href="#/book" data-target="bk-prologue" onClick={jump('bk-prologue')}>Prologue</a></li>
         {PARTS.map((p) => (
           <li key={p.n} className="bk-toc__part">
@@ -235,6 +253,8 @@ function Contents() {
         <li className="bk-toc__front"><a href="#/book" data-target="bk-epilogue" onClick={jump('bk-epilogue')}>Epilogue</a></li>
         <li className="bk-toc__front"><a href="#/book" data-target="bk-made" onClick={jump('bk-made')}><span className="bk-toc__an">Annex A</span>How this book was made</a></li>
         <li className="bk-toc__front"><a href="#/book" data-target="bk-notes" onClick={jump('bk-notes')}><span className="bk-toc__an">Annex B</span>About the data</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-design" onClick={jump('bk-design')}><span className="bk-toc__an">Annex C</span>How the charts were drawn</a></li>
+        <li className="bk-toc__front"><a href="#/book" data-target="bk-methods" onClick={jump('bk-methods')}><span className="bk-toc__an">Annex D</span>The methods behind the tests</a></li>
         <li className="bk-toc__front"><a href="#/book" data-target="bk-contact" onClick={jump('bk-contact')}>Get in touch</a></li>
       </ol>
     </section>
@@ -265,10 +285,22 @@ function Prologue({ F }) {
         There are five parts: the story of the seven years, the four mountains, what I think it all means, the record in full, and last, the tests that check whether it is true.
         To everyone who gave me kudos along the way, <span lang="sw">asanteni sana</span>, thank you very much.
       </p>
-      <h3 className="bk-prose__h">How to read it</h3>
+    </section>
+  )
+}
+
+// How to read this book: a short note before the prologue on how the pages
+// work, what counts, and where the technical material sits.
+function HowToRead({ F }) {
+  return (
+    <section className="bk-page bk-prose bk-howto" id="bk-howto" aria-labelledby="bk-howto-t">
+      <h2 id="bk-howto-t" className="bk-head">How to read this book</h2>
+      <p className="bk-lead">
+        Each section opens with what I learned, in a few words. Then come the numbers that show it, the charts, and the longer story.
+      </p>
       <p>
-        Every chapter is a page of my site, set in print. Each section starts with what I learned, in a few words, then the numbers that show it,
-        then two charts side by side. Under the charts there is a short note on how to read each one, and after them comes the longer story.
+        Under most charts there is a short reading note that says what the chart shows and where to look first. How each chart was designed is
+        gathered at the back, in Annex C, and the methods behind the tests in Part Five are in Annex D, so the story can be read without them.
       </p>
       <p>
         Distance and climb count only my four sports on foot: runs, walks, trail runs and hikes. Everything else I count as others. Those
@@ -445,6 +477,56 @@ function Notes({ glossary }) {
   )
 }
 
+// Annex C: how the charts were drawn. The chapter design notes and the design
+// lesson under each chart are kept out of the story and gathered here, chapter
+// by chapter, in the order they would have appeared. The lessons are read from
+// the book itself once it has drawn, so the annex lists exactly the charts in it.
+const chapterNote = (id) => { const n = id.replace('bk-ch-', ''); const c = CHAPTERS.find((x) => x.n === n); return c && BOOK_INTROS[c.route] ? BOOK_INTROS[c.route].design : '' }
+function DesignNotes({ root }) {
+  const [rows, setRows] = useState([])
+  useEffect(() => {
+    const el = root.current
+    if (!el) return undefined
+    let t = 0
+    const read = () => {
+      // every chapter in book order, with the lessons its charts carry
+      const next = [...el.querySelectorAll('section.bk-ch')].map((sec) => {
+        const keys = []
+        sec.querySelectorAll('.bk-lesson > [data-k]:not([hidden])').forEach((o) => { if (!keys.includes(o.dataset.k)) keys.push(o.dataset.k) })
+        return { id: sec.id, title: sec.querySelector('.bk-open__t')?.textContent || '', keys }
+      }).filter((r) => r.keys.length || chapterNote(r.id))
+      setRows((p) => (JSON.stringify(p) === JSON.stringify(next) ? p : next))
+    }
+    const run = () => { clearTimeout(t); t = setTimeout(read, 400) }
+    const mo = new MutationObserver(run)
+    mo.observe(el, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true })
+    run()
+    return () => { mo.disconnect(); clearTimeout(t) }
+  }, [root])
+  return (
+    <section className="bk-page bk-design" id="bk-design" aria-labelledby="bk-design-t">
+      <p className="bk-annex">Annex C</p>
+      <h2 id="bk-design-t" className="bk-head">How the charts were drawn</h2>
+      <p className="bk-lead">
+        The charts in this book follow a few plain rules. They are gathered here, chapter by chapter, with the reason behind each one and how
+        to use it in your own work.
+      </p>
+      {rows.map((r) => (
+        <div key={r.id} className="bk-design__ch">
+          <h3 className="bk-design__h">{r.id ? <span>{Number(r.id.replace('bk-ch-', ''))}</span> : null}{r.title}</h3>
+          {chapterNote(r.id) ? <p className="bk-design__intro">{chapterNote(r.id)}</p> : null}
+          {r.keys.filter((k) => LESSONS[k]).map((k) => (
+            <div key={k} className="bk-design__item">
+              <h4 className="bk-design__lt">{LESSONS[k][0]}</h4>
+              <div className="bk-design__lb"><p>{LESSONS[k][1]}</p><p className="bk-design__u"><b>In your own work.</b> {LESSONS[k][2]}</p></div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  )
+}
+
 function YearOpener({ y, partial }) {
   return (
     <div className="bk-year" id={`bk-year-${y}`}>
@@ -509,8 +591,10 @@ export default function Book() {
       <BookContext.Provider value={{ bare: false }}>
         <article ref={bookRef} className="book" aria-label={`${BOOK_TITLE}, a book`}>
           <Cover F={F} />
-          <TitlePage F={F} />
+          <TitlePage />
+          <EditionPage rows={editionRows(F)} rights={RIGHTS(F.lastISO.slice(0, 4))} />
           <Contents />
+          <HowToRead F={F} />
           <Prologue F={F} />
 
           <PartOpener p={PARTS[0]} />
@@ -553,11 +637,15 @@ export default function Book() {
           <Goals />
 
           <PartOpener p={PARTS[4]} />
-          <Evidence />
+          <BookContext.Provider value={{ bare: false, methodsApart: true }}>
+            <Evidence />
+          </BookContext.Provider>
 
           <Epilogue F={F} />
           <HowMade F={F} />
           <Notes glossary={glossary} />
+          <DesignNotes root={bookRef} />
+          <EvidenceMethods />
           <Contact />
           <section className="bk-back" aria-label="Back cover">
             <p className="bk-back__q"><span>{n0(F.n)} outings.</span> <span>{n0(F.footKm)} km on foot.</span> <span>One habit.</span></p>

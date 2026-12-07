@@ -3,7 +3,7 @@ import { useParams, Navigate, Link } from 'react-router-dom'
 import DetailFrame from '../components/DetailFrame.jsx'
 import { BookContext } from '../components/BookContext.js'
 import YearInSport from './YearInSport.jsx'
-import { CoverSide, BOOK_TITLE } from './Book.jsx'
+import { CoverSide, BOOK_TITLE, EditionPage } from './Book.jsx'
 import { YearRing } from '../charts/YearSet.jsx'
 import { useTable } from '../context/DataContext.jsx'
 import { computeYearStats, YEAR_THEME } from '../lib/yearStats.js'
@@ -80,13 +80,17 @@ export default function YearBook() {
               <p className="bk-title__s">{theme}</p>
               <p className="bk-title__a">Gerald Tesha</p>
             </div>
-            <div className="bk-imprint">
-              <p>This small book is the {Y} chapter of my book {BOOK_TITLE}, printed on its own. It covers every activity I logged in {Y}{partial ? `, up to ${fmtDay(s.endISO)}` : ''}: {n0(s.n)} of them.</p>
-              <p>Every number comes from my Strava log, and every chart is drawn from it. Distance and climb only count my four sports on foot: runs, walks, trail runs and hikes. I took out activity names and exact locations before publishing.</p>
-              <p>The whole story, all the years together, is on my website, My Strava Journey, and in the full book.</p>
-              <p className="bk-imprint__c">&copy; {last.slice(0, 4)} Gerald Tesha. All rights reserved. No part of this book may be copied or shared for sale without my written permission. Set in Archivo and Inter.</p>
-            </div>
           </section>
+          <EditionPage
+            rows={[
+              ['This book', `The ${Y} chapter of my book ${BOOK_TITLE}, printed on its own. It covers every activity I logged in ${Y}${partial ? `, up to ${fmtDay(s.endISO)}` : ''}: ${n0(s.n)} of them.`],
+              ['The numbers', 'Every number comes from my Strava log, and every chart is drawn from it. Distance and climb count only my four sports on foot: runs, walks, trail runs and hikes.'],
+              ['Privacy', 'Activity names, Strava IDs and exact GPS points were taken out before publishing. Places are kept to country and region.'],
+              ['The whole story', `All the years together are on my website, My Strava Journey, and in the full book, ${BOOK_TITLE}, where the notes on how each chart was drawn are gathered in Annex C.`],
+              ['Type', 'Set in Archivo and Inter, both under the SIL Open Font License. A4, printed from the site with headless Chromium.'],
+            ]}
+            rights={`© ${last.slice(0, 4)} Gerald Tesha. All rights reserved. No part of this book may be copied or shared for sale without my written permission. Strava is a trademark of Strava, Inc. This is a personal project, not affiliated with or endorsed by Strava.`}
+          />
 
           <div className="bk-yr">
             <BookContext.Provider value={{ bare: true }}>

@@ -171,7 +171,7 @@ It runs every step in order and stops at the first one that fails:
 2. The statistical tests behind The Habit on Trial (`build_evidence.py`) and the README highlights (`update_readme.py`).
 3. The search and sharing data (`build_seo.mjs`): title, page descriptions, structured data, sitemap, the share image and the share cards, all from the new numbers.
 4. The site checks and the build (`npm run check`).
-5. The books: My Book and the running year's small book. Add `--all-years` to print every year's book, or `--no-books` to skip them. Books need Playwright; without it the step is skipped with a note.
+5. The books: My Book and the running year's small book, laid out for print (A4, mirrored margins) and finished with running heads, folios, bookmarks and document info by `scripts/book_finish.py` (needs `pip install pymupdf fonttools brotli`; see `docs/book/DESIGN_SYSTEM.md`). Add `--all-years` to print every year's book, or `--no-books` to skip them. Books need Playwright; without it the step is skipped with a note.
 
 Python writes CSV files with Windows line endings, so the script puts each data file back to the line endings it had, and `git status` shows only real changes. Leave out `--weather` when the weather file is already up to date.
 

@@ -10,7 +10,7 @@ export const BOOK_INTROS = {
       'The chapter runs in six parts, in the order the years happened. Each section answers one question in its title, so the titles alone read as a summary. Under each title is a statement with the numbers that support it, a row of figures and, in most sections, two charts that look at the answer from two sides.',
       'Haba na haba hujaza kibaba, little by little fills the measure. That saying runs through this chapter. Most of the findings here are about small things repeated: short walks on tired days, the same hours of the morning and evening, the same roads I know well.',
     ],
-    design: 'The charts in this chapter set the visual rules for the whole book. Orange marks the thing a section is about and grey holds the context. Bars start at zero, values are printed on the marks, and every pair of charts shares one height so they can be read side by side. Under each pair there is a note on how to read the charts and a design lesson on why they were drawn that way.',
+    design: 'The charts in this chapter set the visual rules for the whole book. Orange marks the thing a section is about and grey holds the context. Bars start at zero, values are printed on the marks, and every pair of charts shares one height so they can be read side by side. Under each pair there is a note on how to read the charts, and the lesson behind each chart is given here.',
   },
   '/year-in-sport': {
     paras: [
@@ -18,7 +18,7 @@ export const BOOK_INTROS = {
       'Keeping the same order was a choice. A reader who has learned to read one year can read every other year at once, and what is left to see is the difference between them. The early years are thin, and their pages say so plainly. The later years are full, and the same charts carry far more marks.',
       'Mwaka ni mwaka, a year is a year. Each one is judged on its own days, and the comparisons with the year before are there only to show which way I was moving.',
     ],
-    design: 'This chapter is a lesson in small multiples: the same charts repeated for each year, drawn the same way. Because the charts repeat, each design lesson is taught once, under the first year where it appears, and the later years are left to be read with what the reader already knows.',
+    design: 'This chapter is a lesson in small multiples: the same charts repeated for each year, drawn the same way. Because the charts repeat, each design lesson is given once, for the first year where it appears, and the later years are left to be read with what the reader already knows.',
   },
   '/sports': {
     paras: [

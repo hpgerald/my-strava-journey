@@ -889,6 +889,62 @@ function glossary(E) {
   ]
 }
 
+// The methods: the Holm table and each method explained. On the site it closes
+// the chapter; in My Book it is Annex D, so the cases read without it.
+function Methods({ E, annex = false }) {
+  return (
+    <>
+      {annex ? null : <hr className="rule rule--faint" />}
+      <section className={`sgrid ev-holm${annex ? ' bk-page bk-methods' : ''}`} id={annex ? 'bk-methods' : undefined} aria-labelledby="ev-holm-t">
+        <div className="sgrid__head">
+          {annex ? <p className="bk-annex">Annex D</p> : <Eyebrow>Method</Eyebrow>}
+          <h2 id="ev-holm-t" className={annex ? 'bk-head' : 'section-head__title'}>{annex ? 'The methods behind the tests' : <Words>{tie('Correcting for many tests.')}</Words>}</h2>
+        </div>
+        <Reveal as="p" className="sgrid__statement">
+          {annex
+            ? `These are the ${E.holm.length} main tests behind The Habit on Trial, chapter ${Number(numOf('/on-trial'))}, before and after the Holm correction, which allows for running many tests at once. Under the table, each method is explained in plain words.`
+            : `These are the ${E.holm.length} main tests of this chapter, before and after the Holm correction. Under them, each method I used is explained in full.`}
+        </Reveal>
+        <div className="ev-tbl">
+          <table className="ev-board__t ev-holm__t">
+            <thead><tr><th scope="col">Test</th><th scope="col">p</th><th scope="col">Holm-adjusted p</th><th scope="col">Holds at 0.05</th></tr></thead>
+            <tbody>
+              {E.holm.map(([name, p, pa, ok]) => (
+                <tr key={name}>
+                  <td>{name}</td>
+                  <td className="ev-num">{p < 0.001 ? sci(p, 1) : p.toFixed(3)}</td>
+                  <td className="ev-num">{pa < 0.001 ? sci(pa, 1) : pa.toFixed(3)}</td>
+                  <td><span className={`ev-v ev-v--${ok ? 'proven' : 'not'}`}>{ok ? 'Yes' : 'No'}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 className="ev-k ev-gloss__k">The methods</h3>
+        <div className="ev-gloss">
+          {glossary(E).map(([k, ps]) => <div key={k}><h3>{k}</h3>{ps.map((t, i) => <p key={i}>{t}</p>)}</div>)}
+        </div>
+        <p className="ev-colophon">
+          All results come from my public activity log (activities.csv), with the daily rain for case 13 from Open-Meteo’s weather archive (weather_days.csv), and were run in Python with scipy, statsmodels, scikit-learn,
+          ruptures and lifelines. Random steps (shuffles, bootstraps, mixtures) use fixed seeds, so every number can be reproduced. The
+          script runs again with every weekly update, and the verdicts above follow whatever it finds.
+        </p>
+      </section>
+    </>
+  )
+}
+
+// Annex D of My Book: the methods of The Habit on Trial on their own pages
+export function EvidenceMethods() {
+  const [E, setE] = useState(null)
+  useEffect(() => {
+    let live = true
+    fetch(`${import.meta.env.BASE_URL}data/evidence.json`).then((r) => r.json()).then((j) => { if (live) setE(j) }).catch(() => {})
+    return () => { live = false }
+  }, [])
+  return E ? <Methods E={E} annex /> : null
+}
+
 export default function Evidence() {
   const { prev, next } = useSectionPaging('/on-trial')
   const [E, setE] = useState(null)
@@ -1011,41 +1067,9 @@ export default function Evidence() {
         </>
       )}
 
-      <hr className="rule rule--faint" />
-      <section className="sgrid ev-holm" aria-labelledby="ev-holm-t">
-        <div className="sgrid__head">
-          <Eyebrow>Method</Eyebrow>
-          <h2 id="ev-holm-t" className="section-head__title"><Words>{tie('Correcting for many tests.')}</Words></h2>
-        </div>
-        <Reveal as="p" className="sgrid__statement">
-          These are the {E.holm.length} main tests of this chapter, before and after the Holm correction. Under them, each method I used
-          is explained in full.
-        </Reveal>
-        <div className="ev-tbl">
-          <table className="ev-board__t ev-holm__t">
-            <thead><tr><th scope="col">Test</th><th scope="col">p</th><th scope="col">Holm-adjusted p</th><th scope="col">Holds at 0.05</th></tr></thead>
-            <tbody>
-              {E.holm.map(([name, p, pa, ok]) => (
-                <tr key={name}>
-                  <td>{name}</td>
-                  <td className="ev-num">{p < 0.001 ? sci(p, 1) : p.toFixed(3)}</td>
-                  <td className="ev-num">{pa < 0.001 ? sci(pa, 1) : pa.toFixed(3)}</td>
-                  <td><span className={`ev-v ev-v--${ok ? 'proven' : 'not'}`}>{ok ? 'Yes' : 'No'}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <h3 className="ev-k ev-gloss__k">The methods</h3>
-        <div className="ev-gloss">
-          {glossary(E).map(([k, ps]) => <div key={k}><h3>{k}</h3>{ps.map((t, i) => <p key={i}>{t}</p>)}</div>)}
-        </div>
-        <p className="ev-colophon">
-          All results come from my public activity log (activities.csv), with the daily rain for case 13 from Open-Meteo’s weather archive (weather_days.csv), and were run in Python with scipy, statsmodels, scikit-learn,
-          ruptures and lifelines. Random steps (shuffles, bootstraps, mixtures) use fixed seeds, so every number can be reproduced. The
-          script runs again with every weekly update, and the verdicts above follow whatever it finds.
-        </p>
-      </section>
+      {book && book.methodsApart ? (
+        <p className="ev-annex-ref">The corrected p-values and the methods behind every test are in Annex D, at the back of the book.</p>
+      ) : <Methods E={E} />}
     </DetailFrame>
   )
 }

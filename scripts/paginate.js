@@ -223,6 +223,11 @@ function paginate({ pageH, safety = 14, minZoom = 0.8, maxShare = 0.3, tight = {
   // part pages do); any other page is evened out to the bottom line
   const closePage = (pg) => {
     const room = LIMIT - used(pg)
+    // the front and back matter set their own page (prose on the golden
+    // section, the title, the edition page, the contents, the author page):
+    // a short page there is left as set, never spread out like a plate
+    const f0 = pg.units[0] && !pg.units[0].cont && first(pg.units[0])
+    if (f0 && f0.closest('.bk-prose, .bk-edition, .bk-title, .bk-toc, .bk-contact')) return
     if (room > pageH * maxShare && pg.units[0] && !pg.units[0].cont && first(pg.units[0]).closest('.bk-open, .bk-intro')) {
       const o = outer(first(pg.units[0]))
       o.style.marginTop = `${px(cs(o).marginTop) + room}px`

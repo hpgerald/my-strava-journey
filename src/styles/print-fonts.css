@@ -1,0 +1,29 @@
+/* ==========================================================================
+   The book's print faces. On screen the site uses the variable versions of
+   Archivo and Inter; Chromium embeds variable fonts in a PDF as Type 3
+   outlines, which printers and preflight tools flag. In print the book is set
+   in the static cuts of the same two faces, which embed as TrueType. The
+   static files load only when print is asked for, so the site never fetches
+   them. The masthead (--font-hero) keeps the variable Archivo for its
+   slightly narrow width. Both faces are under the SIL Open Font License.
+   ========================================================================== */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo/800.css';
+
+@media print {
+  :root {
+    --font-hero: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+    /* arrows and superscripts are not in the Latin cuts: they come from a
+       TrueType face on the machine that prints (DejaVu Sans on Linux, Segoe UI
+       on Windows), never from a CFF or variable font, which would print as Type 3 */
+    --font-display: 'Archivo', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+    --font-sans: 'Inter', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+    --font-mono: 'Inter', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+  }
+}

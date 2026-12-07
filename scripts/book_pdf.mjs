@@ -34,7 +34,10 @@ for (const { url: URL, out: OUT, name: NAME } of JOBS) {
 // A4 is 210 mm wide; less 15 mm margins each side leaves 180 mm, about 680 px.
 // The page is laid out at 960 px, where the grid keeps its desktop columns, and
 // scaled down to fit (the print styles size the bleed pages with the same scale).
-const SCALE = 680 / 960
+// The text block (180 mm, 680 px) holds a layout 878 px wide: the type prints
+// about 9% larger than at 960 px, while the sheet (210 mm, about 1025 px at
+// this scale) still reads as a desktop width to the page's width queries.
+const SCALE = 680 / 878
 // the A4 text block is 265 mm tall, which is this many layout px at the scale
 const PAGE_H = (265 * 96 / 25.4) / SCALE
 const load = async () => {
@@ -42,8 +45,8 @@ const load = async () => {
   // against the whole sheet (210 mm at this scale, about 1121 px) while the
   // text block stays 960 px wide. The page is measured the same way: a 1121 px
   // window with the document held to 960 px, so what is measured is what prints.
-  const pg = await browser.newPage({ viewport: { width: 1121, height: 1414 }, deviceScaleFactor: 2 })
-  await pg.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = 'html{width:960px !important}'; document.head.appendChild(st) }) })
+  const pg = await browser.newPage({ viewport: { width: 1025, height: 1448 }, deviceScaleFactor: 2 })
+  await pg.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = 'html{width:878px !important}'; document.head.appendChild(st) }) })
   await pg.emulateMedia({ media: 'print', reducedMotion: 'reduce' })
   await pg.goto(URL, { waitUntil: 'networkidle' })
   await pg.waitForSelector('.bk-back', { timeout: 60000 })
@@ -106,28 +109,23 @@ console.log(`  ${rep.pages} pages: ${rep.split} paragraphs split, ${rep.shrunk} 
 if (process.env.BOOK_DEBUG) fs.writeFileSync(process.env.BOOK_DEBUG, JSON.stringify(rep.list, null, 1))
 for (const s of rep.short) console.log(`  page ${s.page}${s.plate ? ' set as a plate,' : ''} ${s.room}px left, starting "${s.first}"`)
 
-const footer = `<div style="width:100%;padding:0 15mm;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:7px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b6b;"><span>${NAME.replace(/·/g, '&middot;')}</span><span class="pageNumber"></span></div>`
-
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 const opts = { printBackground: true, preferCSSPageSize: true, scale: SCALE, tagged: true, outline: true }
-await page.pdf({ ...opts, path: OUT, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer })
-
-// The cover, the part openers and the back cover bleed to the edge and carry no
-// page number. Chromium prints the footer on every page, so when qpdf and
-// pdftotext are at hand, those pages are swapped for a copy printed without it.
-const has = (cmd) => { try { execFileSync('which', [cmd], { stdio: 'ignore' }); return true } catch { return false } }
-if (has('qpdf') && has('pdftotext')) {
-  const plain = OUT.replace(/\.pdf$/, '.plain.pdf')
-  const numbered = OUT.replace(/\.pdf$/, '.numbered.pdf')
-  fs.renameSync(OUT, numbered)
-  await page.pdf({ ...opts, path: plain, displayHeaderFooter: false })
-  const pages = execFileSync('pdftotext', ['-layout', numbered, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\f').filter((p, i, a) => i < a.length - 1 || p.trim())
-  const bleed = new Set(pages.map((t, i) => (i === 0 || i === pages.length - 1 || /^\s*PART (ONE|TWO|THREE|FOUR|FIVE)\b/m.test(t) ? i + 1 : 0)).filter(Boolean))
-  const args = [numbered, '--pages']
-  for (let p = 1; p <= pages.length; p++) args.push(bleed.has(p) ? plain : numbered, String(p))
-  args.push('--', OUT)
-  execFileSync('qpdf', args)
-  fs.unlinkSync(plain); fs.unlinkSync(numbered)
+// The finishing step (scripts/book_finish.py, with PyMuPDF) sets the running
+// heads and folios, the bookmarks and the document information. Without it
+// the book falls back to Chromium's own footer on every page but the bleeds.
+const python = ['python3', 'python'].find((p) => { try { execFileSync(p, ['-c', 'import fitz'], { stdio: 'ignore' }); return true } catch { return false } })
+if (python) {
+  const raw = OUT.replace(/\.pdf$/, '.raw.pdf')
+  await page.pdf({ ...opts, path: raw, displayHeaderFooter: false })
+  execFileSync(python, ['scripts/book_finish.py', raw, OUT, '--name', NAME], { stdio: 'inherit' })
+  if (!process.env.BOOK_KEEP_RAW) fs.unlinkSync(raw)
+  // --print: a copy with 3 mm bleed for a printer, kept out of the site (print/)
+  if (argv.includes('--print')) execFileSync(python, ['scripts/book_print.py', OUT, path.join('print', path.basename(OUT).replace(/\.pdf$/, '-print.pdf'))], { stdio: 'inherit' })
+} else {
+  console.log('  PyMuPDF is not installed (pip install pymupdf): printing with the plain footer')
+  const footer = `<div style="width:100%;padding:0 15mm;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:7px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b6b;"><span>${NAME.replace(/·/g, '&middot;')}</span><span class="pageNumber"></span></div>`
+  await page.pdf({ ...opts, path: OUT, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer })
 }
 await page.close()
 const mb = (fs.statSync(OUT).size / 1048576).toFixed(1)

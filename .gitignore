@@ -5,3 +5,8 @@ dist/
 .vite/
 scripts/geo_raw/
 scripts/debug_page.png
+
+# the print copies of the books (scripts/book_print.py), not published
+print/
+*.raw.pdf
+__pycache__/
