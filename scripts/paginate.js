@@ -23,7 +23,7 @@
 // Only the last page of a chapter may end short. Returns a report: the pages,
 // and any page still ending short before the end of its chapter.
 // eslint-disable-next-line no-unused-vars
-function paginate({ pageH, safety = 14, minZoom = 0.8, maxShare = 0.3, tight = {}, mark = false }) {
+function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {}, mark = false }) {
   const root = document.querySelector('.book')
   // a page found too full when printed gets a little less room (tight)
   let LIMIT = pageH - safety
@@ -222,7 +222,7 @@ function paginate({ pageH, safety = 14, minZoom = 0.8, maxShare = 0.3, tight = {
   // opening page becomes a title page (its opening sinks to the foot, as the
   // part pages do); any other page is evened out to the bottom line
   const closePage = (pg) => {
-    const room = LIMIT - used(pg)
+    let room = LIMIT - used(pg)
     // the front and back matter set their own page (prose on the golden
     // section, the title, the edition page, the contents, the author page):
     // a short page there is left as set, never spread out like a plate
@@ -233,30 +233,22 @@ function paginate({ pageH, safety = 14, minZoom = 0.8, maxShare = 0.3, tight = {
       o.style.marginTop = `${px(cs(o).marginTop) + room}px`
       report.sunk++
     } else if (room > 0 && room <= pageH * maxShare) { justify(pg, room); report.justified++ } else if (room > pageH * maxShare) {
-      // a page that cannot be filled is set like a plate: its pieces are
-      // spread evenly from top to bottom, with equal room above, between and
-      // below them, so nothing is left hanging at the top of an empty page
-      // with one or two pieces the group is centred as one block; with more,
-      // the room is spread evenly above, between and below them
-      const n = pg.units.length
-      const share = n <= 2 ? room : room / (n + 1)
-      if (!pg.units[0].cont) {
-        const e = outer(first(pg.units[0]))
-        const prev = e.previousElementSibling
-        if (prev && prev.classList.contains('bk-fill')) {
-          const sp = document.createElement('div')
-          sp.className = 'bk-fill'; sp.setAttribute('aria-hidden', 'true')
-          sp.style.cssText = `display:block;margin:0;padding:0;border:0;grid-column:1/-1;flex:none;height:${share / 2}px`
-          e.parentElement.insertBefore(sp, e)
-        } else e.style.marginTop = `${px(cs(e).marginTop) + share / 2}px`
+      // a page that cannot be filled keeps its pieces from the top, the way
+      // the page reads; the gaps between them may open to at most twice
+      // their size, and the rest of the room stays at the foot of the page
+      // (spreading the pieces over the whole page left wide holes between them)
+      if (pg.units.length > 1) {
+        let g = 0
+        for (let k = 1; k < pg.units.length; k++) { const a = pg.units[k - 1].atoms[pg.units[k - 1].atoms.length - 1], b = first(pg.units[k]); g += Math.max(8, top(b) - abot(a)) }
+        justify(pg, Math.min(room, g))
       }
-      if (n > 2) justify(pg, LIMIT - used(pg) - share / 2)
       pg.plate = true
       report.plates++
       pg.short = LIMIT - used(pg)
     }
   }
-  const FLOAT = '.bk-read, .bk-story, .bk-lesson, .slesson, .fieldnote'
+  // a reading note stays under its own chart, so it never floats up
+  const FLOAT = '.bk-story, .slesson, .fieldnote'
   for (let i = 0; i < units.length; i++) {
     const u = units[i]
     if (u.bleed) { if (page) page.end = 'chapter'; page = null; pages.push({ start: top(first(u)), units: [u], kind: 'bleed' }); continue }

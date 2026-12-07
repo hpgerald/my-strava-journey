@@ -30,18 +30,35 @@ Across the whole book (measured):
 
 | Measure | Before | After |
 |---|---:|---:|
-| Pages | 196 | 225 |
+| Pages | 196 | 213 |
 | Characters set under 7 pt | 23.8 % | 2.7 % |
 | Characters set under 6 pt | 3.2 % | 0.3 % |
-| Pages with labels under 6 pt | 16 | 4 |
+| Pages with labels under 6 pt | 16 | 10 (charts eased to fit their page) |
 | Pages with a design lesson in the story | 65 | 0 |
 | Pages using Type 3 fonts | 196 | 2 (the masthead face on the cover and title page) |
 | Running heads | none | on every text page |
 | Bookmarks | 330 raw headings, some on the wrong page | 39, following the contents |
 | Document info | title only | title, author, subject, keywords, language |
 
-The 29 added pages come from the larger type (about 20) and the two new
-annexes and front-matter pages (about 10).
+The 17 added pages come from the larger type and the two new annexes and
+front-matter pages, less what the denser second pass saved.
+
+## Second pass (8 December 2026)
+
+* One type scale for the running text: body 10 pt everywhere a story is told,
+  12.5 pt for the line under a title, 8 pt for reading notes and captions,
+  8.8 pt for reference text (annexes, the case files), labels about 7.5 pt.
+* Reading notes no longer float up the page: each stays under its own chart.
+* A short page keeps its pieces from the top; the gaps between them may open
+  to twice their size and the rest stays at the foot, instead of the pieces
+  being spread over the whole page.
+* Charts may ease to 70 % (was 80 %) to share a page, which keeps two
+  sections together far more often.
+* Still short: 26 pages inside chapters end with a fifth or more of the page
+  empty: pages 10, 18, 24 (The Journey), 29 (Kilimanjaro), 66 to 117 (the
+  "Every day and every hour" and "Where it happened" pairs of Year in Sport),
+  and 171 to 190 (the cases of The Habit on Trial, each a text page and a
+  chart page). These need a layout change for print, proposed below.
 
 ## Still to watch
 
@@ -260,237 +277,225 @@ annexes and front-matter pages (about 10).
 Totals: acc ok: 30; acc small text: 166; chart -: 44; chart labels under 6 pt: 16; chart labels under 7 pt: 136; hier clear: 117; hier flat, small body: 79; narr clear: 131; narr interrupted by design notes: 65; print Type 3 fonts: 196; typo fair: 86; typo good: 30; typo weak: 80; white composed: 196
 
 
-## After: the rebuilt 225-page edition
+## After: the rebuilt edition, second pass (8 December 2026)
 
-225 pages.
+213 pages.
 
 | Page | Section | Purpose | Body pt | Smallest pt | Text under 7 pt | Fills | Hierarchy | Typography | White space | Charts | Narrative | Print risk | Access risk | Recommendation |
 |---:|---|---|---:|---:|---:|---:|---|---|---|---|---|---|---|---|
 | 1 | - | cover | 7.1 | 5.1 | 34% | 97% | clear | weak | composed | - | clear | Type 3 fonts | small text | larger print scale and minimum label size; static fonts, no stroked text |
 | 2 | - | title or edition page | 14.8 | 14.8 | 0% | 98% | clear | good | composed | - | clear | Type 3 fonts | ok | static fonts, no stroked text |
-| 3 | - | title or edition page | 8.2 | 7.7 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 3 | - | title or edition page | 8.6 | 7.7 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
 | 4 | Contents | front or back matter opener | 11.6 | 7.7 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
 | 5 | How to read this book | front or back matter opener | 13.2 | 13.2 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
 | 6 | Prologue | front or back matter opener | 13.2 | 13.2 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
 | 7 | The story | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
 | 8 | 1 The Journey | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 9 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 9 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 1% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
 | 10 | 1 The Journey | story, evidence or reference | 7.3 | 6.7 | 6% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 11 | 1 The Journey | story, evidence or reference | 8.2 | 6.7 | 1% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 12 | 1 The Journey | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 13 | 1 The Journey | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 14 | 1 The Journey | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 15 | 1 The Journey | story, evidence or reference | 9.8 | 6.8 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 16 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 17 | 1 The Journey | story, evidence or reference | 10.2 | 6.7 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 18 | 1 The Journey | story, evidence or reference | 8.2 | 6.7 | 1% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 19 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 5% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 20 | 1 The Journey | story, evidence or reference | 8.2 | 6.7 | 1% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 21 | 1 The Journey | story, evidence or reference | 13.7 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 22 | 1 The Journey | story, evidence or reference | 8.2 | 6.0 | 5% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 23 | 1 The Journey | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 11 | 1 The Journey | story, evidence or reference | 12.2 | 5.2 | 11% | 98% | clear | fair | composed | labels under 6 pt | clear | ok | small text | larger print scale and minimum label size |
+| 12 | 1 The Journey | story, evidence or reference | 7.8 | 6.9 | 14% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 13 | 1 The Journey | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 14 | 1 The Journey | story, evidence or reference | 7.8 | 5.2 | 6% | 98% | flat, small body | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 15 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 16 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 17 | 1 The Journey | story, evidence or reference | 12.2 | 5.8 | 9% | 98% | clear | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 18 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 4% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 19 | 1 The Journey | story, evidence or reference | 12.2 | 6.7 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 20 | 1 The Journey | story, evidence or reference | 12.2 | 6.8 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 21 | 1 The Journey | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 22 | 1 The Journey | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 23 | 1 The Journey | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
 | 24 | 1 The Journey | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 25 | 1 The Journey | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 26 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 27 | 1 The Journey | story, evidence or reference | 12.1 | 6.7 | 2% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 28 | The mountains | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
-| 29 | 2 Kilimanjaro | chapter opener | 12.1 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 30 | 2 Kilimanjaro | story, evidence or reference | 11.6 | 6.7 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 31 | 2 Kilimanjaro | story, evidence or reference | 11.6 | 6.7 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 32 | 2 Kilimanjaro | story, evidence or reference | 11.6 | 6.7 | 3% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 33 | 3 Hanang | chapter opener | 12.1 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 34 | 3 Hanang | story, evidence or reference | 11.6 | 6.7 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 35 | 3 Hanang | story, evidence or reference | 7.4 | 6.7 | 9% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 36 | 3 Hanang | story, evidence or reference | 11.6 | 6.7 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 37 | 4 Uluguru | chapter opener | 12.1 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 38 | 4 Uluguru | story, evidence or reference | 11.6 | 6.7 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 39 | 4 Uluguru | story, evidence or reference | 11.6 | 6.7 | 13% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 40 | 5 Ngong Hills | chapter opener | 12.1 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 41 | 5 Ngong Hills | story, evidence or reference | 11.6 | 6.7 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 42 | 5 Ngong Hills | story, evidence or reference | 11.6 | 6.7 | 14% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 43 | The lessons | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
-| 44 | 6 What It Means | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 25 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 26 | 1 The Journey | story, evidence or reference | 9.8 | 6.7 | 2% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 27 | The mountains | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
+| 28 | 2 Kilimanjaro | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 29 | 2 Kilimanjaro | story, evidence or reference | 9.8 | 6.7 | 5% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 30 | 2 Kilimanjaro | story, evidence or reference | 9.8 | 6.7 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 31 | 2 Kilimanjaro | story, evidence or reference | 9.8 | 6.7 | 3% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 32 | 3 Hanang | chapter opener | 9.8 | 6.7 | 1% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 33 | 3 Hanang | story, evidence or reference | 9.8 | 6.7 | 2% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 34 | 3 Hanang | story, evidence or reference | 9.8 | 6.7 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 35 | 4 Uluguru | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 36 | 4 Uluguru | story, evidence or reference | 9.8 | 6.7 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 37 | 4 Uluguru | story, evidence or reference | 9.8 | 6.7 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 38 | 5 Ngong Hills | chapter opener | 9.8 | 6.7 | 1% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 39 | 5 Ngong Hills | story, evidence or reference | 9.8 | 6.7 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 40 | The lessons | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
+| 41 | 6 What It Means | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 42 | 6 What It Means | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 43 | 6 What It Means | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 44 | 6 What It Means | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
 | 45 | 6 What It Means | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 46 | 6 What It Means | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 47 | 6 What It Means | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 48 | 6 What It Means | story, evidence or reference | 9.8 | 6.9 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 49 | 6 What It Means | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 50 | 6 What It Means | story, evidence or reference | 8.2 | 6.8 | 2% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 51 | 6 What It Means | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 52 | The Record | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
-| 53 | 7 Year in Sport | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 54 | 7 Year in Sport · 2019 | story, evidence or reference | 13.7 | 6.8 | 5% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 55 | 7 Year in Sport · 2019 | story, evidence or reference | 10.6 | 6.8 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 56 | 7 Year in Sport · 2019 | story, evidence or reference | 10.6 | 6.8 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 57 | 7 Year in Sport · 2019 | story, evidence or reference | 10.6 | 6.2 | 15% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 58 | 7 Year in Sport · 2019 | story, evidence or reference | 11.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 59 | 7 Year in Sport · 2020 | story, evidence or reference | 13.7 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 60 | 7 Year in Sport · 2020 | story, evidence or reference | 10.6 | 6.8 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 61 | 7 Year in Sport · 2020 | story, evidence or reference | 10.6 | 6.8 | 16% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 62 | 7 Year in Sport · 2020 | story, evidence or reference | 10.6 | 6.2 | 15% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 63 | 7 Year in Sport · 2020 | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 64 | 7 Year in Sport · 2021 | story, evidence or reference | 13.7 | 6.8 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 65 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 66 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 67 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 68 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 69 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 6% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 70 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.2 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 71 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 72 | 7 Year in Sport · 2021 | story, evidence or reference | 10.6 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 73 | 7 Year in Sport · 2022 | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 74 | 7 Year in Sport · 2022 | story, evidence or reference | 11.1 | 6.8 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 75 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 10% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 76 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 13% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 77 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 78 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 10% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 79 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 7% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 80 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.2 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 81 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 82 | 7 Year in Sport · 2022 | story, evidence or reference | 10.6 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 83 | 7 Year in Sport · 2023 | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 84 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.8 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 85 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.6 | 10% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 86 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 87 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.8 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 88 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.8 | 5% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 89 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.2 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 90 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 91 | 7 Year in Sport · 2023 | story, evidence or reference | 10.6 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 92 | 7 Year in Sport · 2023 | story, evidence or reference | 11.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 93 | 7 Year in Sport · 2024 | story, evidence or reference | 13.7 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 94 | 7 Year in Sport · 2024 | story, evidence or reference | 10.6 | 6.8 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 95 | 7 Year in Sport · 2024 | story, evidence or reference | 10.6 | 6.4 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 96 | 7 Year in Sport · 2024 | story, evidence or reference | 10.6 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 97 | 7 Year in Sport · 2024 | story, evidence or reference | 10.6 | 6.8 | 5% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 98 | 7 Year in Sport · 2024 | story, evidence or reference | 10.6 | 6.8 | 10% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 99 | 7 Year in Sport · 2024 | story, evidence or reference | 7.4 | 6.2 | 12% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 100 | 7 Year in Sport · 2024 | story, evidence or reference | 7.4 | 6.8 | 3% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 101 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 102 | 7 Year in Sport · 2025 | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 103 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 6.8 | 14% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 104 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 5.8 | 10% | 98% | clear | fair | composed | labels under 6 pt | clear | ok | small text | larger print scale and minimum label size |
-| 105 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 106 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 6.8 | 13% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 107 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 6.8 | 5% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 108 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 6.8 | 10% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 109 | 7 Year in Sport · 2025 | story, evidence or reference | 7.4 | 6.2 | 12% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 110 | 7 Year in Sport · 2025 | story, evidence or reference | 7.4 | 6.8 | 3% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 111 | 7 Year in Sport · 2025 | story, evidence or reference | 10.6 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 112 | 7 Year in Sport · 2026 | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 113 | 7 Year in Sport · 2026 | story, evidence or reference | 8.5 | 6.8 | 10% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 114 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 115 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 116 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 117 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 1% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 118 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 119 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 120 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 121 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 122 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 5% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 123 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 124 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 5.6 | 10% | 98% | clear | fair | composed | labels under 6 pt | clear | ok | small text | larger print scale and minimum label size |
-| 125 | 7 Year in Sport · 2026 | story, evidence or reference | 7.4 | 6.2 | 12% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
-| 126 | 7 Year in Sport · 2026 | story, evidence or reference | 7.4 | 6.8 | 3% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 127 | 7 Year in Sport · 2026 | story, evidence or reference | 10.6 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 128 | 7 Year in Sport · 2026 | story, evidence or reference | 11.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 129 | 8 Sports | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 130 | 8 Sports | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 131 | 8 Sports | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 132 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 133 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 134 | 8 Sports | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 135 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 136 | 8 Sports | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 137 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 138 | 8 Sports | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 139 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 140 | 8 Sports | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 141 | 8 Sports | story, evidence or reference | 8.2 | 6.4 | 8% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 142 | 8 Sports | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 143 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 144 | 9 Records | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 145 | 9 Records | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 146 | 9 Records | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 147 | 9 Records | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 148 | 9 Records | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 149 | 9 Records | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 150 | 9 Records | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 151 | 9 Records | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 152 | 9 Records | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 153 | 9 Records | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 154 | 9 Records | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 155 | 10 Where | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 156 | 10 Where | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 157 | 10 Where | story, evidence or reference | 9.8 | 6.0 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 158 | 10 Where | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 159 | 10 Where | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 160 | 10 Where | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 161 | 10 Where | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 162 | 10 Where | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 163 | 10 Where | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 164 | 10 Where | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 165 | 11 Timeline | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 166 | 11 Timeline | story, evidence or reference | 8.2 | 5.7 | 2% | 98% | flat, small body | good | composed | labels under 6 pt | clear | ok | ok | keep |
-| 167 | 11 Timeline | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 168 | 11 Timeline | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 169 | 11 Timeline | story, evidence or reference | 7.7 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 170 | 11 Timeline | story, evidence or reference | 7.7 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 171 | 12 Goals | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 172 | 12 Goals | story, evidence or reference | 13.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 173 | 12 Goals | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 174 | 12 Goals | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 175 | 12 Goals | story, evidence or reference | 13.7 | 6.8 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 176 | 12 Goals | story, evidence or reference | 8.2 | 5.4 | 30% | 98% | flat, small body | weak | composed | labels under 6 pt | clear | ok | small text | larger print scale and minimum label size |
-| 177 | 12 Goals | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 178 | 12 Goals | story, evidence or reference | 13.7 | 6.5 | 4% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
-| 179 | 12 Goals | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
-| 180 | 12 Goals | story, evidence or reference | 7.4 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 181 | The proof | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
-| 182 | 13 The Habit on Trial | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 183 | 13 The Habit on Trial | story, evidence or reference | 8.4 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 46 | 6 What It Means | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 47 | 6 What It Means | story, evidence or reference | 12.2 | 6.8 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 48 | 6 What It Means | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 49 | The Record | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
+| 50 | 7 Year in Sport · 2019 | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 51 | 7 Year in Sport · 2019 | story, evidence or reference | 9.8 | 6.8 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 52 | 7 Year in Sport · 2019 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 53 | 7 Year in Sport · 2019 | story, evidence or reference | 9.8 | 6.8 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 54 | 7 Year in Sport · 2019 | story, evidence or reference | 7.4 | 6.2 | 8% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 55 | 7 Year in Sport · 2020 | story, evidence or reference | 9.8 | 6.6 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 56 | 7 Year in Sport · 2020 | story, evidence or reference | 9.8 | 6.8 | 10% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 57 | 7 Year in Sport · 2020 | story, evidence or reference | 9.8 | 6.8 | 16% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 58 | 7 Year in Sport · 2020 | story, evidence or reference | 9.8 | 6.2 | 15% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 59 | 7 Year in Sport · 2020 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 60 | 7 Year in Sport · 2021 | story, evidence or reference | 12.2 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 61 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 6.8 | 14% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 62 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 5.2 | 9% | 98% | clear | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 63 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 6.8 | 15% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 64 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 65 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 66 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 6.2 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 67 | 7 Year in Sport · 2021 | story, evidence or reference | 9.8 | 6.7 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 68 | 7 Year in Sport · 2021 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 69 | 7 Year in Sport · 2022 | story, evidence or reference | 12.2 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 70 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.8 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 71 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 72 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 73 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.8 | 7% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 74 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.8 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 75 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 76 | 7 Year in Sport · 2022 | story, evidence or reference | 7.4 | 6.2 | 12% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 77 | 7 Year in Sport · 2022 | story, evidence or reference | 9.8 | 6.7 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 78 | 7 Year in Sport · 2022 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 79 | 7 Year in Sport · 2023 | story, evidence or reference | 12.2 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 80 | 7 Year in Sport · 2023 | story, evidence or reference | 9.8 | 6.8 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 81 | 7 Year in Sport · 2023 | story, evidence or reference | 9.8 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 82 | 7 Year in Sport · 2023 | story, evidence or reference | 9.8 | 6.8 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 83 | 7 Year in Sport · 2023 | story, evidence or reference | 9.8 | 6.8 | 10% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 84 | 7 Year in Sport · 2023 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 85 | 7 Year in Sport · 2023 | story, evidence or reference | 7.4 | 6.2 | 13% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 86 | 7 Year in Sport · 2023 | story, evidence or reference | 9.8 | 5.4 | 7% | 98% | clear | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 87 | 7 Year in Sport · 2023 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 88 | 7 Year in Sport · 2024 | story, evidence or reference | 12.2 | 6.0 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 89 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 5.4 | 6% | 98% | clear | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 90 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 6.8 | 10% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 91 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 92 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 93 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 6.2 | 11% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 94 | 7 Year in Sport · 2024 | story, evidence or reference | 9.8 | 6.7 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 95 | 7 Year in Sport · 2024 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 96 | 7 Year in Sport · 2025 | story, evidence or reference | 12.2 | 6.8 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 97 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.8 | 13% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 98 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 99 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.8 | 14% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 100 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 101 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 102 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.2 | 12% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 103 | 7 Year in Sport · 2025 | story, evidence or reference | 9.8 | 6.7 | 7% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 104 | 7 Year in Sport · 2025 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 105 | 7 Year in Sport · 2026 | story, evidence or reference | 12.2 | 6.8 | 8% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 106 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 107 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 108 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 2% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 109 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 1% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 110 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 3% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 111 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 9% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 112 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 113 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 5% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 114 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 6% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 115 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 10% | 98% | clear | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 116 | 7 Year in Sport · 2026 | story, evidence or reference | 7.4 | 6.2 | 12% | 98% | flat, small body | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 117 | 7 Year in Sport · 2026 | story, evidence or reference | 7.4 | 6.8 | 3% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 118 | 7 Year in Sport · 2026 | story, evidence or reference | 9.8 | 6.8 | 1% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 119 | 7 Year in Sport · 2026 | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 120 | 8 Sports | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 121 | 8 Sports | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 122 | 8 Sports | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 123 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 124 | 8 Sports | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 125 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 126 | 8 Sports | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 127 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 128 | 8 Sports | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 129 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 130 | 8 Sports | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 131 | 8 Sports | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 132 | 8 Sports | story, evidence or reference | 7.8 | 6.8 | 5% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 133 | 8 Sports | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 134 | 9 Records | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 135 | 9 Records | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 136 | 9 Records | story, evidence or reference | 7.4 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 137 | 9 Records | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 138 | 9 Records | story, evidence or reference | 9.8 | 6.7 | 13% | 98% | clear | fair | composed | labels under 7 pt | clear | ok | small text | larger print scale and minimum label size |
+| 139 | 9 Records | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 140 | 9 Records | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 141 | 9 Records | story, evidence or reference | 7.4 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 142 | 9 Records | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 143 | 9 Records | story, evidence or reference | 7.4 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 144 | 10 Where | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 145 | 10 Where | story, evidence or reference | 7.7 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 146 | 10 Where | story, evidence or reference | 7.4 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 147 | 10 Where | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 148 | 10 Where | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 149 | 10 Where | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 150 | 10 Where | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 151 | 10 Where | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 152 | 10 Where | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 153 | 10 Where | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 154 | 11 Timeline | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 155 | 11 Timeline | story, evidence or reference | 5.8 | 4.5 | 43% | 98% | flat, small body | weak | composed | labels under 6 pt | clear | ok | small text | larger print scale and minimum label size |
+| 156 | 11 Timeline | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 157 | 11 Timeline | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 158 | 11 Timeline | story, evidence or reference | 7.7 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 159 | 11 Timeline | story, evidence or reference | 7.7 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 160 | 12 Goals | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 161 | 12 Goals | story, evidence or reference | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 162 | 12 Goals | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 163 | 12 Goals | story, evidence or reference | 12.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 164 | 12 Goals | story, evidence or reference | 7.8 | 5.2 | 35% | 98% | flat, small body | weak | composed | labels under 6 pt | clear | ok | small text | larger print scale and minimum label size |
+| 165 | 12 Goals | story, evidence or reference | 7.8 | 6.8 | 1% | 98% | flat, small body | good | composed | labels under 7 pt | clear | ok | ok | keep |
+| 166 | 12 Goals | story, evidence or reference | 12.2 | 5.8 | 3% | 98% | clear | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 167 | 12 Goals | story, evidence or reference | 7.8 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 168 | 12 Goals | story, evidence or reference | 7.4 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 169 | The proof | part opener | 18.7 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
+| 170 | 13 The Habit on Trial | chapter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 171 | 13 The Habit on Trial | story, evidence or reference | 8.4 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
+| 172 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 173 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 174 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 175 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 176 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 177 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 178 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 179 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 180 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 181 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 182 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 5.6 | 5% | 98% | clear | good | composed | labels under 6 pt | clear | ok | ok | keep |
+| 183 | 13 The Habit on Trial | story, evidence or reference | 8.4 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
 | 184 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
 | 185 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 186 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 186 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
 | 187 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 188 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 188 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
 | 189 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 190 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 191 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 192 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 193 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 194 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 195 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 196 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 197 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 198 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 199 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 200 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 201 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 202 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 203 | 13 The Habit on Trial | story, evidence or reference | 9.1 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 204 | Epilogue | front or back matter opener | 13.2 | 11.1 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 205 | How this book was made | front or back matter opener | 7.7 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 206 | About the data | front or back matter opener | 8.2 | 8.2 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 207 | How the charts were drawn | front or back matter opener | 8.2 | 7.7 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 208 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 209 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 210 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 211 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | interrupted by design notes | ok | ok | move the design notes to Annex C |
-| 212 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 213 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 214 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 215 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 216 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 217 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 218 | How the charts were drawn | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 219 | The methods behind the tests | front or back matter opener | 8.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
-| 220 | The methods behind the tests | story, evidence or reference | 8.2 | 7.4 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 221 | The methods behind the tests | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 222 | The methods behind the tests | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 223 | The methods behind the tests | story, evidence or reference | 8.2 | 8.2 | 0% | 98% | flat, small body | good | composed | - | clear | ok | ok | keep |
-| 224 | Get in touch | front or back matter opener | 14.4 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
-| 225 | Get in touch | back cover | 38.5 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
+| 190 | 13 The Habit on Trial | story, evidence or reference | 8.4 | 7.4 | 0% | 98% | flat, small body | good | composed | readable | clear | ok | ok | keep |
+| 191 | 13 The Habit on Trial | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 192 | Epilogue | front or back matter opener | 13.2 | 11.1 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 193 | How this book was made | front or back matter opener | 9.8 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 194 | About the data | front or back matter opener | 8.6 | 8.2 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 195 | How the charts were drawn | front or back matter opener | 8.6 | 7.7 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 196 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 197 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 198 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 199 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | interrupted by design notes | ok | ok | move the design notes to Annex C |
+| 200 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 201 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 202 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 203 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 204 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 205 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 206 | How the charts were drawn | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 207 | The methods behind the tests | front or back matter opener | 8.2 | 7.4 | 0% | 98% | clear | good | composed | readable | clear | ok | ok | keep |
+| 208 | The methods behind the tests | story, evidence or reference | 8.6 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 209 | The methods behind the tests | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 210 | The methods behind the tests | story, evidence or reference | 8.6 | 8.6 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 211 | The methods behind the tests | story, evidence or reference | 8.6 | 8.2 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 212 | Get in touch | front or back matter opener | 14.4 | 7.4 | 0% | 98% | clear | good | composed | - | clear | ok | ok | keep |
+| 213 | Get in touch | back cover | 38.5 | 7.7 | 0% | 95% | clear | good | composed | - | clear | ok | ok | keep |
 
-Totals: acc ok: 196; acc small text: 29; chart -: 73; chart labels under 6 pt: 4; chart labels under 7 pt: 79; chart readable: 69; hier clear: 165; hier flat, small body: 60; narr clear: 224; narr interrupted by design notes: 1; print Type 3 fonts: 2; print ok: 223; typo fair: 27; typo good: 196; typo weak: 2; white composed: 225
+Totals: acc ok: 190; acc small text: 23; chart -: 63; chart labels under 6 pt: 10; chart labels under 7 pt: 74; chart readable: 66; hier clear: 168; hier flat, small body: 45; narr clear: 212; narr interrupted by design notes: 1; print Type 3 fonts: 2; print ok: 211; typo fair: 20; typo good: 190; typo weak: 3; white composed: 213
 

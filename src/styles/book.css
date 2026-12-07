@@ -552,6 +552,20 @@ svg.bk-cover__side { display: block; width: 16cqw; height: auto; margin-bottom: 
   .book svg text, .book svg tspan { stroke: none !important; paint-order: normal !important; }
   /* the shared axis labels one step larger in print, so they hold about 7 pt at final size */
   .book text.chart-tick { font-size: 13.5px; }
+  /* one type scale for the running text of the whole book: the same body
+     size wherever a story is told, one size for the line under a title, one
+     for notes and captions (at the print scale, 17.2 px is 10 pt, 21.5 px is
+     12.5 pt and 13.8 px is 8 pt) */
+  .book { --bk-body: 17.2px; --bk-lead: 21.5px; --bk-note: 13.8px; }
+  .book .yset__p, .book .bk-story__body p, .book .bk-intro__body p, .book .ev-read, .book .ev-p, .book .ev-limits,
+  .book .mtn-scene__head p:not(.mtn-scene__k), .book .spart__s p, .book .voice__body, .book .voice__body p,
+  .book .bk-mtn__s, .book .ras-row__p, .book .spart-gap__s, .book .ydh .yset__p { font-size: var(--bk-body) !important; line-height: 1.5 !important; }
+  .book .sgrid__statement, .book .spart__l, .book .mtn-big__l { font-size: var(--bk-lead) !important; line-height: 1.4 !important; }
+  .book .bk-read__t, .book .yset__cap, .book .sgrid__note, .book .bk-yr .bk-read__t, .book .mtn-scene__ft { font-size: var(--bk-note) !important; line-height: 1.45 !important; }
+  /* reference text in the annexes and the case files: one size, 8.8 pt */
+  .book { --bk-ref: 15.1px; }
+  .book .ev-read p, .book .ev-gloss p, .book .ev-methods p, .book .ev-methods, .book .bk-design__lb p, .book .bk-gloss dd, .book .bk-stack dd,
+  .book .bk-edition__list dd, .book .bk-notes p { font-size: var(--bk-ref) !important; line-height: 1.5 !important; }
   /* Annex A: the stack under the story, in three columns, so the pipeline
      fits on the same page */
   .bk-made__cols { display: block; }

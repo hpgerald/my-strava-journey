@@ -41,11 +41,13 @@ face of the printing machine (DejaVu Sans, Segoe UI), never a CFF face.
 | Part title / numeral | Archivo 700 / 800 | 62 pt / 163 pt |
 | Chapter number / title | Archivo 800 / 700 | 100 pt / 38 pt |
 | Section title | Archivo 600 | 24 pt |
-| Lead (statement under a section title) | Inter 400 | 12 to 13.5 pt |
-| Body | Inter 400 | 10 to 10.5 pt, leading about 1.5 |
+| Lead (statement under a section title) | Inter 400 | 12.5 pt |
+| Body (every story, every section) | Inter 400 | 10 pt, leading 1.5 |
+| Reference text (annexes, case files) | Inter 400 | 8.8 pt |
 | Prose pages (prologue, epilogue, how to read) | Inter 400, lead in Archivo | 13 pt, lead 18.7 pt |
 | Big numbers in a row | Archivo 600 | 18 to 24 pt |
-| Number labels, chart notes, reading notes | Inter 400 | 7.5 to 8 pt |
+| Reading notes, captions | Inter 400 | 8 pt |
+| Number labels | Inter 400 | 7.5 to 8 pt |
 | Chart titles (kickers) | Inter 600 caps, tracked | 7.5 pt |
 | Axis labels | Inter 400 | about 7 pt |
 | Running head | Inter 400, grey | 7.6 pt |
@@ -99,7 +101,10 @@ cover carry neither.
 * Label halos (a white stroke behind a label) are dropped in print: stroked
   text prints as Type 3, and the labels sit clear of the marks anyway.
 * A chart that nearly fits a page may be drawn a little smaller, never below
-  80 %, and the charts of a page are eased together.
+  70 %, and the charts of a page are eased together.
+* A reading note never moves away from its chart.
+* A page that cannot be filled keeps its pieces from the top; the gaps
+  between them open to at most twice their size and the rest stays at the foot.
 * Under a pair of charts, a reading note says what each shows and where to
   look first, in sentence case and in grey, so it stays quieter than the story.
 * How each chart was designed (the design lessons) is not printed in the story:
