@@ -426,3 +426,44 @@ svg.bk-cover__side { display: block; width: 16cqw; height: auto; margin-bottom: 
 .bk-cover__theme { margin: 0.8cqw 0 0; font-family: var(--font-display); font-weight: 600; font-size: max(0.95rem, 5.2cqw); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
 .bk-bar__years { flex-basis: 100%; }
 .bk-bar__years a { color: var(--accent-ink); font-weight: 600; }
+
+/* ==========================================================================
+   My Book: the reader. A row of tabs (the whole book, then one book a year),
+   the chosen book's name, size and download, and a window that shows its
+   pages one under the other on a grey ground, with a page counter and zoom.
+   ========================================================================== */
+.bkr { padding-top: var(--sp-4); }
+.bkr__tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--rule); }
+.bkr__tab { font: inherit; font-weight: 600; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; padding: 9px 16px; border: 1.5px solid var(--rule); border-radius: 999px; background: transparent; color: var(--fg); cursor: pointer; line-height: 1.2; transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.bkr__tab:hover { border-color: var(--ink); }
+.bkr__tab.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.bkr__tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bkr__tab--all { margin-right: var(--sp-3); }
+.bkr__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-5) 0 var(--sp-4); }
+.bkr__name { margin: 0; font-family: var(--font-display); font-weight: 640; font-size: clamp(1.618rem, 1.2rem + 1.4vw, 2.618rem); line-height: 1; letter-spacing: -0.03em; }
+.bkr__meta { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.bkr__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.bkr__viewer { border: 1px solid var(--rule); background: var(--grey-15); }
+.bkr__bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: 10px var(--sp-3); background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bkr__nav, .bkr__zoom { display: flex; align-items: center; gap: 4px; }
+.bkr__icon, .bkr__fit { font: inherit; font-size: var(--fs-sm); font-weight: 600; min-width: 2.25rem; height: 2.25rem; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; line-height: 1; }
+.bkr__fit { min-width: 3.6rem; font-variant-numeric: tabular-nums; }
+.bkr__icon:hover:not(:disabled), .bkr__fit:hover { border-color: var(--rule); background: var(--grey-15); }
+.bkr__icon:disabled { color: var(--grey-35); cursor: default; }
+.bkr__icon:focus-visible, .bkr__fit:focus-visible, .bkr__count input:focus-visible, .bkr__scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.bkr__count { display: flex; align-items: center; gap: 6px; margin: 0 6px; font-size: var(--fs-sm); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.bkr__count input { width: 3.2rem; height: 2.1rem; text-align: center; font: inherit; font-weight: 600; color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
+.bkr__scroll { position: relative; height: min(82vh, 64rem); overflow: auto; overscroll-behavior: contain; scroll-behavior: auto; }
+.bkr__pages { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px var(--pad, 48px) 48px; min-width: min-content; }
+.bkr__sheet { flex: none; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 28px rgba(0, 0, 0, 0.14); }
+.bkr__sheet canvas { display: block; width: 100%; height: 100%; }
+.bkr__sheet--wait { margin: 24px auto; display: grid; place-items: center; color: var(--fg-muted); font-size: var(--fs-sm); }
+.bkr__msg { margin: 0; padding: var(--sp-6) var(--sp-4); text-align: center; color: var(--fg); }
+@media (max-width: 40rem) {
+  .bkr__tab { padding: 8px 12px; }
+  .bkr__tab--all { margin-right: 0; }
+  .bkr__head { align-items: start; }
+  .bkr__scroll { height: 72vh; }
+  .bkr__pages { gap: 12px; padding-top: 16px; }
+  .bkr__bar { justify-content: center; }
+}

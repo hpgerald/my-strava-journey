@@ -12,7 +12,8 @@ import path from 'path'
 import { execFileSync } from 'child_process'
 
 //
-// With --years it renders instead one small book a year, from #/book/<year>,
+// The whole book prints from #/book/full (the My Book page itself is the reader).
+// With --years it renders instead one small book a year, from #/book/<year>/full,
 // into public/book/showing-up-<year>.pdf (--year 2026 renders just that one).
 // Re-run --year for the running year after each weekly refresh.
 const BASE = process.env.BOOK_BASE || 'http://localhost:4173/'
@@ -23,9 +24,9 @@ const JOBS = []
 if (argv.includes('--years') || one) {
   const csv = fs.readFileSync('public/data/activities.csv', 'utf8').split('\n').slice(1)
   const years = [...new Set(csv.map((l) => l.slice(l.indexOf(',') + 1, l.indexOf(',') + 5)).filter((y) => /^20\d\d$/.test(y)))].sort()
-  for (const y of years) if (!one || one === y) JOBS.push({ url: `${BASE}#/book/${y}`, out: `public/book/showing-up-${y}.pdf`, name: `${y} · Showing Up · Gerald Tesha` })
+  for (const y of years) if (!one || one === y) JOBS.push({ url: `${BASE}#/book/${y}/full`, out: `public/book/showing-up-${y}.pdf`, name: `${y} · Showing Up · Gerald Tesha` })
 } else {
-  JOBS.push({ url: process.env.BOOK_URL || `${BASE}#/book`, out: process.env.BOOK_OUT || 'public/book/showing-up-gerald-tesha.pdf', name: 'Showing Up · Gerald Tesha' })
+  JOBS.push({ url: process.env.BOOK_URL || `${BASE}#/book/full`, out: process.env.BOOK_OUT || 'public/book/showing-up-gerald-tesha.pdf', name: 'Showing Up · Gerald Tesha' })
 }
 
 const browser = await chromium.launch(exe ? { executablePath: exe } : {})

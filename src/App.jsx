@@ -24,6 +24,9 @@ const Goals = lazy(() => import('./pages/Goals.jsx'))
 const WhatItMeans = lazy(() => import('./pages/WhatItMeans.jsx'))
 const Evidence = lazy(() => import('./pages/Evidence.jsx'))
 const Book = lazy(() => import('./pages/Book.jsx'))
+const BookReader = lazy(() => import('./pages/BookReader.jsx'))
+// an old link to a year's book opens that book in the reader
+function YearToReader() { const { year } = useParams(); return <Navigate to={`/book?y=${year}`} replace /> }
 const Kilimanjaro = lazy(() => import('./pages/Kilimanjaro.jsx'))
 const Hanang = lazy(() => import('./pages/Hanang.jsx'))
 const Uluguru = lazy(() => import('./pages/Uluguru.jsx'))
@@ -65,8 +68,11 @@ export default function App() {
         <Route path="/goals" element={<Goals />} />
         <Route path="/what-it-means" element={<WhatItMeans />} />
         <Route path="/on-trial" element={<Evidence />} />
-        <Route path="/book" element={<Book />} />
-        <Route path="/book/:year" element={<YearBook />} />
+        {/* My Book: the reader, and the full books the PDFs are printed from */}
+        <Route path="/book" element={<BookReader />} />
+        <Route path="/book/full" element={<Book />} />
+        <Route path="/book/:year/full" element={<YearBook />} />
+        <Route path="/book/:year" element={<YearToReader />} />
 
         {/* The mountain chapters */}
         <Route path="/kilimanjaro" element={<Kilimanjaro />} />
