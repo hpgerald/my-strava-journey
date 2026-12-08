@@ -628,7 +628,7 @@ const BUILD = {
           { l: 'm climbed on foot', v: n0(sumEl(inRange(all, st.fullFrom, last))) },
           goal.met ? { l: 'days with two outings or more', v: n0(Object.values(inRange(all, st.fullFrom, last).reduce((m, a) => { m[d10(a)] = (m[d10(a)] || 0) + 1; return m }, {})).filter((n) => n >= 2).length) } : { l: 'days left to the first target', v: n0(Math.round((tOf(`${Y}-12-31`) - tOf(last)) / DAY)) },
         ],
-        cap: 'Weeks run Sunday to Saturday, each day in the colour of its longest outing. The orange line is the streak. The empty squares are the days still to come.', wide: true,
+        cap: 'Weeks run Sunday to Saturday, each day in the colour of its longest outing. The orange line is the streak. The dashed squares are the days still to come.', wide: true,
         node: <StreakCal acts={all} fromISO={`${Y}-01-01`} toISO={`${Y}-12-31`} upTo={last} streak={{ fromISO: st.fullFrom, toISO: last, label: `${n0(st.fullLen)} days in a row` }} aria={`Every day of ${Y}${SO}, all of them with an outing.`} />,
       } : null,
       cd ? {

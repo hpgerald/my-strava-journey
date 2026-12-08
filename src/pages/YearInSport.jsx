@@ -463,10 +463,10 @@ export default function YearInSport({ year: bookYear } = {}) {
 
         {!book && <Reveal as="section" className="yis-cta">
           <div className="yis-cta__row">
-            {years.includes(Y - 1) && <button type="button" className="yis-cta__btn" onClick={() => { setPicked(Y - 1); scrollToTop() }}>&larr; {Y - 1}</button>}
+            {years.includes(Y - 1) && <button type="button" className="yis-cta__btn yis-cta__btn--prev" onClick={() => { setPicked(Y - 1); scrollToTop() }}>&larr; {Y - 1}</button>}
             <button type="button" className="yis-cta__btn" onClick={scrollToTop}>Pick another year &uarr;</button>
             <Link className="yis-cta__btn" to={`/book?y=${Y}`}>Download {Y} as a book</Link>
-            {years.includes(Y + 1) && <button type="button" className="yis-cta__btn" onClick={() => { setPicked(Y + 1); scrollToTop() }}>{Y + 1} &rarr;</button>}
+            {years.includes(Y + 1) && <button type="button" className="yis-cta__btn yis-cta__btn--next" onClick={() => { setPicked(Y + 1); scrollToTop() }}>{Y + 1} &rarr;</button>}
           </div>
         </Reveal>}
       </div>

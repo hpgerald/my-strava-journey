@@ -22,6 +22,7 @@ import './styles/studio.css'
 import './styles/layout3.css'
 import './styles/mountains.css'
 import './styles/story.css'
+import './styles/mobile.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

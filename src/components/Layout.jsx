@@ -6,6 +6,7 @@ import SectionMap from './SectionMap.jsx'
 import Spine from './Spine.jsx'
 import { watchPairs } from '../lib/alignPairs.js'
 import { watchLevel } from '../lib/levelColumns.js'
+import { watchBalance } from '../lib/balanceRows.js'
 
 // Shared page frame: skip link, sticky nav, main landmark, footer.
 // It also drives the site-wide scroll-reveal: every chart figure, section header
@@ -58,6 +59,8 @@ export default function Layout({ children }) {
   useEffect(() => (book ? undefined : watchPairs(mainRef.current)), [book])
   // words beside a picture start and end level with it, or go above it
   useEffect(() => (book ? undefined : watchLevel(mainRef.current)), [book])
+  // on a phone, keys and legends that wrap share their items evenly between rows
+  useEffect(() => (book ? undefined : watchBalance(mainRef.current)), [book])
 
   // inside My Book a page is typeset as a chapter, so it brings no site chrome
   if (book) return <>{children}</>

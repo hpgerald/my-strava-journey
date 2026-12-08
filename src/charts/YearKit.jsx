@@ -194,13 +194,33 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
   const byDay = byDayOf(acts.filter((a) => { const d = (a.date || '').slice(0, 10); return d >= fromISO && d <= toISO }), geoByKey)
   const t0 = tOf(fromISO) - new Date(tOf(fromISO)).getUTCDay() * DAY
   const weeks = Math.ceil((tOf(toISO) - t0 + DAY) / (7 * DAY))
+  const wOf = (iso) => Math.floor((tOf(iso) - t0) / (7 * DAY))
   const lab = narrow ? 14 : 30, gap = 2
+  // the whole span on one row if the days stay big enough; otherwise it breaks
+  // at month ends into rows of the same number of months (January to June,
+  // then July to December), so every row covers an even share of the year
+  const blocksOf = (nb) => {
+    const ms = []
+    for (let y = +fromISO.slice(0, 4), m = +fromISO.slice(5, 7); `${y}-${String(m).padStart(2, '0')}` <= toISO.slice(0, 7); m === 12 ? (y++, m = 1) : m++) ms.push([y, m])
+    const per = Math.ceil(ms.length / nb)
+    const out = []
+    for (let i = 0; i < ms.length; i += per) {
+      const [ya, ma] = ms[i], [yb, mb] = ms[Math.min(ms.length, i + per) - 1]
+      const d0 = `${ya}-${String(ma).padStart(2, '0')}-01`, last = new Date(Date.UTC(yb, mb, 0)).toISOString().slice(0, 10)
+      const a0 = d0 < fromISO ? fromISO : d0, a1 = last > toISO ? toISO : last
+      out.push({ d0: a0, d1: a1, w0: wOf(a0), w1: wOf(a1) + 1 })
+    }
+    return out
+  }
+  let blocks = [{ d0: fromISO, d1: toISO, w0: 0, w1: weeks }]
   let cell = Math.floor((W - lab) / weeks) - gap
-  let per = weeks
-  if (cell < 9) { cell = narrow ? 10 : 11; per = Math.max(4, Math.floor((W - lab) / (cell + gap))) }
-  cell = Math.min(cell, 28)
-  const blocks = []
-  for (let b = 0; b < weeks; b += per) blocks.push([b, Math.min(weeks, b + per)])
+  for (const nb of [2, 3, 4, 6]) {
+    if (cell >= 9) break
+    blocks = blocksOf(nb)
+    cell = Math.floor((W - lab) / Math.max(...blocks.map((x) => x.w1 - x.w0))) - gap
+  }
+  cell = Math.max(narrow ? 8 : 9, Math.min(cell, 28))
+  const per = Math.max(...blocks.map((x) => x.w1 - x.w0))
   const blockH = 18 + 7 * (cell + gap) + (streak ? 30 : 8)
   const fill = (o) => {
     if (colorBy === 'country') return countryFill(o.country)
@@ -216,32 +236,31 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
   const used = lab + Math.min(per, weeks) * (cell + gap) - gap
   const ox = Math.max(0, Math.round((W - used) / 2))
   const out = []
-  blocks.forEach(([b0, b1], bi) => {
+  blocks.forEach(({ d0: bd0, d1: bd1, w0: b0, w1: b1 }, bi) => {
     const oy = bi * blockH
     let lastM = -99
     for (let w = b0; w < b1; w++) {
       const cx = lab + (w - b0) * (cell + gap)
       for (let dw = 0; dw < 7; dw++) {
         const t = t0 + (w * 7 + dw) * DAY, d = isoOf(t)
-        if (d < fromISO || d > toISO) continue
+        if (d < bd0 || d > bd1) continue
         const o = byDay.get(d)
         const cy = oy + 18 + dw * (cell + gap)
         if (upTo && d > upTo) out.push(<rect key={d} x={cx + 0.5} y={cy + 0.5} width={cell - 1} height={cell - 1} className="ycal__todo" />)
         else out.push(o ? <rect key={d} x={cx} y={cy} width={cell} height={cell} fill={fill(o)} /> : <rect key={d} x={cx + 0.5} y={cy + 0.5} width={cell - 1} height={cell - 1} className="ycal__zero" />)
-        if (d.slice(8) === '01' || (w === b0 && dw === 0 && d >= fromISO) || d === fromISO) {
+        if (d.slice(8) === '01' || d === bd0) {
           if (cx - lastM >= 30) { out.push(<text key={'m' + d} x={cx} y={oy + 12} className="ycal__m">{MON[parseInt(d.slice(5, 7), 10) - 1]}</text>); lastM = cx }
         }
       }
     }
     if (!narrow) { out.push(<text key={'s' + bi} x={0} y={oy + 18 + cell - 1} className="ycal__m">Sun</text>); out.push(<text key={'a' + bi} x={0} y={oy + 18 + 6 * (cell + gap) + cell - 1} className="ycal__m">Sat</text>) }
-    if (streak) {
-      const wOf = (iso) => Math.floor((tOf(iso) - t0) / (7 * DAY))
-      const s0 = Math.max(b0, wOf(streak.fromISO < fromISO ? fromISO : streak.fromISO)), s1 = Math.min(b1 - 1, wOf(streak.toISO > toISO ? toISO : streak.toISO))
+    if (streak && streak.fromISO <= bd1 && streak.toISO >= bd0) {
+      const s0 = wOf(streak.fromISO < bd0 ? bd0 : streak.fromISO), s1 = wOf(streak.toISO > bd1 ? bd1 : streak.toISO)
       if (s1 >= s0) {
         const yy = oy + 18 + 7 * (cell + gap) + 6
         const xa = lab + (s0 - b0) * (cell + gap), xb = lab + (s1 - b0) * (cell + gap) + cell
         out.push(<line key={'k' + bi} x1={xa} x2={xb} y1={yy} y2={yy} className="ycal__streak" />)
-        if (bi === Math.floor(Math.max(0, wOf(streak.fromISO < fromISO ? fromISO : streak.fromISO)) / per) && streak.label) {
+        if (streak.fromISO <= bd1 && (streak.fromISO >= bd0 || bi === 0) && streak.label) {
           const right = xa + ox > W * 0.55
           out.push(<text key={'kl' + bi} x={right ? xb : xa} y={yy + 18} textAnchor={right ? 'end' : 'start'} className="ycal__sl">{streak.label}</text>)
         }
@@ -251,7 +270,7 @@ export function StreakCal({ acts, fromISO, toISO, colorBy = 'sport', geoByKey, s
   return (
     <div ref={ref} className="ycal">
       <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} style={{ display: 'block' }}><g transform={`translate(${ox} 0)`}>{out}</g></svg>
-      <p className="yset__key" style={ox ? { paddingLeft: ox } : undefined}>{keys.map((k) => <span key={k.k}><i style={{ background: k.fill }} />{k.label}</span>)}<span><i className="is-box" />nothing</span>{upTo && upTo < toISO ? <span><i className="is-todo" />still to come</span> : null}</p>
+      <p className="yset__key" style={ox ? { paddingLeft: ox } : undefined}>{keys.map((k) => <span key={k.k}><i style={{ background: k.fill }} />{k.label}</span>)}<span><i className="is-box" />nothing</span></p>
     </div>
   )
 }

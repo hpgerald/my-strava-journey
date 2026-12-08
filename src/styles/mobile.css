@@ -1,0 +1,61 @@
+/* ---------------------------------------------------------------------------
+   Phones: balance. Nothing on a phone is left alone on a line: rows of
+   numbers, cards, buttons and tabs share their items evenly, and an odd one
+   out takes the whole row. Keys and legends are balanced in
+   src/lib/balanceRows.js; the year calendar splits into halves of the year in
+   its chart (StreakCal). Loaded last, so it settles the small screen. */
+@media (max-width: 47.999rem) {
+  /* numbers: two to a row; three sit side by side; with an odd count the
+     first number takes the whole row and the rest pair up under it */
+  .yset__facts.yset__facts:where(:not(.book *)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yset__facts.yset__facts:where(:not(.book *)):has(> div:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yset__facts.yset__facts:where(:not(.book *)):not(:has(> div:nth-child(3):last-child)) > div:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .odds__row.odds__row:where(:not(.book *)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .odds__row.odds__row:where(:not(.book *)) > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+
+  /* the verdict board: its three counts on one row */
+  .ev-tally.ev-tally:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* this week on the home page: one figure a line */
+  .tw__nums.tw__nums { flex-direction: column; flex-wrap: nowrap; }
+
+  /* the cards of a year's days: one a row, the hill beside its words, so an odd
+     count never leaves a card alone */
+  .yslope.yslope:where(:not(.book *)) { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .yslope:where(:not(.book *)) li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); column-gap: var(--sp-4); align-items: center; text-align: left; padding-top: var(--sp-3); }
+  .yslope:where(:not(.book *)) li > .yslope__svg { grid-column: 1; grid-row: 1 / span 3; max-width: none; }
+  .yslope:where(:not(.book *)) li > p { grid-column: 2; }
+  .yslope:where(:not(.book *)) .yslope__v { margin-top: 0; }
+  .yslope--flat:where(:not(.book *)) li { grid-template-columns: minmax(0, 1fr); }
+  .yslope--flat:where(:not(.book *)) li > p { grid-column: 1; }
+
+  /* the year buttons: the two years side by side, the rest a full row each */
+  .yis-cta__row.yis-cta__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .yis-cta__row > .yis-cta__btn { grid-column: 1 / -1; text-align: center; }
+  .yis-cta__row > .yis-cta__btn--prev { grid-column: 1; grid-row: 1; }
+  .yis-cta__row > .yis-cta__btn--next { grid-column: 2; grid-row: 1; }
+  .yis-cta__row:not(:has(.yis-cta__btn--next)) > .yis-cta__btn--prev,
+  .yis-cta__row:not(:has(.yis-cta__btn--prev)) > .yis-cta__btn--next { grid-column: 1 / -1; }
+
+  /* the book tabs: the whole book across, then the years four to a row */
+  .bkr__tabs.bkr__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bkr__tabs > .bkr__tab { text-align: center; padding-inline: 0; }
+  .bkr__tabs > .bkr__tab--all { grid-column: 1 / -1; }
+
+  /* the day picker: the date between its arrows, the random day a full row */
+  .aday__pick > .aday__date { flex: 1 1 0; }
+  .aday__pick > .aday__date input { width: 100%; }
+  .aday__pick > .aday__r { flex: 1 1 100%; }
+
+  /* the mountains under the map: their label above, the three names in a row */
+  .pmap__pins > .pmap__pk { flex-basis: 100%; }
+
+  /* the claims a section was tested on: one a line */
+  .vstamp.vstamp { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+}
+
+@media (max-width: 47.999rem) {
+  /* the race editions of a countdown: two to a row, an odd one first and across */
+  .ycd__eds.ycd__eds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ycd__eds.ycd__eds > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
