@@ -16,3 +16,5 @@ Heart-rate zones,"Five bands from easy (Z1) to all-out (Z5), based on maximum he
 Pace zones,"Running speed bands in minutes per kilometre, from easy to fastest."
 Trainer,"An indoor session, like a treadmill run, as marked by Strava. These have no GPS."
 Relative Effort score,"The same as Relative Effort, shown as one number per activity."
+CO2 saved,"The CO2 a car, a bodaboda or a daladala would have put out over my km on foot outside, at the UK government's average grams of CO2 for each km (DESNZ conversion factors 2022, as published by Our World in Data). Walks, runs and trail runs outside count; treadmill runs, hikes and mountain trips do not. The UK average bus stands in for a seat on a daladala."
+My usual,"For heat: the average high of the same place and month in my other years, from the Open-Meteo archive. A day out is set against it, then averaged over a month or a year."
