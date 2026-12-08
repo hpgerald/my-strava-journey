@@ -46,7 +46,7 @@ At the last refresh (6 December 2026) the record covered:
 
 ## What's on the site
 
-The site is organised as ten numbered sections plus supporting pages. Each section reads on its own and links to the next.
+The site is organised as eleven numbered sections plus supporting pages. Each section reads on its own and links to the next.
 
 | # | Section | What it shows |
 | --- | --- | --- |
@@ -57,9 +57,10 @@ The site is organised as ten numbered sections plus supporting pages. Each secti
 | 05 | **Where** | The Africa and Tanzania maps, shaded from each outing's GPS start, with the country ledger, flat home regions against steep ones, the busiest region by year, the map growing, trips abroad, the outings with no place, and how widely the outings spread. |
 | 06 | **Timeline** | The whole record as one chronicle: milestones every 250 outings, the firsts on foot, trips abroad and new regions, every pair of shoes, the streaks and silences, the pace of the habit, and every moment written out year by year. |
 | 07 | **Goals** | The same three targets (1,200 km walking, 1,200 km running, 24,000 m of foot climbing) held against every year: each year raced against the calendar, the rings year by year, the odds that the open climbing ring closes (a resampling of the year's days), the Kilimanjaro Half with all editions raced at once, the fifty trips to Ras Kilomoni as a tally, the unbroken run of months, and a goal book. |
-| 08 | **What It Means** | The record read back as lessons, in the first person: what the habit costs in time (a clock per year), counting days before kilometres, the small days that kept it going, the weekly floor, how long days arrive in blocks, and the two levers of a yearly total. |
-| 09 | **The Habit on Trial** | Thirteen claims about the habit, each tested with two to four statistical methods (logistic and hazard models, survival fits, changepoints, harmonic regression, rank tests, bootstraps) and a Holm correction across all tests, with a verdict for each: proven, supported or not proven. `scripts/build_evidence.py` writes every number to `public/data/evidence.json`. |
-| 10 | **My Book** | The whole site set as one sports memoir, *Showing Up*, plus one small book a year. The page is a reader: pick the whole book or a year, turn its pages in the window, and download it. The books print from `#/book/full` and `#/book/<year>/full`; `scripts/book_pdf.mjs` renders the PDFs into `public/book/` (re-run it after each data refresh). |
+| 08 | **Environment** | Climate and carbon: the CO2 my walks and runs outside kept out of the air, year by year, as if each km had been a trip by car, bodaboda or daladala (UK government DESNZ 2022 factors, through Our World in Data), and the heat of my days out against my usual for the same place and month, year by year and for the running year, beside the Copernicus figures for the world. |
+| 09 | **What It Means** | The record read back as lessons, in the first person: what the habit costs in time (a clock per year), counting days before kilometres, the small days that kept it going, the weekly floor, how long days arrive in blocks, and the two levers of a yearly total. |
+| 10 | **The Habit on Trial** | Thirteen claims about the habit, each tested with two to four statistical methods (logistic and hazard models, survival fits, changepoints, harmonic regression, rank tests, bootstraps) and a Holm correction across all tests, with a verdict for each: proven, supported or not proven. `scripts/build_evidence.py` writes every number to `public/data/evidence.json`. |
+| 11 | **My Book** | The whole site set as one sports memoir, *Showing Up*, plus one small book a year. The page is a reader: pick the whole book or a year, turn its pages in the window, and download it. The books print from `#/book/full` and `#/book/<year>/full`; `scripts/book_pdf.mjs` renders the PDFs into `public/book/` (re-run it after each data refresh). |
 
 Supporting pages: **About** (method, limits and contact), **Data** (every source table documented), and per-item detail pages for individual sports and places.
 

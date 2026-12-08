@@ -3,6 +3,7 @@ import { useParams, Navigate, Link } from 'react-router-dom'
 import DetailFrame from '../components/DetailFrame.jsx'
 import { BookContext } from '../components/BookContext.js'
 import YearInSport from './YearInSport.jsx'
+import { EnvYear } from './Environment.jsx'
 import { CoverSide, BOOK_TITLE, EditionPage } from './Book.jsx'
 import { YearRing } from '../charts/YearSet.jsx'
 import { useTable } from '../context/DataContext.jsx'
@@ -95,6 +96,7 @@ export default function YearBook() {
           <div className="bk-yr">
             <BookContext.Provider value={{ bare: true }}>
               <YearInSport year={Y} />
+              <EnvYear year={Y} />
             </BookContext.Provider>
           </div>
 

@@ -192,6 +192,8 @@
 .bk-part__l { margin: var(--g4) 0 var(--g4); font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 0.9rem + 1vw, var(--t3)); line-height: 1.272; text-wrap: pretty; }
 .bk-part__ch { list-style: none; margin: auto 0 0; padding: var(--g3) 0 0; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: var(--g2) var(--g5); font-weight: 600; font-size: var(--fs-md); }
 .bk-part__ch span { font-family: var(--font-mono); font-size: var(--fs-xs); margin-right: 0.6ch; }
+/* a long list of chapters in even columns, so no chapter is left alone on a line */
+.bk-part__ch--cols { display: grid; grid-template-columns: repeat(4, max-content); justify-content: space-between; }
 
 /* ---- chapter openers ---- */
 .bk-ch { padding-top: var(--sp-7); }

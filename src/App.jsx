@@ -21,6 +21,7 @@ const Records = lazy(() => import('./pages/Records.jsx'))
 const Where = lazy(() => import('./pages/Where.jsx'))
 const Timeline = lazy(() => import('./pages/Timeline.jsx'))
 const Goals = lazy(() => import('./pages/Goals.jsx'))
+const Environment = lazy(() => import('./pages/Environment.jsx'))
 const WhatItMeans = lazy(() => import('./pages/WhatItMeans.jsx'))
 const Evidence = lazy(() => import('./pages/Evidence.jsx'))
 const Book = lazy(() => import('./pages/Book.jsx'))
@@ -66,6 +67,7 @@ export default function App() {
         {/* Timeline + What it means (Phase 7) */}
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/goals" element={<Goals />} />
+        <Route path="/environment" element={<Environment />} />
         <Route path="/what-it-means" element={<WhatItMeans />} />
         <Route path="/on-trial" element={<Evidence />} />
         {/* My Book: the reader, and the full books the PDFs are printed from */}

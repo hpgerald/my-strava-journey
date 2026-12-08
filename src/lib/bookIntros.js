@@ -59,6 +59,14 @@ export const BOOK_INTROS = {
     ],
     design: 'Goals have a clear shape: met or not met, ahead or behind. The charts of this chapter use that shape. Rings close when a target is met, grey years race against the year in progress, and a forecast is shown as many possible endings to the year rather than one line.',
   },
+  '/environment': {
+    paras: [
+      'Walking is the cleanest way I know to move, and this chapter puts a number on it. It asks what my walks and runs outside would have cost the air if I had made the same trips on wheels, and how hot my days out were against my usual and against the world.',
+      'The chapter has two halves. The first counts the carbon: my km on foot outside, turned into the CO2 a car, a bodaboda or a daladala would have put out over the same distance. The second turns to the heat: each year and each month held against my usual for the same place, beside the world figures of the Copernicus climate service.',
+      'Dunia ni mti mkavu, kiumbe usiulemee, the world is a dry tree, do not lean your weight on it. My share of the problem is small, and walking is one of the few things I do that asks nothing of the air.',
+    ],
+    design: 'Carbon cannot be seen, so the charts here turn it into plain weights: kilograms a year, and tonnes for each way of making the same trip, sorted from the most to the least. Heat is drawn against a line of my usual, up for warmer and down for cooler, so a year or a month is judged against the same place and time of year.',
+  },
   '/what-it-means': {
     paras: [
       'A medical check-up reminded me to move thirty minutes a day, and this chapter is what I learned from giving it more. Each section is one lesson, drawn from my own record, about what the habit costs, what keeps it going and how a year adds up.',

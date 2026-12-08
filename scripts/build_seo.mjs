@@ -100,6 +100,7 @@ const routes = {
   '/where': { title: 'Where', description: `Where I go out: ${word(F.countries)} African countries and ${word(F.regions)} regions of Tanzania, mapped from where each outing started.` },
   '/timeline': { title: 'Timeline', description: `${cap(word(years))} years in the order they happened: milestones, firsts on foot, trips, streaks and breaks.` },
   '/goals': { title: 'Goals', description: `The same three targets held against every year: ${n0(GOALS.walk)} km of walking, ${n0(GOALS.run)} km of running and ${n0(GOALS.elev)} m of climbing on foot.` },
+  '/environment': { title: 'Environment', description: 'Climate and carbon: the CO2 my walks and runs outside kept out of the air, by car, bodaboda or daladala, and how hot my days out were against my usual and the world.' },
   '/on-trial': { title: 'The Habit on Trial', description: E ? `Thirteen things I believe about my habit, tested with statistics against the log: ${word(vc('proven'))} proven, ${word(vc('supported'))} supported and ${word(vc('not'))} not proven.` : 'Thirteen things I believe about my habit, tested with statistics against the log.' },
   '/book': { title: 'My Book', description: `Showing Up, the whole story as a free book, with every chart drawn from the log up to ${fmtDay(last)}. Read it online or download the PDF.` },
   '/about': { title: 'About', description: 'How this site was made, what the data covers and how to reach me.' },

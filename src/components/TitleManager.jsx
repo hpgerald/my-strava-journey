@@ -11,6 +11,7 @@ const STATIC = {
   '/where': 'Where',
   '/timeline': 'Timeline',
   '/what-it-means': 'What It Means',
+  '/environment': 'Environment',
   '/on-trial': 'The Habit on Trial',
   '/book': 'My Book',
   '/data': 'The Data',

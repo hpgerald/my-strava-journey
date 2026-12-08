@@ -753,3 +753,7 @@ a.yis-cta__btn { display: inline-block; text-decoration: none; }
   .ydh__figs > figure > .ydh__facts { grid-column: 1; grid-row: 2; align-self: center; grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-5); margin: 0; padding: 0; border-top: 0; }
   .ydh__figs > figure > :not(figcaption):not(.ydh__facts):not(.yset__cap) { grid-column: 2; grid-row: 2; }
 }
+
+/* Environment: its sections follow the page opener directly, so the first
+   one needs no rule above it */
+.env > hr:first-child { display: none; }

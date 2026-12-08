@@ -12,6 +12,7 @@ import Records from './Records.jsx'
 import Where from './Where.jsx'
 import Timeline from './Timeline.jsx'
 import Goals from './Goals.jsx'
+import Environment from './Environment.jsx'
 import WhatItMeans from './WhatItMeans.jsx'
 import Evidence, { EvidenceMethods } from './Evidence.jsx'
 import Kilimanjaro from './Kilimanjaro.jsx'
@@ -49,7 +50,7 @@ const PARTS = [
   { n: 'I', name: 'Part one', title: 'The story', line: 'Seven years in the order they happened, from the quiet first months to the year with no zero day.', chapters: [ch('/')] },
   { n: 'II', name: 'Part two', title: 'The mountains', line: 'Four mountains, told from my memory and from the line my watch drew on each.', chapters: MOUNTAINS.map((m) => ch(m.to)) },
   { n: 'III', name: 'Part three', title: 'The lessons', line: 'What I think seven years of logging have taught me.', chapters: [ch('/what-it-means')] },
-  { n: 'IV', name: 'Part four', title: 'The Record', line: 'Each year on its own, my sports, my records, the places I went, the timeline and my goals.', chapters: ['/year-in-sport', '/sports', '/records', '/where', '/timeline', '/goals'].map(ch) },
+  { n: 'IV', name: 'Part four', title: 'The Record', line: 'Each year on its own, my sports, my records, the places I went, the timeline, my goals and the climate.', chapters: ['/year-in-sport', '/sports', '/records', '/where', '/timeline', '/goals', '/environment'].map(ch) },
   { n: 'V', name: 'Part five', title: 'The proof', line: 'Thirteen things I believe about my habit, each one tested against the log.', chapters: [ch('/on-trial')] },
 ]
 
@@ -325,7 +326,7 @@ function PartOpener({ p }) {
       <div className="bk-part__foot">
         <h2 id={`bk-part-${p.n}-t`} className="bk-part__t">{p.title}</h2>
         <p className="bk-part__l">{p.line}</p>
-        <ul className="bk-part__ch">
+        <ul className={`bk-part__ch${p.chapters.length > 6 ? ' bk-part__ch--cols' : ''}`}>
           {p.chapters.map(([num, t]) => <li key={num}><span>{num}</span>{t}</li>)}
         </ul>
       </div>
@@ -635,6 +636,7 @@ export default function Book() {
           <Where />
           <Timeline />
           <Goals />
+          <Environment />
 
           <PartOpener p={PARTS[4]} />
           <BookContext.Provider value={{ bare: false, methodsApart: true }}>

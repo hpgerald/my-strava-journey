@@ -149,8 +149,9 @@ nav=[
  ["10","Where","Five countries. Seventeen regions.","/where","record","authored"],
  ["11","Timeline","From my first upload to now","/timeline","record","authored"],
  ["12","Goals","What I aim for each year","/goals","record","authored"],
- ["13","The Habit on Trial","Thirteen claims, tested","/on-trial","record","authored"],
- ["14","My Book","The whole story, as a book","/book","book","authored"],
+ ["13","Environment","Climate and carbon","/environment","record","authored"],
+ ["14","The Habit on Trial","Thirteen claims, tested","/on-trial","record","authored"],
+ ["15","My Book","The whole story, as a book","/book","book","authored"],
 ]
 write("nav_index.csv",["number","title","subtitle","route","category","source_page"],nav)
 
@@ -173,6 +174,8 @@ gl=[
  ["Pace zones","Running speed bands in minutes per kilometre, from easy to fastest."],
  ["Trainer","An indoor session, like a treadmill run, as marked by Strava. These have no GPS."],
  ["Relative Effort score","The same as Relative Effort, shown as one number per activity."],
+ ["CO2 saved","The CO2 a car, a bodaboda or a daladala would have put out over my km on foot outside, at the UK government's average grams of CO2 for each km (DESNZ conversion factors 2022, as published by Our World in Data). Walks, runs and trail runs outside count; treadmill runs, hikes and mountain trips do not. The UK average bus stands in for a seat on a daladala."],
+ ["My usual","For heat: the average high of the same place and month in my other years, from the Open-Meteo archive. A day out is set against it, then averaged over a month or a year."],
 ]
 write("glossary.csv",["term","definition"],[[t,d] for t,d in gl])
 print("derived CSVs done")

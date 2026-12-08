@@ -78,7 +78,7 @@ of a page break; titles stay with what follows them.
 | Contents | page 4 | Front matter, five parts with their chapters, back matter, with page numbers. |
 | Prose page | how to read, prologue, epilogue | One column of larger text on the golden section. |
 | Part opener | 5 parts | Orange to the edge: part word, numeral, title, one line, its chapters. No folio. |
-| Chapter opener | 13 chapters | Large number, title, the opening essay in two columns; it may sink to the foot of its page so the chapter starts on the next. Folio, no running head. |
+| Chapter opener | 14 chapters | Large number, title, the opening essay in two columns; it may sink to the foot of its page so the chapter starts on the next. Folio, no running head. |
 | Evidence page | most pages | Section title, statement, numbers, two charts with reading notes, the story. |
 | Plate | a page that cannot be filled | Its pieces spread evenly top to bottom, so nothing hangs at the top of an empty page. |
 | Annex | A to D | Annex label, title, lead, then a reference layout (lists, a table). |

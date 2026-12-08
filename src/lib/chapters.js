@@ -14,8 +14,9 @@ export const CHAPTERS = [
   { n: '10', route: '/where', title: 'Where', group: 'record' },
   { n: '11', route: '/timeline', title: 'Timeline', group: 'record' },
   { n: '12', route: '/goals', title: 'Goals', group: 'record' },
-  { n: '13', route: '/on-trial', title: 'The Habit on Trial', group: 'record' },
-  { n: '14', route: '/book', title: 'My Book', group: 'book' },
+  { n: '13', route: '/environment', title: 'Environment', group: 'record' },
+  { n: '14', route: '/on-trial', title: 'The Habit on Trial', group: 'record' },
+  { n: '15', route: '/book', title: 'My Book', group: 'book' },
 ]
 
 const BY_ROUTE = Object.fromEntries(CHAPTERS.map((c) => [c.route, c]))
