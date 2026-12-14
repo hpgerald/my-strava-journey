@@ -33,14 +33,22 @@ def num(x):
         return 0.0
 
 
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def hround(v, dp=0):
+    """Round half up, as the site's pages do (Python's round() sends 0.5 to the even side)."""
+    return float(Decimal(repr(v)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP))
+
+
 def f1(v):
     """1 decimal, trailing .0 stripped (matches the existing tables)."""
-    r = round(v, 1)
+    r = hround(v, 1)
     return str(int(r)) if r == int(r) else f"{r:.1f}"
 
 
 def i0(v):
-    return str(int(round(v)))
+    return str(int(hround(v)))
 
 
 def rewrite(name, fn):

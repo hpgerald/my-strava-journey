@@ -136,6 +136,11 @@ write("timeline.csv",["date","label","category","note","source_page"],tl)
 # ---------- nav_index.csv (authored structure) ----------
 # The story first (the journey, the mountains, the lessons), then the Record.
 # Keep src/lib/chapters.js in step with this list.
+# the Where line counts the countries and the regions of Tanzania from the data
+_W=["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine","thirty","thirty-one"]
+_nc=len([r for r in load('countries.csv') if r.get('country') and not r['country'].startswith('Indoor')])
+_nr=len([r for r in load('tanzania_regions.csv') if r.get('region') and r['region']!='Unknown'])
+_where=f"{_W[_nc].capitalize()} countries. {_W[_nr].capitalize()} regions."
 nav=[
  ["01","The Journey","Seven years of one habit","/","story","authored"],
  ["02","Kilimanjaro","The roof","/kilimanjaro","story","authored"],
@@ -146,7 +151,7 @@ nav=[
  ["07","Year in Sport","Pick a year and read it","/year-in-sport","record","authored"],
  ["08","Sports","My four sports on foot","/sports","record","authored"],
  ["09","Records","My longest, highest and hardest days","/records","record","authored"],
- ["10","Where","Five countries. Seventeen regions.","/where","record","authored"],
+ ["10","Where",_where,"/where","record","authored"],
  ["11","Timeline","From my first upload to now","/timeline","record","authored"],
  ["12","Goals","What I aim for each year","/goals","record","authored"],
  ["13","Environment","Climate and carbon","/environment","record","authored"],

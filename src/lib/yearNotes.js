@@ -48,7 +48,7 @@ export const YEAR_NOTES = {
     hours: { p: ['The busiest hour moved to the early morning, though the evenings still held more outings.'] },
     ring: { t: 'No zero day.', p: ['Every day of the year so far has an outing. Some are short, and they still count.'] },
     rank: { p: ['Only 2021 and 2022 went further on foot.'] },
-    where: { t: 'Three new regions.', p: 'Rukwa, Njombe and Singida were new this year, and in Kenya I walked the Ngong Hills.' },
+    where: { t: 'Five new regions.', p: 'Rukwa, Njombe, Singida, Lindi and Mtwara were new this year, and in Kenya I walked the Ngong Hills.' },
   },
 }
 

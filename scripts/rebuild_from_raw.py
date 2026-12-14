@@ -129,7 +129,15 @@ print("new activities:", len(new))
 # preserve existing region/country; map new from locality
 DAR_SUBURBS = {"Kawe", "Msasani", "Kipawa", "Goba", "Kivukoni", "Kijitonyama", "Magomeni", "Mikocheni",
     "Mbezi", "Tegeta", "Kinondoni", "Ubungo", "Ilala", "Temeke", "Kigamboni", "Upanga", "Oyster Bay"}
+# every region of Tanzania the map knows, so a first visit to a new region is
+# placed (the regions already visited are in tanzania_regions.csv)
 REGION_SET = {r['region'] for r in read("tanzania_regions.csv")}
+try:
+    import json as _json
+    with open(os.path.join(OUT, "tz_regions.geojson"), encoding="utf-8") as _f:
+        REGION_SET |= {ft["properties"]["region"] for ft in _json.load(_f)["features"] if ft["properties"].get("region")}
+except (OSError, KeyError, ValueError):
+    pass
 COUNTRY_MAP = {"RSA": "South Africa", "TZ": "Tanzania", "KE": "Kenya"}
 def map_country(sc): return COUNTRY_MAP.get(sc, sc)
 def resolve_region(loc):

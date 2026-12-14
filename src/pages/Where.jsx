@@ -73,10 +73,10 @@ export default function Where() {
   const wxDays = useTable('weather_days')
   const wxMonths = useTable('weather_months')
   useSectionJump()
-  const { prev, next } = useSectionPaging('/where')
+  const { cur, prev, next } = useSectionPaging('/where')
   const P = useMemo(() => (activities.length && geoRows.length ? buildPlaceReport(activities, geoRows) : null), [activities, geoRows])
 
-  const frame = { crumbs: [{ label: 'Home', to: '/' }, { label: 'Where' }], number: numOf('/where'), title: 'Where', subtitle: 'Five countries. Seventeen regions.', prev, next }
+  const frame = { crumbs: [{ label: 'Home', to: '/' }, { label: 'Where' }], number: numOf('/where'), title: 'Where', subtitle: cur ? cur.subtitle : '', prev, next }
   if (!P) return <DetailFrame {...frame} />
 
   let secN = 0
@@ -444,7 +444,7 @@ export default function Where() {
             Every new region came with a trip, so they arrived in bunches, in the years I travelled.
             {(() => { const last = disc[disc.length - 1]; return last ? ` The latest is ${last.region}, my ${ORDW[disc.length] || `${disc.length}th`}.` : '' })()}
             {' '}{31 - disc.length > 0 ? `${cap(word(31 - disc.length))} of the 31 are still waiting.` : ''}
-            {['Rukwa', 'Njombe', 'Singida'].every((g) => disc.some((d) => d.region === g)) ? ' The newest came from trips I chose: a 15 km race at the Kalambo Falls tourism festival in Rukwa, the trails of Kitulo National Park in Njombe, a place on my list for many years that I will go back to, and a visit to a friend in Singida, looking for hills near Dodoma that I can reach often, the way I reach Morogoro.' : ''}
+            {['Rukwa', 'Njombe', 'Singida'].every((g) => disc.some((d) => d.region === g)) ? ' Three of the newest came from trips I chose: a 15 km race at the Kalambo Falls tourism festival in Rukwa, the trails of Kitulo National Park in Njombe, a place on my list for many years that I will go back to, and a visit to a friend in Singida, looking for hills near Dodoma that I can reach often, the way I reach Morogoro.' : ''}
           </>}
           odds={{
             title: 'New regions',
