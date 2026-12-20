@@ -1,9 +1,9 @@
 {
- "refreshed": "2026-12-14",
+ "refreshed": "2026-12-20",
  "routes": {
   "/": {
    "title": "Gerald Tesha · My Strava Journey · Seven years on foot",
-   "description": "Gerald Tesha's seven years on foot, mostly in Tanzania: 2,093 outings and 13,369 km from his Strava log, with maps, records, tested habits and a free book."
+   "description": "Gerald Tesha's seven years on foot, mostly in Tanzania: 2,102 outings and 13,405 km from his Strava log, with maps, records, tested habits and a free book."
   },
   "/kilimanjaro": {
    "title": "Kilimanjaro",
@@ -27,19 +27,19 @@
   },
   "/year-in-sport": {
    "title": "Year in Sport",
-   "description": "Every year of my log as its own report, from 23 outings in 2019 to 374 in 2026 so far."
+   "description": "Every year of my log as its own report, from 23 outings in 2019 to 383 in 2026 so far."
   },
   "/sports": {
    "title": "Sports",
-   "description": "My four sports on foot: 9,085 km of running and 4,192 km of walking, with trail runs and hikes, and the treadmill kept apart from the road."
+   "description": "My four sports on foot: 9,085 km of running and 4,228 km of walking, with trail runs and hikes, and the treadmill kept apart from the road."
   },
   "/records": {
    "title": "Records",
-   "description": "My longest, highest and hardest days on foot: 42.7 km in one outing, 1,979 m of climbing in one outing, and a 350-day streak."
+   "description": "My longest, highest and hardest days on foot: 42.7 km in one outing, 1,979 m of climbing in one outing, and a 357-day streak."
   },
   "/where": {
    "title": "Where",
-   "description": "Where I go out: five African countries and 19 regions of Tanzania, mapped from where each outing started."
+   "description": "Where I go out: five African countries and 22 regions of Tanzania, mapped from where each outing started."
   },
   "/timeline": {
    "title": "Timeline",
@@ -51,7 +51,7 @@
   },
   "/environment": {
    "title": "Environment",
-   "description": "Climate and carbon: the CO2 my walks and runs outside kept out of the air, by car, bodaboda or daladala, and how hot my days out were against my usual and the world."
+   "description": "Climate and carbon: the CO₂ my walks and runs outside kept out of the air, by car, bodaboda or daladala, and how hot my days out were against my usual and the world."
   },
   "/on-trial": {
    "title": "The Habit on Trial",
@@ -59,7 +59,7 @@
   },
   "/book": {
    "title": "My Book",
-   "description": "Showing Up, the whole story as a free book, with every chart drawn from the log up to 13 December 2026. Read it online or download the PDF."
+   "description": "Showing Up, the whole story as a free book, with every chart drawn from the log up to 20 December 2026. Read it online or download the PDF."
   },
   "/about": {
    "title": "About",
