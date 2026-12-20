@@ -1,4 +1,5 @@
 import { useWidth } from './useWidth.js'
+import { chemSvg } from '../lib/chem.jsx'
 import { useSceneH } from '../components/SceneContext.js'
 // a chart beside words grows to end on their last line (never past 1.6 times its own height)
 // a chart beside words takes the height that ends it level with them: up to 1.6
@@ -383,7 +384,7 @@ export function KitBars({ items, every = 1, ticks = [], tickFmt = (v) => n0(v), 
           )
         })}
         <line x1={m.l} x2={W - m.r} y1={base} y2={base} className="ykb__axis" />
-        {yCap ? <text x={m.l} y={14} className="ykb__cap">{yCap}</text> : null}
+        {yCap ? <text x={m.l} y={14} className="ykb__cap">{chemSvg(yCap)}</text> : null}
         {strip}
       </svg>
       {keys ? <p className="yset__key">{keys.map((k) => <span key={k.label}><i className={`ykb__k ykb__b--${k.tone}`} />{k.label}</span>)}</p> : null}

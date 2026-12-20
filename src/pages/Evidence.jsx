@@ -429,7 +429,7 @@ function buildCases(E) {
         const top = [...c.months].sort((a, b) => b[1] - a[1]).slice(0, 2).sort((a, b) => a[0] - b[0])
         const lowShare = c.months.filter((m) => c.lowMonths.includes(m[0])).map((m) => m[1])
         return [
-          top.every((m) => m[1] >= 0.7) && lowShare.every((v) => v > 0.44 && v < 0.56) ? `My best months are ${MONTH[top[0][0] - 1]} and ${MONTH[top[1][0] - 1]}, when I went out on about three days in four. In ${lowNames.join(' and ')} it was about one day in two.` : '',
+          top.every((m) => m[1] >= 0.7) && lowShare.every((v) => v > 0.44 && v < 0.56) ? `My best months are ${MONTH[top[0][0] - 1]} and ${MONTH[top[1][0] - 1]}, when I went out on about three days in four. In ${lowNames.join(', ').replace(/, ([^,]*)$/, ' and $1')} it was about one day in two.` : '',
           'So the dip does not surprise me any more. Those are the two months where a plan matters most for me.',
         ]
       })(),

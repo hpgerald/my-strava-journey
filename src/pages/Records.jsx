@@ -507,7 +507,7 @@ export default function Records() {
           eyebrow={`${num()} · PRs`}
           title="Beating my own times."
           statement={<>
-            PRs come from going back to the same road.{raceFirst ? ` The Kilimanjaro Half gave me ${raceFirst.prs} in one morning in ${raceFirst.year}${raceMatch.length === R.race.length - 1 && raceMatch.length > 1 ? ', and I matched that on the same course every year since' : raceMatch.length ? `, and I matched that on the same course in ${raceMatch.map((x) => x.year).join(' and ')}` : ''}.` : ''} A PR, short for personal record, here means I beat my own earlier time on a
+            PRs come from going back to the same road.{raceFirst ? ` The Kilimanjaro Half gave me ${raceFirst.prs} in one morning in ${raceFirst.year}${raceMatch.length === R.race.length - 1 && raceMatch.length > 1 ? ', and I matched that on the same course every year since' : raceMatch.length ? `, and I matched that on the same course in ${raceMatch.map((x) => x.year).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}.` : ''} A PR, short for personal record, here means I beat my own earlier time on a
             Strava segment, a short timed stretch of road or trail. The treadmill gives almost none, because segments need GPS.
           </>}
           odds={{
@@ -645,7 +645,7 @@ export default function Records() {
             ]}
               story={[
               `${homeInTop ? 'Very few of my big climbs started in Dodoma or Dar es Salaam, where I go out most.' : 'None of my twenty biggest climbs started in Dodoma or Dar es Salaam, where I go out most.'} ${homeInTop ? 'Nearly every one' : 'Every one'} of them needed a trip, to ${regTop.map(([k]) => k).join(', ').replace(/, ([^,]*)$/, ' or $1')}.`,
-              regsNow.length ? `${regsNow.map((f) => f.region).join(' and ')} ${regsNow.length > 1 ? 'are' : 'is'} on the list because of trips in ${lastYear}. Each new region I visit can add a line to this chart.` : '',
+              regsNow.length ? `${regsNow.map((f) => f.region).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${regsNow.length > 1 ? 'are' : 'is'} on the list because of trips in ${lastYear}. Each new region I visit can add a line to this chart.` : '',
             ]}
               source="Activity Log and Strava GPS start points · Tanzania regions"
             >

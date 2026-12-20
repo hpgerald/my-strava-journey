@@ -164,7 +164,9 @@ export default function YearInSport({ year: bookYear } = {}) {
   const othersN = r.countries.filter((c) => !isNamedCountry(c.country)).reduce((t, c) => t + c.activities, 0)
   const abroadN = r.countries.filter((c) => c.country !== 'Tanzania').reduce((t, c) => t + c.activities, 0)
   const firstSeen = (() => { const m = {}; for (const a of activities) { const g = geoByKey[a.activity_key]; if (g && g.country === 'Tanzania' && g.region && (!m[g.region] || a.date < m[g.region])) m[g.region] = a.date } return m })()
-  const newRegs = Object.entries(firstSeen).filter(([, d]) => Number(d.slice(0, 4)) === Y).map(([k]) => k)
+  const newRegs = Object.entries(firstSeen).filter(([, d]) => Number(d.slice(0, 4)) === Y).sort((a, b) => (a[1] < b[1] ? -1 : 1)).map(([k]) => k)
+  // a year's note may be written from the new regions of that year
+  const noteOf = (v) => (typeof v === 'function' ? v(newRegs) : v)
   // the year's regions of Tanzania, for the two maps: outings, and climbing on foot
   const tzRows = (() => {
     const m = {}
@@ -188,7 +190,7 @@ export default function YearInSport({ year: bookYear } = {}) {
   const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, heat: heatRows, gear: gearRows })
   const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, side, more, one, children }) => {
     const o = NOTE[id.replace(/^ys-/, '')] || {}
-    const title = o.t || title0, text0b = (Array.isArray(o.p) ? o.p : null) || text0 || []
+    const title = noteOf(o.t) || title0, text0b = (Array.isArray(o.p) ? o.p : null) || text0 || []
     // a story written as one paragraph stays one
     const text = one ? [text0b.filter(Boolean).join(' ')] : text0b
     // five or six numbers beside a picture get a row of their own under both halves
@@ -378,9 +380,9 @@ export default function YearInSport({ year: bookYear } = {}) {
 
         {r.located >= 15 && tzRows.length >= 2 ? (
           <Sec n={num()} id="ys-where" k="Where it happened" wide
-            title={(NOTE.where && NOTE.where.t) || ((r.countries.find((c) => c.country === 'Tanzania')?.activities || 0) / Math.max(1, r.located) > 0.8 ? 'Mostly at home.' : 'Across the border.')}
+            title={(NOTE.where && noteOf(NOTE.where.t)) || ((r.countries.find((c) => c.country === 'Tanzania')?.activities || 0) / Math.max(1, r.located) > 0.8 ? 'Mostly at home.' : 'Across the border.')}
             text={[
-              `${NOTE.where && NOTE.where.p ? NOTE.where.p : (() => { const away = r.countries.filter((c) => c.country !== 'Tanzania' && isNamedCountry(c.country)).map((c) => c.country); return away.length ? `Besides Tanzania, I went out in ${away.length > 1 ? `${away.slice(0, -1).join(', ')} and ${away[away.length - 1]}` : away[0]}${othersN ? `, plus ${word(othersN)} ${othersN === 1 ? 'outing' : 'outings'} I count as others` : ''}.` : othersN ? `All but ${word(othersN)} were in Tanzania.` : 'All of them were in Tanzania.' })()}${climbTop && busyTop && climbTop.region !== busyTop.region ? ` I went out most in ${busyTop.region}, and climbed most in ${climbTop.region}.` : climbTop ? ` ${climbTop.region} had the most outings and the most climbing.` : ''}`,
+              `${NOTE.where && NOTE.where.p ? noteOf(NOTE.where.p) : (() => { const away = r.countries.filter((c) => c.country !== 'Tanzania' && isNamedCountry(c.country)).map((c) => c.country); return away.length ? `Besides Tanzania, I went out in ${away.length > 1 ? `${away.slice(0, -1).join(', ')} and ${away[away.length - 1]}` : away[0]}${othersN ? `, plus ${word(othersN)} ${othersN === 1 ? 'outing' : 'outings'} I count as others` : ''}.` : othersN ? `All but ${word(othersN)} were in Tanzania.` : 'All of them were in Tanzania.' })()}${climbTop && busyTop && climbTop.region !== busyTop.region ? ` I went out most in ${busyTop.region}, and climbed most in ${climbTop.region}.` : climbTop ? ` ${climbTop.region} had the most outings and the most climbing.` : ''}`,
               busyTop && climbTop ? `${tzRows.length >= 3 ? ` Between them, the top three regions held ${pc(tzRows.slice().sort((a, b) => b.n - a.n).slice(0, 3).reduce((t, x) => t + x.n, 0) / tzN)}% of my outings in Tanzania, and the rest came from trips.` : ''}` : '',
               book && !(NOTE.where && NOTE.where.p) ? (newRegs.length ? `${newRegs.length === 1 ? 'One region was' : `${cap(word(newRegs.length))} regions were`} new to my log this year: ${newRegs.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'No region of Tanzania was new to my log this year.') : '',
             ]}

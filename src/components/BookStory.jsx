@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { chem } from '../lib/chem.jsx'
 import { routeOf } from '../lib/chapters.js'
 import { useBook } from './BookContext.js'
 import { getLessons } from '../lib/lessonsRegistry.js'
@@ -142,7 +143,7 @@ export function BookIntro({ number }) {
   return (
     <div className="bk-intro">
       <div className="bk-intro__body" ref={bodyRef}>
-        {x.paras.map((p, i) => <p key={i} className={i ? '' : 'bk-intro__first'}>{p}</p>)}
+        {x.paras.map((p, i) => <p key={i} className={i ? '' : 'bk-intro__first'}>{chem(p)}</p>)}
       </div>
       {x.design ? (
         <aside className="bk-intro__design" ref={boxRef}>

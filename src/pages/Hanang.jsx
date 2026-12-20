@@ -146,7 +146,7 @@ export default function Hanang() {
           title="Hanang called me back."
           figTitle="Three days on Hanang"
           fig={<RouteMap lines={lines} marks={marks} ratio={0.6}
-            aria={`The GPS lines of three days on Mount Hanang. The hike of ${fmtDay(HN.date)} goes from the start at ${n0(HN.pts[0].alt)} m to the top at ${n0(HN.top.alt)} m and back. The adventure races of ${races.map((t) => t.date.slice(0, 4)).join(' and ')} keep to the lower slopes.`} />}
+            aria={`The GPS lines of three days on Mount Hanang. The hike of ${fmtDay(HN.date)} goes from the start at ${n0(HN.pts[0].alt)} m to the top at ${n0(HN.top.alt)} m and back. The adventure races of ${races.map((t) => t.date.slice(0, 4)).join(', ').replace(/, ([^,]*)$/, ' and $1')} keep to the lower slopes.`} />}
           note="The hike to the top is orange. The races stay on the lower half of the mountain."
           foot={<HBars
             aria={`Time from start to finish on each day on Hanang: ${trips.map((t) => `${fmtDay(t.date)}, ${hm(t.out)}`).join('; ')}.`}
@@ -154,7 +154,7 @@ export default function Hanang() {
           />}
         >
           {races.length ? <>
-            <p>The forest reserve on Hanang runs an adventure race, and I went back for it in {races.map((t) => t.date.slice(0, 4)).join(' and ')}. It goes about halfway up and then turns to a place called Little Ngorongoro, shaped like a crater. There is camping too, and for me it is time away from the busy city. After the race in 2026 I walked all the way down to the bus stand.</p>
+            <p>The forest reserve on Hanang runs an adventure race, and I went back for it in {races.map((t) => t.date.slice(0, 4)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. It goes about halfway up and then turns to a place called Little Ngorongoro, shaped like a crater. There is camping too, and for me it is time away from the busy city. After the race in 2026 I walked all the way down to the bus stand.</p>
           </> : null}
         </Scene>
         <Plate slot="hanang-race" ratio="2 / 1" caption="The Mount Hanang adventure race" />

@@ -24,6 +24,7 @@ import { buildBookFacts } from '../lib/bookFacts.js'
 import { assignLessons, LESSONS } from '../lib/vizLessons.jsx'
 import { BOOK_INTROS } from '../lib/bookIntros.js'
 import { BookIntro } from '../components/BookStory.jsx'
+import { chem } from '../lib/chem.jsx'
 
 // My Book: the whole site set as one sports memoir. Every chapter is the real
 // page rendered in book mode (no site chrome, every chart at its final state),
@@ -470,7 +471,7 @@ function Notes({ glossary }) {
         </div>
         <dl className="bk-gloss">
           {glossary.filter((g) => !SKIP_TERMS.has(g.term)).map((g) => (
-            <div key={g.term}><dt>{g.term}</dt><dd>{g.definition}</dd></div>
+            <div key={g.term}><dt>{chem(g.term)}</dt><dd>{chem(g.definition)}</dd></div>
           ))}
         </dl>
       </div>

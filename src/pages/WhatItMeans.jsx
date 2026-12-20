@@ -141,7 +141,7 @@ export default function WhatItMeans() {
           </ul>
           <BookLesson of={<DayClocks />} />
           <BookStory>{[
-            `Each clock is one year, and the filled wedge is the time I spent moving on an average day, zero days included. ${early.length ? `In ${early.map((r) => r.year).join(' and ')} the wedges are thin slivers of ${early.map((r) => `${n0(r.minPerDay)}`).join(' and ')} minutes a day.` : ''}`,
+            `Each clock is one year, and the filled wedge is the time I spent moving on an average day, zero days included. ${early.length ? `In ${early.map((r) => r.year).join(', ').replace(/, ([^,]*)$/, ' and $1')} the wedges are thin slivers of ${early.map((r) => `${n0(r.minPerDay)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')} minutes a day.` : ''}`,
             `From ${steady[0] ? steady[0].year : habitYear} to ${steady.length ? steady[steady.length - 1].year : habitYear} the clocks are almost the same size, between ${n0(steadyLo)} and ${n0(steadyHi)} minutes a day. The habit was steady long before it became every day. ${cur.partial ? `In ${cur.year} the wedge is the biggest of all, more than an hour and a half of every day.` : ''}`,
             'Spread over a day, it is not a lot of time. That is the first lesson, and the rest of this chapter follows from it.',
           ]}</BookStory>

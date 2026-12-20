@@ -2666,3 +2666,6 @@ body[data-chapter] .chapter__ghost { color: color-mix(in srgb, var(--chapter-hue
 .ras-row__facts dt { order: 2; margin-top: 0.3rem; font-size: 0.8125rem; color: var(--fg-muted); }
 .ras-row__facts div:nth-child(2) dd { color: var(--accent-strong); }
 .ras-row__words .mtn-link { margin-top: var(--sp-2); }
+
+/* the 2 of CO2, set low without opening the line */
+.sub2 { font-size: 0.72em; line-height: 0; vertical-align: -0.22em; }

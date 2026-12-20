@@ -103,7 +103,7 @@ export default function Environment() {
         { l: 'kg of CO2, had it been by car', v: n0(kgCar), hot: true },
         { l: 'kg for each outing, on average', v: (kgCar / C.n).toFixed(1) },
       ]}
-      cap={`Each bar is a year, the kg of CO2 a car would put out over my km on foot outside.${years[0] < 2021 ? ` ${years.filter((y) => yKg(y) < 10).join(' and ')} had very few outings outside.` : ''}`}>
+      cap={`Each bar is a year, the kg of CO2 a car would put out over my km on foot outside.${years[0] < 2021 ? ` ${years.filter((y) => yKg(y) < 10).join(', ').replace(/, ([^,]*)$/, ' and $1')} had very few outings outside.` : ''}`}>
       <KitBars items={years.map((y) => ({ label: String(y), value: yKg(y), tone: y === best ? 'big' : 'quiet', display: yKg(y) >= 10 ? n0(yKg(y)) : '' }))}
         ticks={ticksTo(kmax)} yCap="kg of CO2, by car" aria={`The CO2 a car would put out over my km on foot outside, each year: ${years.map((y) => `${y} ${n0(yKg(y))} kg`).join(', ')}.`} />
     </YSec>

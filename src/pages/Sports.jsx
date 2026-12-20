@@ -780,7 +780,7 @@ export default function Sports() {
             ]}
           story={[
               `Kudos grew over the years. In 2021 an outing got about ${n0(kudosYear(2021))} kudos on average. Since 2022 it has stayed between ${n0(Math.min(...[2022, 2023, 2024, 2025, LY].map(kudosYear)))} and ${n0(Math.max(...[2022, 2023, 2024, 2025, LY].map(kudosYear)))}.`,
-              unrated.length ? `${cap(unrated.map((k) => ofModeName(k)).join(' and '))} are left off the effort chart, because too few of them have a heart-rate score.` : '',
+              unrated.length ? `${cap(unrated.map((k) => ofModeName(k)).join(', ').replace(/, ([^,]*)$/, ' and $1'))} are left off the effort chart, because too few of them have a heart-rate score.` : '',
               'The two charts point in different directions. The treadmill is where my heart works hardest for each hour, and it gets fewer kudos than the trail runs. The trail runs score lower per hour, and they get the most cheers.',
             ]}
           source="Activity Log · Strava relative effort (heart rate), kudos and PRs"
@@ -859,7 +859,7 @@ export default function Sports() {
             'The average of the orange line for each year since the comeback. The first bar starts at the comeback in June, so it begins from nothing.',
           ]}
           story={[
-            `I use time on the move, not Strava\u2019s Relative Effort, because every outing has a time and many have no heart-rate reading. ${reCheck.length ? `Where Relative Effort is nearly complete (${reCheck.map((r) => r.y).join(' and ')}), the weeks with more time also scored more effort, though not week for week.` : ''}`,
+            `I use time on the move, not Strava\u2019s Relative Effort, because every outing has a time and many have no heart-rate reading. ${reCheck.length ? `Where Relative Effort is nearly complete (${reCheck.map((r) => r.y).join(', ').replace(/, ([^,]*)$/, ' and $1')}), the weeks with more time also scored more effort, though not week for week.` : ''}`,
             `The lowest point since the comeback came in ${monY(trough.iso)}, at ${n0(trough.ctl)} minutes a day. From there it climbed back, and ${best.y} ${best.y === yrs[yrs.length - 1] ? 'is' : 'was'} the highest year of all.`,
           ]}
           source="Activity Log · moving time of every outing, all sports"

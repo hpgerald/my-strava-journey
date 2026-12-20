@@ -686,7 +686,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
               items: [
                 { book: true, value: tzN / locN, label: 'of located outings are in Tanzania', tone: 'move' },
                 { book: true, value: awayN / locN, label: 'outside Tanzania', tone: 'rest' },
-                { value: climbTop2A, label: `of Tanzania's outings are in ${climbTop2.map((r) => r.region).join(' and ')}`, tone: 'rest' },
+                { value: climbTop2A, label: `of Tanzania's outings are in ${climbTop2.map((r) => r.region).join(', ').replace(/, ([^,]*)$/, ' and $1')}`, tone: 'rest' },
                 { value: climbTop2E, label: "of Tanzania's climbing is there", tone: 'move' },
               ],
             }}
@@ -698,7 +698,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
             ]}
             story={[
               `${regSorted[0] ? regSorted[0].region : ''} and ${regSorted[1] ? regSorted[1].region : ''}, where I go out most, hold ${pcs(((toNum(regSorted[0]?.activities) || 0) + (toNum(regSorted[1]?.activities) || 0)) / regTotA)}% of my outings in Tanzania and only ${pcs(((toNum(regSorted[0]?.elevation_m) || 0) + (toNum(regSorted[1]?.elevation_m) || 0)) / regTotE)}% of the climbing. That is what flat ground looks like in a log.`,
-              `${climbTop2.map((r) => r.region).join(' and ')} are the other way round. I go there less, but most of my metres up were done there. Every big climb in this record came on a trip.`,
+              `${climbTop2.map((r) => r.region).join(', ').replace(/, ([^,]*)$/, ' and $1')} are the other way round. I go there less, but most of my metres up were done there. Every big climb in this record came on a trip.`,
               awayRows.length ? `Outside Tanzania I have gone out in ${andList(awayRows.map((r) => r.country))}. ${awayRows[0].country} comes first, with ${n0(toNum(awayRows[0].activities))} outings over a few visits.` : '',
             ]}
             source="Strava GPS start points · countries and Tanzania regions, distance and climb on foot"

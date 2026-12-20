@@ -31,7 +31,7 @@ const n0 = (v) => Math.round(v || 0).toLocaleString('en-US')
 const k1 = (v) => (v || 0).toFixed(1)
 const fmtMon = (iso) => (iso ? `${MON[parseInt(iso.slice(5, 7), 10) - 1]} ${iso.slice(0, 4)}` : '')
 const fmtDay = (iso) => (iso ? `${parseInt(iso.slice(8, 10), 10)} ${MONTH[parseInt(iso.slice(5, 7), 10) - 1]} ${iso.slice(0, 4)}` : '')
-const ORDW = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth']
+const ORDW = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first']
 const fmtMonth = (iso) => (iso ? `${MONTH[parseInt(iso.slice(5, 7), 10) - 1]} ${iso.slice(0, 4)}` : '')
 const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 const word = (n) => WORD[n] || String(n)
@@ -428,8 +428,8 @@ export default function Where() {
               'The number of regions of Tanzania I went out in each year. The orange bar is the widest year.',
             ]}
           story={[
-              hillsEvery.length ? `${hillsEvery.join(' and ')} ${hillsEvery.length > 1 ? 'appear' : 'appears'} in every year since the comeback. Those are my hill trips, and I go back each year.` : '',
-              `${widestYears.join(' and ')} ${widestYears.length > 1 ? 'were my widest years' : 'was my widest year'}, with outings in ${word(widest)} regions. Those were years of many short trips around the country.`,
+              hillsEvery.length ? `${hillsEvery.join(', ').replace(/, ([^,]*)$/, ' and $1')} ${hillsEvery.length > 1 ? 'appear' : 'appears'} in every year since the comeback. Those are my hill trips, and I go back each year.` : '',
+              `${widestYears.join(', ').replace(/, ([^,]*)$/, ' and $1')} ${widestYears.length > 1 ? 'were my widest years' : 'was my widest year'}, with outings in ${word(widest)} regions. Those were years of many short trips around the country.`,
             ]}
           source="Activity Log and Strava GPS start points · outings in Tanzania by region and year"
         />
@@ -444,7 +444,7 @@ export default function Where() {
             Every new region came with a trip, so they arrived in bunches, in the years I travelled.
             {(() => { const last = disc[disc.length - 1]; return last ? ` The latest is ${last.region}, my ${ORDW[disc.length] || `${disc.length}th`}.` : '' })()}
             {' '}{31 - disc.length > 0 ? `${cap(word(31 - disc.length))} of the 31 are still waiting.` : ''}
-            {['Rukwa', 'Njombe', 'Singida'].every((g) => disc.some((d) => d.region === g)) ? ' Three of the newest came from trips I chose: a 15 km race at the Kalambo Falls tourism festival in Rukwa, the trails of Kitulo National Park in Njombe, a place on my list for many years that I will go back to, and a visit to a friend in Singida, looking for hills near Dodoma that I can reach often, the way I reach Morogoro.' : ''}
+            {['Rukwa', 'Njombe', 'Singida'].every((g) => disc.some((d) => d.region === g)) ? ' In 2026, three of them came from trips I chose: a 15 km race at the Kalambo Falls tourism festival in Rukwa, the trails of Kitulo National Park in Njombe, a place on my list for many years that I will go back to, and a visit to a friend in Singida, looking for hills near Dodoma that I can reach often, the way I reach Morogoro.' : ''}
           </>}
           odds={{
             title: 'New regions',
@@ -480,7 +480,7 @@ export default function Where() {
             ]}
           story={[
               `The map grew in bunches. 2021 brought ${word((newBy.find((y) => y.year === 2021) || { n: 0 }).n)} new regions as I came back and started to travel again: ${(newBy.find((y) => y.year === 2021) || { names: [] }).names.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
-              blankYears.length ? `Then it went quiet. In ${blankYears.join(' and ')} there was no new region at all, because my trips went across the border or back to places I already knew.${newLast.n ? ` In ${lastYear} it grew again with ${newLast.names.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''}` : '',
+              blankYears.length ? `Then it went quiet. In ${blankYears.join(', ').replace(/, ([^,]*)$/, ' and $1')} there was no new region at all, because my trips went across the border or back to places I already knew.${newLast.n ? ` In ${lastYear} it grew again with ${newLast.names.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''}` : '',
             ]}
           source="Activity Log and Strava GPS start points · first outing in each region"
         />
@@ -530,7 +530,7 @@ export default function Where() {
             ]}
           story={[
               firstAbroad.length ? `${firstAbroad[0].country} was my first country outside Tanzania, in ${fmtMonth(firstAbroad[0].first)}.${newAbroadPeak && newAbroadPeak.cs.length > 1 ? ` ${newAbroadPeak.y} brought ${word(newAbroadPeak.cs.length)} new countries in one year: ${newAbroadPeak.cs.map((c) => c.country).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''}` : '',
-              returned.length ? `${returned.map((c) => c.country).join(' and ')} ${returned.length > 1 ? 'are the countries' : 'is the country'} I have returned to, in more than one year.` : '',
+              returned.length ? `${returned.map((c) => c.country).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${returned.length > 1 ? 'are the countries' : 'is the country'} I have returned to, in more than one year.` : '',
               oneTrip.length ? `${oneTrip.map((c) => c.country).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${oneTrip.length > 1 ? 'each came in one year only' : 'came in one year only'}.` : '',
             ]}
           source="Activity Log and Strava GPS start points · outings outside Tanzania"

@@ -58,7 +58,7 @@ export function weekReport(acts, geo, trips = []) {
   if (longest && km(longest) > bestKmBefore) extras.push('my longest outing ever')
   if (climb && el(climb) > bestElBefore) extras.push('my biggest climb ever')
   if (wkKm > wkWeeksAll) extras.push('my biggest week ever')
-  if (newRegions.length) extras.push(`first time out in ${newRegions.join(' and ')}`)
+  if (newRegions.length) extras.push(`first time out in ${newRegions.join(', ').replace(/, ([^,]*)$/, ' and $1')}`)
   if (trip) extras.push(trip.label || 'a mountain day')
   if (prs) extras.push(`${n0(prs)} ${prs === 1 ? 'PR' : 'PRs'}`)
   // one plain line, when something stands out

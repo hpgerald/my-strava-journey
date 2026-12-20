@@ -352,7 +352,7 @@ export default function Goals() {
               'The metres I climbed in each month of this year. The dashed line is what I need each month from here to reach the target, and the grey bar is the month still running.',
             ]}
               story={[
-              `The months show why the ring is still open. ${bigMonths.length ? `${bigMonths.map((m) => m.label).join(' and ')} each gave more than 3,000 m.` : ''} Then ${lateMonths.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' and $1')} gave ${n0(lateSum)} m together.`,
+              `The months show why the ring is still open. ${bigMonths.length ? `${bigMonths.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' and $1')} each gave more than 3,000 m.` : ''} Then ${lateMonths.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' and $1')} gave ${n0(lateSum)} m together.`,
               'To close it, I need the climbing of my good months back in the weeks that are left. That means more trips to the hills, and the next weeks will decide it.',
             ]}
               source={`Activity Log · climb on foot each day of ${cur.year}, resampled ${n0(S.finals.length)} times with a fixed seed`}

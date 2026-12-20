@@ -5,6 +5,9 @@
 // Keys follow the shared closing sections: ring, hours, rank and where (where: t is the
 // title, p is said before the regions). Each year's own chapters are written in
 // lib/yearChapters.jsx.
+const NUMW = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+const listOf = (xs) => xs.join(', ').replace(/, ([^,]*)$/, ' and $1')
+
 export const YEAR_NOTES = {
   2019: {
     hours: { p: ['Most of my first outings began in the evening, after work.'] },
@@ -48,7 +51,8 @@ export const YEAR_NOTES = {
     hours: { p: ['The busiest hour moved to the early morning, though the evenings still held more outings.'] },
     ring: { t: 'No zero day.', p: ['Every day of the year so far has an outing. Some are short, and they still count.'] },
     rank: { p: ['Only 2021 and 2022 went further on foot.'] },
-    where: { t: 'Five new regions.', p: 'Rukwa, Njombe, Singida, Lindi and Mtwara were new this year, and in Kenya I walked the Ngong Hills.' },
+    // the new regions are counted from the log each week (YearInSport passes them in)
+    where: { t: (regs) => `${NUMW[regs.length] || regs.length} new regions.`, p: (regs) => `${listOf(regs)} were new this year, and in Kenya I walked the Ngong Hills.` },
   },
 }
 

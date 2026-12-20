@@ -1,6 +1,7 @@
 import { useState, useRef, useLayoutEffect } from 'react'
 import { SceneH } from './SceneContext.js'
 import { keepUnits } from '../lib/typeset.js'
+import { chem } from '../lib/chem.jsx'
 
 // The picture beside a year's words grows to end on their last line: it measures
 // the room left between the chart and its caption and hands the chart the
@@ -70,7 +71,7 @@ export function YSec({ n, id, k, title, text = [], facts, cap, one, children }) 
   const rowFacts = fs.length >= 5
   const dl = (cls) => (
     <dl className={cls}>
-      {fs.map((f) => <div key={f.l} className={f.hot ? 'is-hot' : ''}><dt>{f.l}</dt><dd>{f.v}</dd></div>)}
+      {fs.map((f) => <div key={f.l} className={f.hot ? 'is-hot' : ''}><dt>{chem(f.l)}</dt><dd>{f.v}</dd></div>)}
     </dl>
   )
   return (
@@ -78,15 +79,15 @@ export function YSec({ n, id, k, title, text = [], facts, cap, one, children }) 
       <hr className="rule rule--faint" />
       <section className="sgrid yset" aria-labelledby={id}>
         <p className="yset__k">{n} · {k}</p>
-        <h2 id={id} className="yset__t">{title}</h2>
+        <h2 id={id} className="yset__t">{chem(title)}</h2>
         <div className={`yset__grid${rowFacts ? ' yset__grid--row' : ''}`}>
           <div className="yset__words">
-            {paras.map((t, i) => <p key={i} className="yset__p">{keepUnits(t)}</p>)}
+            {paras.map((t, i) => <p key={i} className="yset__p">{chem(keepUnits(t))}</p>)}
             {fs.length && !rowFacts ? dl('yset__facts') : null}
           </div>
           <figure className="yset__fig">
             <FitFig>{children}</FitFig>
-            {cap ? <figcaption className="yset__cap">{cap}</figcaption> : null}
+            {cap ? <figcaption className="yset__cap">{chem(cap)}</figcaption> : null}
           </figure>
           {rowFacts ? dl('yset__facts yset__facts--row') : null}
         </div>

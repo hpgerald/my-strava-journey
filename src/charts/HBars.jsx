@@ -1,3 +1,4 @@
+import { chem } from '../lib/chem.jsx'
 import { useInView } from '../components/Reveal.jsx'
 
 // Plain horizontal bars, one per row, coloured by the row's key and growing from
@@ -17,7 +18,7 @@ export default function HBars({ rows, max, refLine, aria }) {
       <ul className="hb__list" aria-hidden="true">
         {rows.map((r, i) => (
           <li key={`${r.label}-${i}`} className="hb__row" style={{ '--d': `${i * 70}ms` }}>
-            <span className="hb__lbl">{r.label}{r.sub && <small className="hb__sub">{r.sub}</small>}</span>
+            <span className="hb__lbl">{r.label}{r.sub && <small className="hb__sub">{chem(r.sub)}</small>}</span>
             <span className="hb__track">
               <span className={`hb__bar mfill--${r.key}`} style={{ '--v': r.value / top }} />
               <b className="hb__val mono" style={{ '--v': r.value / top }}>{r.display}</b>
