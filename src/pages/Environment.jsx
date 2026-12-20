@@ -50,9 +50,16 @@ function heatSection({ Y, weather, heat, running, n, kick }) {
   if (warm.length && record) p2 += ` In ${place}, ${MONF[hottest.mo - 1]} was the hottest in my record.`
   // the world in the same year, where Copernicus gives it
   if (WORLD[Y]) p2 += ` The world as a whole was ${WORLD[Y].toFixed(2)}\u00b0C above 1850 to 1900 that year, by the count of the Copernicus climate service.`
+  // the opening line: my own note while the year reads as mostly the season;
+  // when the last months ran the hottest, the data say so instead
+  const top2 = months.slice().sort((a, b) => b.v - a.v).slice(0, 2).map((x) => x.mo).sort((a, b) => a - b)
+  const last2 = months.slice(-2).map((x) => x.mo)
+  const lead = warm.length <= cool.length
+    ? (running && HEAT_NOTE[Y]) || ''
+    : top2.join() === last2.join() && warm.some((x) => x.mo === last2[1]) ? 'The year warmed up at the end: its last two months ran the hottest.' : ''
   return (
     <YSec key="heat-m" n={n} k={kick} id={`env-heat-${Y}`} title={title}
-      text={[running && HEAT_NOTE[Y], p2]} one
+      text={[lead, p2]} one
       facts={[
         { l: `°C against my usual, ${MONF[hottest.mo - 1]}`, v: sgn(hottest.v), hot: true },
         { l: `°C against my usual, ${MONF[coolest.mo - 1]}`, v: sgn(coolest.v) },
