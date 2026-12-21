@@ -5,7 +5,7 @@ const AXE = fs.readFileSync('node_modules/axe-core/axe.min.js', 'utf8')
 const BASE = 'http://localhost:4173/#'
 const ROUTES = (process.env.R || '/,/year-in-sport,/year-in-sport/2019,/sports,/records,/where,/timeline,/goals,/environment,/what-it-means,/on-trial,/kilimanjaro,/hanang,/uluguru,/ngong,/book,/about,/data').split(',')
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' })
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined })
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
 let total = 0
 for (const r of ROUTES) {

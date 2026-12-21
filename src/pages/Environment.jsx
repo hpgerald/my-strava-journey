@@ -119,14 +119,14 @@ export default function Environment() {
   // ---- 2 · three ways to make the same trip, the most first
   const rows = MODES.map((m) => ({ ...m, kg: kgOf(C.km, m.g) })).sort((a, b) => b.kg - a.kg)
   const sec2 = (
-    <YSec key="c2" n={2} k="Three rides" id="env-rides" title="Any ride puts out more than walking."
+    <YSec key="c2" n={2} k="On wheels" id="env-wheels" title="Every way on wheels costs more than walking."
       text={[
         'A car puts out the most for each km, and most of it goes on one or two people. A bodaboda burns less fuel for the same road. A daladala burns a lot, but the smoke is shared by everyone on board, so each seat comes out the cleanest of the three.',
         `Even the cleanest seat would have cost ${rows[rows.length - 1].kg / rows[0].kg >= 0.5 ? 'more than half' : 'a good part'} of what the car would. The figures for each km are the UK government's averages, the closest published set I could use, so they are a guide for Tanzanian roads, not a measure of them.`,
       ]}
-      cap="Each bar is the CO2 the same km would cost by that ride, from the most to the least.">
+      cap="Each bar is the CO2 the same km would cost by car, bodaboda or daladala, from the most to the least.">
       <HBars rows={rows.map((m, i) => ({ key: i === 0 ? 'accent' : 'quiet', label: m.label, value: m.kg, display: `${t2(m.kg)} t`, sub: `${n0(m.g)} g of CO2 a km` }))}
-        aria={`The same ${n0(C.km)} km by each ride: ${rows.map((m) => `${m.label} ${t2(m.kg)} tonnes`).join(', ')}.`} />
+        aria={`The same ${n0(C.km)} km by car, bodaboda and daladala: ${rows.map((m) => `${m.label} ${t2(m.kg)} tonnes`).join(', ')}.`} />
     </YSec>
   )
 

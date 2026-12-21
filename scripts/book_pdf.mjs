@@ -104,6 +104,8 @@ for (let round = 0; round < 6; round++) {
 }
 const page = await load()
 rep = await page.evaluate(([h, t]) => paginate({ pageH: h, tight: t }), [PAGE_H, tight])
+const floors = await page.evaluate((k) => printFloors({ k }), SCALE)
+console.log(`  print floors: ${floors.labels} chart labels raised to 6.3 pt, ${floors.lines} hairlines to 0.3 pt`)
 await page.waitForTimeout(300)
 console.log(`  ${rep.pages} pages: ${rep.split} paragraphs split, ${rep.shrunk} charts eased, ${rep.justified} pages evened, ${rep.floated} notes floated, ${rep.sunk} chapter pages sunk, ${rep.plates} plates${rep.tall ? `, ${rep.tall} pieces taller than a page` : ''}`)
 if (process.env.BOOK_DEBUG) fs.writeFileSync(process.env.BOOK_DEBUG, JSON.stringify(rep.list, null, 1))

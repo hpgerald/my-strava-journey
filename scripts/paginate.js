@@ -20,6 +20,13 @@
 //   3. It numbers the pages and writes the page of each chapter into the
 //      contents.
 //
+// Book rules on top: every chapter opens on a title page of its own (the
+// opener sunk to the foot); the title page and each part fall on a right-hand
+// page, with a blank page before where needed; the page count is a multiple of
+// four with the back cover last; a year's section stays on one page unless
+// that would leave a page a third empty, and is then cut between its pieces.
+// printFloors (below) then brings chart labels and hairlines up to print sizes.
+//
 // Only the last page of a chapter may end short. Returns a report: the pages,
 // and any page still ending short before the end of its chapter.
 // eslint-disable-next-line no-unused-vars
@@ -61,7 +68,8 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
   const atoms = []
   const opened = [] // containers broken into pieces: their own "keep whole" is lifted
   let pending = false // a forced page break waiting for the next piece
-  const push = (a) => { a.forced = pending || !!a.forced; pending = false; a.idx = atoms.length; atoms.push(a) }
+  let grp = null // the section being held together
+  const push = (a) => { a.forced = pending || !!a.forced; pending = false; a.idx = atoms.length; a.grp = grp; atoms.push(a) }
   const walk = (el) => {
     if (!visible(el)) return
     const s = cs(el)
@@ -73,6 +81,15 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
     const side = sideBySide(el)
     const meta = { el, text: el.tagName === 'P', after: /avoid/.test(s.breakAfter) || /^H[1-6]$/.test(el.tagName), before: /avoid/.test(s.breakBefore) }
     if (leaf) push({ ...meta, text: meta.text && !side })
+    else if (el.matches('.sgrid.yset') && h <= LIMIT && !grp) {
+      // a year's section is held together (its words, numbers and chart on
+      // one page) but, unlike a block kept whole, can still be cut between
+      // its pieces when keeping it whole would leave a page a third empty
+      opened.push(el)
+      grp = el
+      for (const c of el.children) walk(c)
+      grp = null
+    }
     else if ((WHOLE.has(el.tagName) || keep || side) && h <= LIMIT) push(meta)
     else if (side && /grid/.test(s.display) && !(s.columnCount !== 'auto' && parseInt(s.columnCount, 10) > 1)) {
       // a grid taller than a page breaks between its rows: each row is a piece
@@ -107,7 +124,9 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
   for (let i = 0; i < atoms.length; i++) {
     const a = atoms[i]
     const u = units[units.length - 1]
-    if (u && !a.forced && !a.bleed && !u.bleed && !a.rowEls && u.atoms[u.atoms.length - 1].glueNext && abot(a) - top(u.atoms[0].el) <= LIMIT * 0.45) u.atoms.push(a)
+    const z = u && u.atoms[u.atoms.length - 1]
+    const held = z && a.grp && a.grp === z.grp && abot(a) - top(u.atoms[0].el) <= LIMIT
+    if (u && !a.forced && !a.bleed && !u.bleed && !a.rowEls && ((z.glueNext && abot(a) - top(u.atoms[0].el) <= LIMIT * 0.45) || held)) u.atoms.push(a)
     else units.push({ atoms: [a], forced: a.forced, bleed: a.bleed })
   }
 
@@ -249,8 +268,30 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
   }
   // a reading note stays under its own chart, so it never floats up
   const FLOAT = '.bk-story, .slesson, .fieldnote'
+  // A bound book opens with the title page and each part on a right-hand
+  // (odd) page, and ends with the back cover on a left-hand page, with the
+  // page count a multiple of four (the sheets a printer folds). Where the
+  // flow would put one of these on the wrong side, a blank page goes before it.
+  const RECTO = '.bk-title, .bk-part'
+  const OPENER = '.bk-open, .bk-intro, .fieldnote, .bk-mtn__s, .bk-plate__facts'
+  const blank = (before) => {
+    const b = document.createElement('div')
+    b.className = 'bk-blank'
+    b.setAttribute('aria-hidden', 'true')
+    b.style.cssText = 'display:block;break-before:page;break-after:page;height:2px;margin:0;padding:0;border:0'
+    before.parentElement.insertBefore(b, before)
+    if (page) page.end = 'chapter'
+    page = null
+    pages.push({ start: top(b), units: [], kind: 'blank' })
+    report.blanks = (report.blanks || 0) + 1
+  }
   for (let i = 0; i < units.length; i++) {
     const u = units[i]
+    if (u.forced || u.bleed) {
+      const e = outer(first(u))
+      if ((e.matches(RECTO) || first(u).closest(RECTO)) && pages.length % 2 === 1) blank(e)
+      if (e.matches('.bk-back') || first(u).closest('.bk-back')) while ((pages.length + 1) % 4 !== 0) blank(e)
+    }
     if (u.bleed) { if (page) page.end = 'chapter'; page = null; pages.push({ start: top(first(u)), units: [u], kind: 'bleed' }); continue }
     if (!page || u.forced) {
       if (page && u.forced) {
@@ -261,6 +302,14 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
       }
       open(startOf(first(u)), u)
       if (u.atoms.some((a) => a.tall)) report.tall++
+      continue
+    }
+    // every chapter opens on a title page of its own: the opener (number,
+    // title, the quote or the mountain's facts, and the short introduction)
+    // sits at the foot of the page, and the chapter itself starts overleaf
+    if (page.units.length && !page.units[0].cont && first(page.units[0]).closest('.bk-open') && !first(u).closest(OPENER)) {
+      closePage(page)
+      open(carryOver(u, page.start + pageH + 1), u)
       continue
     }
     const fits = () => endOf(u) - page.start <= LIMIT
@@ -327,6 +376,33 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
         continue
       }
     }
+    // a run of pieces held together (a title, its statement, its numbers and
+    // the chart they lead to) that would leave this page more than a third
+    // empty is cut between two of its pieces instead: the part that fits
+    // stays here, so long as it ends on something of substance (never on a
+    // title or a small label) and the next piece is not a note that belongs
+    // with it
+    if (u.atoms.length > 1 && LIMIT - used(page) > pageH * maxShare) {
+      let k = -1
+      for (let j = u.atoms.length - 2; j >= 0; j--) {
+        const a = u.atoms[j], nx = u.atoms[j + 1]
+        if (nx.before || a.after || /^H[1-6]$/.test(a.el.tagName)) continue
+        if (box(a.el).height < 34 && !a.text) continue
+        if (abot(a) - page.start > LIMIT) continue
+        k = j
+        break
+      }
+      if (k >= 0) {
+        const u1 = { atoms: u.atoms.slice(0, k + 1), forced: u.forced }, u2 = { atoms: u.atoms.slice(k + 1) }
+        u1.next = first(u2); u2.next = u.next
+        if (endOf(u1) - page.start <= LIMIT) {
+          units.splice(i, 1, u1, u2)
+          page.units.push(u1)
+          report.cut = (report.cut || 0) + 1
+          continue
+        }
+      }
+    }
     // otherwise it starts the next page, and this page is evened out
     closePage(page)
     open(carryOver(u, page.start + pageH + 1), u)
@@ -383,3 +459,36 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
   return report
 }
 
+
+// Print floors, run once the pages are cut (type and lines inside a chart do
+// not change its size, so the cut stays as it is). A chart drawn smaller to fit
+// its page, or one with small axis labels, can print its labels under 6 pt and
+// its finest lines under a quarter point, which a press loses. Every chart
+// label is brought up to at least `minPt` (never more than `cap` times its own
+// size, so dense axes keep their spacing), and every line to `minLine` points.
+// `k` is the print scale: one layout px prints as k × 0.75 pt.
+// eslint-disable-next-line no-unused-vars
+function printFloors({ k, minPt = 6.3, cap = 1.3, minLine = 0.3 }) {
+  const out = { labels: 0, lines: 0 }
+  const pt = (el, v) => { const svg = el.ownerSVGElement || el; const m = svg.getScreenCTM(); return v * (m ? Math.hypot(m.a, m.b) : 1) * k * 0.75 }
+  for (const t of document.querySelectorAll('.book svg text')) {
+    if (!t.textContent.trim() || !t.getBoundingClientRect().height) continue
+    const s = getComputedStyle(t)
+    const fs = parseFloat(s.fontSize)
+    const p = pt(t, fs)
+    if (p >= minPt - 0.05) continue
+    t.style.fontSize = `${fs * Math.min(cap, minPt / p)}px`
+    out.labels++
+  }
+  for (const e of document.querySelectorAll('.book svg path, .book svg line, .book svg polyline, .book svg polygon, .book svg rect, .book svg circle, .book svg ellipse')) {
+    const s = getComputedStyle(e)
+    if (s.stroke === 'none' || !s.stroke || parseFloat(s.strokeOpacity) === 0) continue
+    const w = parseFloat(s.strokeWidth)
+    if (!(w > 0)) continue
+    const scr = s.vectorEffect === 'non-scaling-stroke' ? w * k * 0.75 : pt(e, w)
+    if (scr >= minLine - 0.01) continue
+    e.style.strokeWidth = `${w * (minLine / scr)}px`
+    out.lines++
+  }
+  return out
+}

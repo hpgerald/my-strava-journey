@@ -392,6 +392,13 @@
   .book .sgrid > .sgrid__lead { display: block; break-inside: avoid; break-after: avoid; }
   .book .sgrid > .sgrid__head, .book .sgrid > .sgrid__statement, .book .sgrid > .odds, .book .sgrid > .rst__head, .book .sgrid > .ev-file { break-after: avoid; }
   .book .sgrid > .odds, .book .sgrid > .ev-file { break-inside: avoid; }
+  /* The Habit on Trial: one case to a page. The chart and its reading share
+     the row in equal halves, and the tables sit a little closer, so a case
+     (claim, method, results, chart, reading) fits its page. */
+  .book .sgrid:has(> .ev-file) { break-before: page; }
+  .book .sgrid > .ev-show:not(.ev-show--wide) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .book .ev-res th, .book .ev-res td { padding-top: 0.38rem; padding-bottom: 0.38rem; }
+  .book .ev-board__t th, .book .ev-board__t td { padding-top: 0.42rem; padding-bottom: 0.42rem; }
   .book hr.rule { display: none; }
   .book .sgrid > .sgrid__head { border-top: 1px solid var(--rule); padding-top: var(--sp-4); }
   .book .bk-yr .sgrid.yis-top > .sgrid__head, .book .yis-top > .sgrid__head { border-top: 0; padding-top: 0; }

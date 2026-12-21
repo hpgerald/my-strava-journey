@@ -10,8 +10,8 @@ opener, a page of a chapter, front or back matter) and then:
     page the book and part, on a right-hand page the chapter (and the year, in
     Year in Sport), each aligned to the outer edge of the text block;
   * sets the folio at the foot, on the outer edge; openers carry a folio but
-    no head, and the cover, title, edition, part openers and back cover carry
-    neither;
+    no head, and the cover, title, edition, part openers, blank pages and the
+    back cover carry neither;
   * replaces Chromium's outline (every heading on every page) with bookmarks
     that follow the contents: parts, chapters, the years, the annexes;
   * writes the title, author, subject, keywords and language, and asks a
@@ -87,6 +87,10 @@ def classify(doc, titles):
         lines = [l.strip() for l in text.splitlines() if l.strip()]
         head = ' '.join(lines[:6])
         kind = 'text'
+        if not lines and i not in (0, last):
+            # a blank page set to bring the next one to the right side
+            pages.append({'i': i, 'kind': 'blank', 'part': part, 'chap': chap, 'year': year, 'front': front, 'lines': lines})
+            continue
         m = re.match(r'PART (ONE|TWO|THREE|FOUR|FIVE)\b', head)
         if i == 0:
             kind = 'cover'
@@ -198,7 +202,7 @@ def main():
     f_reg, f_med = inter_ttf(400), inter_ttf(600)
     for pg in pages:
         p = doc[pg['i']]
-        if pg['kind'] in ('cover', 'back', 'part', 'prelim'):
+        if pg['kind'] in ('cover', 'back', 'part', 'prelim', 'blank'):
             continue
         before = set(p.get_contents())
         W, H = p.rect.width, p.rect.height

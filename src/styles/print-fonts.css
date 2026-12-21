@@ -4,8 +4,10 @@
    outlines, which printers and preflight tools flag. In print the book is set
    in the static cuts of the same two faces, which embed as TrueType. The
    static files load only when print is asked for, so the site never fetches
-   them. The masthead (--font-hero) keeps the variable Archivo for its
-   slightly narrow width. Both faces are under the SIL Open Font License.
+   them. The masthead (--font-hero) is a static cut of Archivo made from the
+   variable font at weight 800 and width 95 (src/fonts/archivo-hero-800.woff2),
+   so it keeps its slightly narrow width and still embeds as TrueType. Both
+   faces are under the SIL Open Font License.
    ========================================================================== */
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
@@ -16,14 +18,22 @@
 @import '@fontsource/archivo/700.css';
 @import '@fontsource/archivo/800.css';
 
+/* arrows, superscripts, the minus and a few Greek letters, cut from Inter's
+   full font as TrueType (the web subsets leave them out) */
+@font-face { font-family: 'Inter Symbols'; font-style: normal; font-weight: 400; font-display: block; src: url('../fonts/inter-symbols-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Symbols'; font-style: normal; font-weight: 500; font-display: block; src: url('../fonts/inter-symbols-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Symbols'; font-style: normal; font-weight: 600; font-display: block; src: url('../fonts/inter-symbols-600.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Symbols'; font-style: normal; font-weight: 700; font-display: block; src: url('../fonts/inter-symbols-700.woff2') format('woff2'); }
+@font-face { font-family: 'Archivo Hero'; font-style: normal; font-weight: 800; font-stretch: 95%; font-display: block; src: url('../fonts/archivo-hero-800.woff2') format('woff2'); }
+
 @media print {
   :root {
-    --font-hero: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-    /* arrows and superscripts are not in the Latin cuts: they come from a
-       TrueType face on the machine that prints (DejaVu Sans on Linux, Segoe UI
-       on Windows), never from a CFF or variable font, which would print as Type 3 */
-    --font-display: 'Archivo', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
-    --font-sans: 'Inter', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
-    --font-mono: 'Inter', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+    --font-hero: 'Archivo Hero', 'Archivo', system-ui, sans-serif;
+    /* arrows and superscripts are not in the Latin cuts: they come from Inter
+       Symbols, then from a TrueType face on the machine that prints, never from
+       a CFF or variable font, which would print as Type 3 */
+    --font-display: 'Archivo', 'Inter Symbols', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+    --font-sans: 'Inter', 'Inter Symbols', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+    --font-mono: 'Inter', 'Inter Symbols', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
   }
 }
