@@ -20,8 +20,7 @@
 //   3. It numbers the pages and writes the page of each chapter into the
 //      contents.
 //
-// Book rules on top: every chapter opens on a title page of its own (the
-// opener sunk to the foot); the title page and each part fall on a right-hand
+// Book rules on top: every chapter opens at the head of a new page; the title page and each part fall on a right-hand
 // page, with a blank page before where needed; the page count is a multiple of
 // four with the back cover last; a year's section stays on one page unless
 // that would leave a page a third empty, and is then cut between its pieces.
@@ -30,7 +29,7 @@
 // Only the last page of a chapter may end short. Returns a report: the pages,
 // and any page still ending short before the end of its chapter.
 // eslint-disable-next-line no-unused-vars
-function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {}, mark = false }) {
+function paginate({ pageH, safety = 14, minZoom = 0.6, maxShare = 0.3, tight = {}, mark = false }) {
   const root = document.querySelector('.book')
   // a page found too full when printed gets a little less room (tight)
   let LIMIT = pageH - safety
@@ -210,14 +209,21 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
     if (gaps.some((x) => !tinted(x.el))) for (const x of gaps) if (tinted(x.el)) x.g = 0
     const total = gaps.reduce((t, x) => t + x.g, 0)
     if (total <= 0) return
+    // half the room is shared evenly and half by the size of each gap, and no
+    // gap opens by more than CAP: one wide hole in the middle of a page reads
+    // worse than a little room left at its foot
+    const CAP = 56
+    const live = gaps.filter((x) => x.g)
     for (const x of gaps) {
-      const add = (room * x.g) / total
-      x.el.style.marginTop = `${px(cs(x.el).marginTop) + add}px`
+      if (!x.g) { x.add = 0; continue }
+      x.add = Math.min(CAP, room * (0.5 / live.length + (0.5 * x.g) / total))
+      x.el.style.marginTop = `${px(cs(x.el).marginTop) + x.add}px`
     }
     // margins can fold into each other: measure and correct once
     const over = used(pg) - LIMIT
     if (over > 0.5) {
-      for (const x of gaps) if (x.g) x.el.style.marginTop = `${Math.max(0, px(x.el.style.marginTop) - (over * x.g) / total)}px`
+      const sum = gaps.reduce((t, x) => t + x.add, 0) || 1
+      for (const x of gaps) if (x.add) x.el.style.marginTop = `${Math.max(0, px(x.el.style.marginTop) - (over * x.add) / sum)}px`
     }
   }
 
@@ -237,21 +243,16 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
 
   units.forEach((u, i) => { u.next = units[i + 1] ? units[i + 1].atoms[0].el : null })
   const report = { short: [], split: 0, shrunk: 0, justified: 0, tall: 0, floated: 0, sunk: 0, kept: 0, plates: 0 }
-  // finish a page that ends because the next piece does not fit: a chapter's
-  // opening page becomes a title page (its opening sinks to the foot, as the
-  // part pages do); any other page is evened out to the bottom line
+  // finish a page that ends because the next piece does not fit: it is evened
+  // out to the bottom line
   const closePage = (pg) => {
     let room = LIMIT - used(pg)
     // the front and back matter set their own page (prose on the golden
     // section, the title, the edition page, the contents, the author page):
     // a short page there is left as set, never spread out like a plate
     const f0 = pg.units[0] && !pg.units[0].cont && first(pg.units[0])
-    if (f0 && f0.closest('.bk-prose, .bk-edition, .bk-title, .bk-toc, .bk-contact')) return
-    if (room > pageH * maxShare && pg.units[0] && !pg.units[0].cont && first(pg.units[0]).closest('.bk-open, .bk-intro')) {
-      const o = outer(first(pg.units[0]))
-      o.style.marginTop = `${px(cs(o).marginTop) + room}px`
-      report.sunk++
-    } else if (room > 0 && room <= pageH * maxShare) { justify(pg, room); report.justified++ } else if (room > pageH * maxShare) {
+    if (f0 && f0.closest('.bk-prose, .bk-edition, .bk-title, .bk-toc, .bk-contact, .bk-methods, .bk-design, .bk-notes')) return
+    if (room > 0 && room <= pageH * maxShare) { justify(pg, room); report.justified++ } else if (room > pageH * maxShare) {
       // a page that cannot be filled keeps its pieces from the top, the way
       // the page reads; the gaps between them may open to at most twice
       // their size, and the rest of the room stays at the foot of the page
@@ -273,7 +274,6 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
   // page count a multiple of four (the sheets a printer folds). Where the
   // flow would put one of these on the wrong side, a blank page goes before it.
   const RECTO = '.bk-title, .bk-part'
-  const OPENER = '.bk-open, .bk-intro, .fieldnote, .bk-mtn__s, .bk-plate__facts'
   const blank = (before) => {
     const b = document.createElement('div')
     b.className = 'bk-blank'
@@ -296,20 +296,9 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
     if (!page || u.forced) {
       if (page && u.forced) {
         page.end = 'chapter'
-        // an opening page cut short by a forced break is a title page too
-        const room = LIMIT - used(page)
-        if (room > pageH * maxShare && page.units[0] && !page.units[0].cont && first(page.units[0]).closest('.bk-open')) closePage(page)
       }
       open(startOf(first(u)), u)
       if (u.atoms.some((a) => a.tall)) report.tall++
-      continue
-    }
-    // every chapter opens on a title page of its own: the opener (number,
-    // title, the quote or the mountain's facts, and the short introduction)
-    // sits at the foot of the page, and the chapter itself starts overleaf
-    if (page.units.length && !page.units[0].cont && first(page.units[0]).closest('.bk-open') && !first(u).closest(OPENER)) {
-      closePage(page)
-      open(carryOver(u, page.start + pageH + 1), u)
       continue
     }
     const fits = () => endOf(u) - page.start <= LIMIT
@@ -359,23 +348,6 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
       }
       if (moved) { i--; continue }
     }
-    // a title or label left at the foot of the page goes over with the piece
-    // it introduces
-    {
-      const prev = page.units[page.units.length - 1]
-      const pa = prev && !prev.cont && prev.atoms[prev.atoms.length - 1]
-      const isHead = pa && (pa.glueNext || /^H[1-6]$/.test(pa.el.tagName) || /__n\b|__k\b|-head|__head|__t\b/.test(String(pa.el.className)))
-      const headH = isHead ? endOf(prev) - top(first(prev)) : 0
-      if (isHead && page.units.length > 1 && headH < 260) {
-        page.units.pop()
-        i -= 2 // place prev again (it starts the new page), then u
-        closePage(page)
-        open(carryOver(prev, page.start + pageH + 1), prev)
-        i++ // prev is placed as the first unit of the new page
-        report.kept++
-        continue
-      }
-    }
     // a run of pieces held together (a title, its statement, its numbers and
     // the chart they lead to) that would leave this page more than a third
     // empty is cut between two of its pieces instead: the part that fits
@@ -384,16 +356,23 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
     // with it
     if (u.atoms.length > 1 && LIMIT - used(page) > pageH * maxShare) {
       let k = -1
-      for (let j = u.atoms.length - 2; j >= 0; j--) {
-        const a = u.atoms[j], nx = u.atoms[j + 1]
-        if (nx.before || a.after || /^H[1-6]$/.test(a.el.tagName)) continue
-        if (box(a.el).height < 34 && !a.text) continue
-        if (abot(a) - page.start > LIMIT) continue
-        k = j
-        break
+      const headish = (a) => /^H[1-6]$/.test(a.el.tagName) || /__head|__k\b|__t\b|-head|__n\b/.test(String(a.el.className)) || (box(a.el).height < 34 && !a.text)
+      // first a cut between pieces that may part; failing that, after a
+      // statement or a row of numbers that would rather stay with its chart,
+      // if that fills the page well (never after a title or a label)
+      for (const strict of [true, false]) {
+        for (let j = u.atoms.length - 2; j >= 0; j--) {
+          const a = u.atoms[j], nx = u.atoms[j + 1]
+          if (nx.before || headish(a) || (strict && a.after)) continue
+          if (abot(a) - page.start > LIMIT) continue
+          if (!strict && LIMIT - (abot(a) - page.start) > pageH * maxShare) break
+          k = j
+          break
+        }
+        if (k >= 0) break
       }
       if (k >= 0) {
-        const u1 = { atoms: u.atoms.slice(0, k + 1), forced: u.forced }, u2 = { atoms: u.atoms.slice(k + 1) }
+        const u1 = { atoms: u.atoms.slice(0, k + 1), forced: u.forced, cut: true }, u2 = { atoms: u.atoms.slice(k + 1) }
         u1.next = first(u2); u2.next = u.next
         if (endOf(u1) - page.start <= LIMIT) {
           units.splice(i, 1, u1, u2)
@@ -401,6 +380,31 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
           report.cut = (report.cut || 0) + 1
           continue
         }
+      }
+    }
+    // a title or label left at the foot of the page goes over with the piece
+    // it introduces
+    {
+      // the titles and labels at the foot (a year's number, then its section
+      // title) go over together; a piece cut to fill this page stays
+      let m = 0, hh = 0
+      for (let q = page.units.length - 1; q >= 1; q--) {
+        const pu = page.units[q]
+        const la = !pu.cont && pu.atoms[pu.atoms.length - 1]
+        const head = la && !pu.cut && (la.glueNext || /^H[1-6]$/.test(la.el.tagName) || /__n\b|__k\b|-head|__head|__t\b/.test(String(la.el.className)))
+        if (!head) break
+        const h = endOf(pu) - top(first(pu))
+        if (hh + h >= 260) break
+        hh += h; m++
+      }
+      if (m > 0) {
+        const moved = page.units[page.units.length - m]
+        page.units.splice(page.units.length - m, m)
+        closePage(page)
+        open(carryOver(moved, page.start + pageH + 1), moved)
+        i -= m // the rest of the moved pieces, then u, are placed again on the new page
+        report.kept++
+        continue
       }
     }
     // otherwise it starts the next page, and this page is evened out
@@ -468,7 +472,7 @@ function paginate({ pageH, safety = 14, minZoom = 0.7, maxShare = 0.3, tight = {
 // size, so dense axes keep their spacing), and every line to `minLine` points.
 // `k` is the print scale: one layout px prints as k × 0.75 pt.
 // eslint-disable-next-line no-unused-vars
-function printFloors({ k, minPt = 6.3, cap = 1.3, minLine = 0.3 }) {
+function printFloors({ k, minPt = 6.3, cap = 1.5, minLine = 0.3 }) {
   const out = { labels: 0, lines: 0 }
   const pt = (el, v) => { const svg = el.ownerSVGElement || el; const m = svg.getScreenCTM(); return v * (m ? Math.hypot(m.a, m.b) : 1) * k * 0.75 }
   for (const t of document.querySelectorAll('.book svg text')) {
@@ -485,10 +489,170 @@ function printFloors({ k, minPt = 6.3, cap = 1.3, minLine = 0.3 }) {
     if (s.stroke === 'none' || !s.stroke || parseFloat(s.strokeOpacity) === 0) continue
     const w = parseFloat(s.strokeWidth)
     if (!(w > 0)) continue
-    const scr = s.vectorEffect === 'non-scaling-stroke' ? w * k * 0.75 : pt(e, w)
+    // a line drawn at a fixed width still shrinks with a chart eased to fit
+    let z = 1
+    for (let x = e; x && x !== document.documentElement; x = x.parentElement) z *= parseFloat(getComputedStyle(x).zoom) || 1
+    const scr = s.vectorEffect === 'non-scaling-stroke' ? w * z * k * 0.75 : pt(e, w)
     if (scr >= minLine - 0.01) continue
     e.style.strokeWidth = `${w * (minLine / scr)}px`
     out.lines++
   }
+  return out
+}
+
+// The book's palette. The site is drawn for screens: Strava orange at full
+// strength, a warm stone grey for text and rules beside the neutral greys of
+// the charts, and orange tints picked one by one. On a printed page that reads
+// as loud and muddled. Before the pages are cut, every colour in the book is
+// brought onto one system: a single deeper orange (`accent`, close to
+// Pantone 1665 C) with its tints and shades, one neutral grey ramp, and one
+// black. Each colour keeps its lightness, so what was light stays light and
+// the charts read the same. Other hues (the mountain maps) are left as they
+// are. Canvas charts are recoloured pixel by pixel the same way.
+// eslint-disable-next-line no-unused-vars
+function printPalette({ accent = [220, 68, 5], shade = [122, 38, 3], ink = [24, 24, 24], panel = [244, 244, 242] } = {}) {
+  const W = [255, 255, 255]
+  const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+  const LA = lum([252, 76, 2]) // the site's orange, where the ramp turns
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t))))
+  const kind = (c) => {
+    const [r, g, b] = c, mx = Math.max(r, g, b), mn = Math.min(r, g, b), ch = (mx - mn) / 255
+    let h = 0
+    if (mx > mn) { h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h *= 60; if (h < 0) h += 360 }
+    if (ch < 0.1 || (h >= 20 && h <= 70 && ch < 0.2 && mx > 150)) return 'grey'
+    if ((h <= 32 || h >= 345) && r > g) return 'orange'
+    return 'other'
+  }
+  const map = (c, isPanel) => {
+    const k = kind(c)
+    if (k === 'grey') {
+      const v = Math.round(lum(c))
+      return v < 40 ? ink : [v, v, v]
+    }
+    if (k === 'orange') {
+      const l = lum(c)
+      if (l >= LA) {
+        const t = (255 - l) / (255 - LA)
+        // a pale orange wash behind a block of text becomes a quiet grey panel
+        if (isPanel && t < 0.2) return panel
+        return mix(W, accent, t)
+      }
+      return mix(accent, shade, (LA - l) / (LA - 45))
+    }
+    return c
+  }
+  const parse = (s) => {
+    // colour-mix() comes back as color(srgb r g b / a), with channels from 0 to 1
+    const c = s && s.match(/^color\(srgb ([^)]+)\)$/)
+    if (c) {
+      const q = c[1].split(/[\s/]+/).filter(Boolean).map(Number)
+      return { c: q.slice(0, 3).map((v) => Math.round(v * 255)), a: q.length > 3 ? q[3] : 1 }
+    }
+    const m = s && s.match(/^rgba?\(([^)]+)\)$/)
+    if (!m) return null
+    const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number)
+    return { c: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 }
+  }
+  const css = (c, a) => (a < 1 ? `rgba(${c.join(', ')}, ${a})` : `rgb(${c.join(', ')})`)
+  const PROPS = [['color', 'color'], ['backgroundColor', 'background-color'], ['borderTopColor', 'border-top-color'], ['borderRightColor', 'border-right-color'], ['borderBottomColor', 'border-bottom-color'], ['borderLeftColor', 'border-left-color'], ['fill', 'fill'], ['stroke', 'stroke'], ['stopColor', 'stop-color'], ['outlineColor', 'outline-color'], ['textDecorationColor', 'text-decoration-color']]
+  const out = { changed: 0, canvases: 0 }
+  const els = [document.documentElement, document.body, ...document.querySelectorAll('.book, .book *')]
+  const plan = []
+  for (const el of els) {
+    const s = getComputedStyle(el)
+    for (const [js, prop] of PROPS) {
+      const v = s[js]
+      const p = parse(v)
+      if (!p || p.a === 0) continue
+      const isPanel = js === 'backgroundColor' && !(el instanceof SVGElement)
+      // a see-through colour is judged as it shows on white paper
+      const seen = p.a < 1 ? mix(W, p.c, p.a) : p.c
+      const n = map(seen, isPanel)
+      if (n.every((x, i) => x === seen[i])) continue
+      plan.push([el, prop, css(n, 1)])
+    }
+  }
+  for (const [el, prop, v] of plan) { el.style.setProperty(prop, v, 'important'); out.changed++ }
+  for (const cv of document.querySelectorAll('.book canvas')) {
+    try {
+      const ctx = cv.getContext('2d')
+      const img = ctx.getImageData(0, 0, cv.width, cv.height)
+      const d = img.data, memo = new Map()
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] === 0) continue
+        const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]
+        let n = memo.get(key)
+        if (!n) { n = map([d[i], d[i + 1], d[i + 2]], false); memo.set(key, n) }
+        d[i] = n[0]; d[i + 1] = n[1]; d[i + 2] = n[2]
+      }
+      ctx.putImageData(img, 0, 0)
+      out.canvases++
+    } catch { /* a canvas that cannot be read keeps its colours */ }
+  }
+  return out
+}
+
+// Columns that end level. A block of words beside a chart (or a table beside
+// its notes) is set in two columns; on the site the split is fixed, so the
+// two columns often end at different heights. In the book each such block is
+// tried at splits from `lo` to `hi` of the width, and keeps the split at which
+// both columns end closest to level (words grow shorter as their column
+// widens, a chart grows taller). Run before the pages are cut.
+// eslint-disable-next-line no-unused-vars
+async function balanceColumns({ sel = '.mtn-scene, .yset__grid, .ev-file, .ev-show, .ydh__cols, .bk-notes__cols', lo = 0.36, hi = 0.64, step = 0.02, min = 14 } = {}) {
+  const wait = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+  const vis = (e) => { const s = getComputedStyle(e); return s.display !== 'none' && s.position !== 'absolute' && e.getBoundingClientRect().width > 2 }
+  const out = { tried: 0, set: 0, before: 0, after: 0 }
+  for (const el of document.querySelectorAll('.book ' + sel.split(',').join(', .book '))) {
+    if (getComputedStyle(el).display !== 'grid') continue
+    // the one row of the block that holds two columns (a title may run across above)
+    const rows = []
+    for (const k of [...el.children].filter(vis)) {
+      const t = k.getBoundingClientRect().top, row = rows.find((x) => Math.abs(x.t - t) < 4)
+      if (row) row.k.push(k); else rows.push({ t, k: [k] })
+    }
+    const two = rows.filter((x) => x.k.length === 2)
+    if (two.length !== 1 || rows.some((x) => x.k.length > 2)) continue
+    const [a, b] = two[0].k
+    // measure each column at its own height, not stretched to the other
+    const saved = { ai: el.style.alignItems, gtc: el.style.gridTemplateColumns, ja: a.style.justifyContent, jb: b.style.justifyContent }
+    el.style.alignItems = 'start'; a.style.justifyContent = 'flex-start'; b.style.justifyContent = 'flex-start'
+    const diff = () => { const ha = a.getBoundingClientRect().height, hb = b.getBoundingClientRect().height; return ha - hb }
+    await wait()
+    const d0 = diff()
+    out.tried++
+    if (Math.abs(d0) < min) { Object.assign(el.style, { alignItems: saved.ai }); a.style.justifyContent = saved.ja; b.style.justifyContent = saved.jb; continue }
+    out.before += Math.abs(d0)
+    // the current split, as a share of the two columns' widths
+    const wa = a.getBoundingClientRect().width, wb = b.getBoundingClientRect().width
+    const f0 = wa / (wa + wb)
+    let best = { f: f0, d: d0 }
+    for (let f = lo; f <= hi + 1e-9; f += step) {
+      el.style.gridTemplateColumns = `minmax(0, ${f.toFixed(3)}fr) minmax(0, ${(1 - f).toFixed(3)}fr)`
+      await wait()
+      const d = diff()
+      // a closer finish wins; between near-equal finishes, the split nearer half and half
+      if (Math.abs(d) + Math.abs(f - 0.5) * 20 < Math.abs(best.d) + Math.abs(best.f - 0.5) * 20) best = { f, d }
+    }
+    el.style.gridTemplateColumns = best.f === f0 ? saved.gtc : `minmax(0, ${best.f.toFixed(3)}fr) minmax(0, ${(1 - best.f).toFixed(3)}fr)`
+    await wait()
+    const hmax = Math.max(a.getBoundingClientRect().height, b.getBoundingClientRect().height)
+    el.style.alignItems = saved.ai; a.style.justifyContent = saved.ja; b.style.justifyContent = saved.jb
+    // when no split brings them close (a few lines of words beside a tall
+    // chart), the two are set one above the other, each the full width
+    if (Math.abs(best.d) > Math.max(120, hmax * 0.35)) {
+      el.style.gridTemplateColumns = 'minmax(0, 1fr)'
+      el.style.gridTemplateAreas = 'none'
+      for (const k of [a, b]) { k.style.gridArea = 'auto'; k.style.gridColumn = '1 / -1' }
+      out.stacked = (out.stacked || 0) + 1
+      ;(out.which = out.which || []).push(String(el.className).split(' ')[0] + ': ' + el.textContent.replace(/\s+/g, ' ').trim().slice(0, 30))
+      out.before -= Math.abs(d0)
+      continue
+    }
+    if (best.f !== f0) out.set++
+    out.after += Math.abs(best.d)
+  }
+  await wait()
+  out.before = Math.round(out.before); out.after = Math.round(out.after)
   return out
 }

@@ -57,6 +57,11 @@ const load = async () => {
   await pg.evaluate((t) => { document.title = t }, NAME)
   await pg.waitForTimeout(500)
   await pg.addScriptTag({ path: 'scripts/paginate.js' })
+  // the book's own palette, set before the pages are cut (colour moves nothing)
+  const pal = await pg.evaluate(() => printPalette())
+  // columns side by side brought to end level
+  const bal = await pg.evaluate(() => balanceColumns())
+  if (!load.said) { console.log(`  palette: ${pal.changed} colours set, ${pal.canvases} canvas charts recoloured; columns: ${bal.set} of ${bal.tried} resplit, ${bal.stacked || 0} stacked, uneven ends ${bal.before} px -> ${bal.after} px`); load.said = true; for (const w of bal.which || []) console.log(`    stacked ${w}`) }
   return pg
 }
 
@@ -107,7 +112,7 @@ rep = await page.evaluate(([h, t]) => paginate({ pageH: h, tight: t }), [PAGE_H,
 const floors = await page.evaluate((k) => printFloors({ k }), SCALE)
 console.log(`  print floors: ${floors.labels} chart labels raised to 6.3 pt, ${floors.lines} hairlines to 0.3 pt`)
 await page.waitForTimeout(300)
-console.log(`  ${rep.pages} pages: ${rep.split} paragraphs split, ${rep.shrunk} charts eased, ${rep.justified} pages evened, ${rep.floated} notes floated, ${rep.sunk} chapter pages sunk, ${rep.plates} plates${rep.tall ? `, ${rep.tall} pieces taller than a page` : ''}`)
+console.log(`  ${rep.pages} pages: ${rep.split} paragraphs split, ${rep.shrunk} charts eased, ${rep.justified} pages evened, ${rep.floated} notes floated, ${rep.plates} plates${rep.tall ? `, ${rep.tall} pieces taller than a page` : ''}`)
 if (process.env.BOOK_DEBUG) fs.writeFileSync(process.env.BOOK_DEBUG, JSON.stringify(rep.list, null, 1))
 for (const s of rep.short) console.log(`  page ${s.page}${s.plate ? ' set as a plate,' : ''} ${s.room}px left, starting "${s.first}"`)
 

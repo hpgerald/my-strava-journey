@@ -362,6 +362,17 @@
   .bk-open__n { font-size: var(--t10); }
   .bk-open__t { font-size: var(--t6); }
   .bk-open__lede { font-size: var(--t2); }
+  /* a chapter opens at the head of the page and its first section follows on
+     the same page: the opener is kept compact, its quote and introduction run
+     the full width of the text block */
+  .bk-open { margin-bottom: var(--g3); padding-top: var(--g2); }
+  .bk-open__k { margin-bottom: var(--g2); }
+  .book .fieldnote { max-width: none; padding: 0; margin: var(--g3) 0 var(--g3); }
+  .book .bk-intro { margin: var(--g3) 0 var(--g4); }
+  .book .bk-mtn__s { margin-top: var(--g3); }
+  .book .bk-plate__facts { margin-top: var(--g3); }
+  /* a shape's distance and climb stay on one line under it */
+  .book .yslope__v { white-space: nowrap; font-size: 0.86em; }
   .bk-year { break-before: auto; margin-top: var(--g6); }
   .bk-year__n { font-size: var(--t8); }
   /* the prologue and epilogue set one step of phi above the chapters' text */
@@ -399,6 +410,11 @@
   .book .sgrid > .ev-show:not(.ev-show--wide) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .book .ev-res th, .book .ev-res td { padding-top: 0.38rem; padding-bottom: 0.38rem; }
   .book .ev-board__t th, .book .ev-board__t td { padding-top: 0.42rem; padding-bottom: 0.42rem; }
+  /* in the book the two wide charts sit beside their reading too, like every
+     other case, so each case keeps to its one page */
+  .book .sgrid > .ev-show--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .book .sgrid > .ev-show--wide > .ev-fig { grid-column: 1; }
+  .book .sgrid > .ev-show--wide > .ev-read { grid-column: 2; column-count: 1; border-top: 0; padding-top: 0; border-left: 1.5px solid var(--accent); padding-left: var(--sp-4); margin-top: 1.6rem; }
   .book hr.rule { display: none; }
   .book .sgrid > .sgrid__head { border-top: 1px solid var(--rule); padding-top: var(--sp-4); }
   .book .bk-yr .sgrid.yis-top > .sgrid__head, .book .yis-top > .sgrid__head { border-top: 0; padding-top: 0; }
