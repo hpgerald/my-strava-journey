@@ -1,0 +1,18 @@
+date,stops,night,planned,source_page
+2026-12-11,Dar es Salaam>T6>Mtama,Mtama,0,The field trip
+2026-12-12,Mtama>Masasi>T4>Masasi>Vikindu,Vikindu,0,The field trip
+2026-12-13,Vikindu>Dar es Salaam>Bagamoyo>Msata>Msoga>Msolwa>Morogoro>Dodoma,Dodoma,0,The field trip
+2026-12-14,Dodoma>T7>Dodoma,Dodoma,0,The field trip
+2026-12-15,Dodoma>Singida>Nzega>T11>Kahama,Kahama,0,The field trip
+2026-12-16,Kahama>T8>Kahama>Nyakanazi>Kayanga,Kayanga,0,The field trip
+2026-12-17,Kayanga>T2>Kayanga>Biharamulo>Chato>Geita,Geita,0,The field trip
+2026-12-18,Geita>Nyehunge>T10>Nyehunge>Sengerema>Mwanza>Magu>T12>Lamadi>Bunda>Musoma,Musoma,0,The field trip
+2026-12-19,Musoma>T5>Musoma,Musoma,0,The field trip
+2026-12-20,,Musoma,0,The field trip
+2026-12-21,Musoma>Tarime>Utegi>T9>Utegi>Musoma>Bunda>Lamadi>Bariadi,Bariadi,0,The field trip
+2026-12-22,Bariadi>Maswa>Shinyanga>Nzega>T3>Tabora,Tabora,0,The field trip
+2026-12-23,Tabora>Itigi>Manyoni>Dodoma>Iringa,Iringa,0,The field trip
+2026-12-24,Iringa>Makambako>Uyole>T1>Uyole>Makambako>Iringa,Iringa,0,The field trip
+2026-12-25,,Iringa,0,The field trip
+2026-12-26,Iringa>Mikumi>Morogoro,Morogoro,0,The field trip
+2026-12-27,Morogoro>Msolwa>Msoga>Bagamoyo>Dar es Salaam,Dar es Salaam,1,The field trip
