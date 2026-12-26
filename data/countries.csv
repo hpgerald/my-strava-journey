@@ -1,5 +1,5 @@
 country,iso_code,activities,distance_km,moving_time_h,elevation_m,first_activity_date,source_page
-Tanzania,TZA,1123,6074.8,1501.3,82425,2019-08-17,Strava GPS + point-in-polygon (Natural Earth admin-0)
+Tanzania,TZA,1132,6112.2,1510.9,82808,2019-08-17,Strava GPS + point-in-polygon (Natural Earth admin-0)
 Indoor / no GPS,,911,7158.2,850,144,2019-08-18,Strava GPS + point-in-polygon (Natural Earth admin-0)
 Kenya,KEN,32,98.2,36.7,1625,2020-07-07,Strava GPS + point-in-polygon (Natural Earth admin-0)
 Malawi,MWI,21,41.5,14.1,544,2024-10-20,Strava GPS + point-in-polygon (Natural Earth admin-0)
