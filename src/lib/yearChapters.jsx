@@ -5,6 +5,7 @@ import { RaceCountdown } from '../charts/KiliHalf.jsx'
 import { BestDay } from '../charts/YearSet.jsx'
 import { YearMoments, Ladder, StreakCal, SlopeCards, DayStack, KitBars, Profile, SilenceBand, DotRows, RaceStrip, KudosDots, RainDays, MarkLines, dayLabel } from '../charts/YearKit.jsx'
 import HBars from '../charts/HBars.jsx'
+import TripMap from '../charts/TripMap.jsx'
 import { racesOf } from './races.js'
 import { buildCountdown } from './countdown.js'
 import { streakGoal } from './streakTarget.js'
@@ -570,7 +571,7 @@ const BUILD = {
   },
 
   // ================================================================ 2026
-  2026: ({ Y, acts, all, s, kili, rk, geo }) => {
+  2026: ({ Y, acts, all, s, kili, rk, geo, trip }) => {
     const last = ctxLast(all)
     const goal = streakGoal(new Set(all.map(d10)))
     const SO = last < `${Y}-12-31` ? ' so far' : ''
@@ -732,8 +733,48 @@ const BUILD = {
         cap: 'Each bar is a day of the building week, taller for more kilometres. A day with only a short session shows as a thin line.',
         node: <YearMoments acts={all} fromISO={`${Y}-10-06`} toISO={`${Y}-10-13`} showList={false} events={[]} aria={`Every day from 4 to 17 October ${Y}, the days I built this site.`} />,
       } : null,
+      fieldTrip({ Y, all, trip }),
     ]
   },
+}
+
+// The field trip of December 2026: twelve field teams visited by 4x4, with an
+// outing on every day of the road. The words are mine; the numbers come from
+// the trip tables and the roads drawn by scripts/build_trip_routes.py.
+function fieldTrip({ Y, all, trip }) {
+  if (Y !== 2026 || !trip || !trip.places.length || !trip.days.length) return null
+  const { places, walks, routes } = trip
+  const days = trip.days.filter((d) => d.planned !== '1')
+  const at = Object.fromEntries(places.map((p) => [p.place, p]))
+  const facs = places.filter((p) => p.kind === 'facility')
+  const first = days[0].date, last = days[days.length - 1].date
+  const lines = ((routes && routes.features) || []).filter((f) => !f.properties.planned)
+  const kmDriven = lines.reduce((t, f) => t + (Number(f.properties.km) || 0), 0)
+  const regions = new Set(days.flatMap((d) => (d.stops ? d.stops.split('>') : [d.night])).map((n) => at[n] && at[n].region).filter(Boolean))
+  const tripActs = inRange(all, first, last).filter(isFoot)
+  const walked = new Set(tripActs.map(d10))
+  const everyDay = days.every((d) => walked.has(d.date))
+  const xmas = inRange(all, `${Y}-12-25`, `${Y}-12-25`).filter(isFoot)
+  const shortest = tripActs.reduce((b, a) => (!b || kmOf(a) < kmOf(b) ? a : b), null)
+  const dd = (iso) => parseInt(iso.slice(8), 10)
+  return {
+    id: 'fieldtrip', k: 'On the road', t: everyDay ? 'Twelve teams, and a walk every day.' : 'Twelve teams on the road.',
+    p: [
+      `${everyDay ? 'I walked every day of the trip, even on the long roads. ' : ''}From ${dd(first)} to ${dd(last)} December I travelled ${kmDriven ? `${n0(kmDriven)} km ` : ''}by 4x4 to visit ${facs.length === 12 ? 'twelve' : n0(facs.length)} field teams doing a health facility assessment, 248 facilities in all. The teams moved around their regions, so in each region I checked the roster to find where they were, and went to them.`,
+      `The hardest day was Mtama to Masasi, then back up the coast to Vikindu. ${shortest ? `Some days the walk was only ${k1(kmOf(shortest))} km, a few times at the hospital itself, and it still kept the streak. ` : ''}I liked the new regions and the time I spent in each, whatever the distance and the workload.${xmas.length ? ` On Christmas I walked ${k1(sumKm(xmas))} km in Iringa, through the Gangilonga area and its beautiful trees.` : ''} Safari ni hatua, a journey is made of steps.`,
+    ],
+    facts: [
+      kmDriven ? { l: 'km on the road, by 4x4', v: n0(kmDriven), hot: true } : null,
+      { l: 'days away', v: n0(days.length), hot: !kmDriven },
+      { l: 'regions on the way', v: n0(regions.size) },
+      { l: 'teams visited', v: n0(facs.length) },
+      { l: 'outings on foot', v: n0(tripActs.length) },
+      { l: 'km on foot', v: k1(sumKm(tripActs)) },
+    ].filter(Boolean),
+    cap: 'The black line is the road I drove. Each square is a team I visited, and each orange dot is where I walked, bigger for more kilometres. The darker regions are where the teams worked.',
+    wide: true,
+    node: <TripMap places={places} days={trip.days} walks={walks} routes={routes} aria={`The field trip of December ${Y} on a map of Tanzania: the roads driven, the ${facs.length} teams visited and my outings on the way.`} />,
+  }
 }
 
 // the last day in the log

@@ -757,3 +757,37 @@ a.yis-cta__btn { display: inline-block; text-decoration: none; }
 /* Environment: its sections follow the page opener directly, so the first
    one needs no rule above it */
 .env > hr:first-child { display: none; }
+
+/* ---- the field trip of December 2026: the map and the days ---- */
+.tmap { width: 100%; }
+.tmap__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5) var(--grid-gap); }
+@media (min-width: 64rem) {
+  .tmap__body { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); align-items: stretch; }
+  .tmap__body > .tdays { margin: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n, 16), minmax(0, 1fr)); grid-auto-flow: row; align-self: stretch; }
+  .tmap__body > .tdays li { align-items: center; }
+}
+.tmap__key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0 0 var(--sp-3); padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--fg-muted); }
+.tmap__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.tmap__key i { display: inline-block; }
+.tmap__k-road { width: 1.4rem; height: 2px; background: var(--ink); }
+.tmap__k-fac { width: 0.55rem; height: 0.55rem; background: var(--paper); border: 1.5px solid var(--ink); }
+.tmap__k-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); }
+.tmap__svg { display: block; overflow: visible; }
+.tmap__regions path { fill: var(--grey-06); stroke: var(--paper); stroke-width: 0.8; }
+.tmap__regions path.is-work { fill: var(--grey-15); }
+.tmap__roads path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tmap__planned path { fill: none; stroke: var(--grey-45); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.tmap__facs rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.tmap__dots circle { fill: var(--accent); fill-opacity: 0.9; stroke: var(--paper); stroke-width: 1; }
+.tmap__labels text { font-family: var(--font-sans); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.tmap__lead { stroke: var(--grey-45); stroke-width: 0.6; }
+.tmap__t { font-size: 11px; font-weight: 700; fill: var(--ink); }
+.tmap__town { font-size: 10.5px; fill: var(--fg-muted); }
+@media (max-width: 34.999rem) { .tmap__t { font-size: 9px; } .tmap__town { font-size: 8.5px; } .tmap__key { flex-direction: column; } }
+
+.tdays { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 8), auto); grid-auto-flow: column; column-gap: var(--grid-gap); border-top: 1px solid var(--rule-faint); }
+.tdays li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: var(--sp-3); align-items: baseline; padding: 0.42rem 0; border-bottom: 1px solid var(--rule-faint); font-size: var(--fs-sm); }
+.tdays__d { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.tdays__k { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+@media (max-width: 47.999rem) { .tdays { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
+.book .tmap__more { display: none; }

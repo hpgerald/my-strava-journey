@@ -14,6 +14,7 @@ import { YEAR_NOTES, YEAR_PHOTOS } from '../lib/yearNotes.js'
 import { YearRing, RankBoard } from '../charts/YearSet.jsx'
 import { YearMoments } from '../charts/YearKit.jsx'
 import RadialHours from '../charts/RadialHours.jsx'
+import { useJson } from '../charts/TripMap.jsx'
 import TzShare from '../charts/TzShare.jsx'
 import YearVsPrev, { vsPrevTitle } from '../charts/YearVsPrev.jsx'
 import { Reveal } from '../components/Reveal.jsx'
@@ -56,6 +57,11 @@ export default function YearInSport({ year: bookYear } = {}) {
   const weatherRows = useTable('weather_days')
   const heatRows = useTable('weather_heat')
   const gearRows = useTable('gear')
+  // the field trip of December 2026: its places, its days, its outings and its roads
+  const tripPlaces = useTable('trip_places')
+  const tripDays = useTable('trip_days')
+  const tripWalks = useTable('trip_walks')
+  const tripRoutes = useJson('data/trip_routes.geojson')
   const { prev, next } = useSectionPaging('/year-in-sport')
 
   const years = useMemo(
@@ -187,7 +193,7 @@ export default function YearInSport({ year: bookYear } = {}) {
   let secN = 0
   const num = () => ++secN
   const NOTE = YEAR_NOTES[Y] || {}
-  const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, heat: heatRows, gear: gearRows })
+  const CH = yearChapters({ Y, acts: yearActs, all: activities, geo: geoByKey, s, allStats, kili: kiliRows, course: courseRows, rk, ulu, weather: weatherRows, heat: heatRows, gear: gearRows, trip: { places: tripPlaces, days: tripDays, walks: tripWalks, routes: tripRoutes } })
   const Sec = ({ n, id, k, title: title0, text: text0, facts, cap, wide, side, more, one, children }) => {
     const o = NOTE[id.replace(/^ys-/, '')] || {}
     const title = noteOf(o.t) || title0, text0b = (Array.isArray(o.p) ? o.p : null) || text0 || []

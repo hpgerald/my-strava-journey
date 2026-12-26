@@ -33,4 +33,7 @@ export const CSV_FILES = [
   'yearly_totals',
   'weather_days',
   'weather_months',
+  'trip_places',
+  'trip_days',
+  'trip_walks',
 ]

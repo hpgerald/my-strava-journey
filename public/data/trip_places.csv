@@ -1,0 +1,51 @@
+place,kind,region,lat,lng,team,facility,council,visit_date,source_page
+T6,facility,Lindi,-10.29668,39.37393,T6,St. Walburge Hospital,Mtama DC,2026-12-11,The field trip
+T4,facility,Mtwara,-10.92411,39.04034,T4,Masasi District Hospital,Masasi DC,2026-12-12,The field trip
+T7,facility,Dodoma,-6.23031,35.84789,T7,Benjamin Mkapa Hospital,Dodoma CC,2026-12-14,The field trip
+T11,facility,Shinyanga,-3.87572,32.78107,T11,Kagongwa Health Centre,Kahama TC,2026-12-15,The field trip
+T8,facility,Shinyanga,-4.00389,32.23099,T8,Bulungwa Health Centre,Ushetu DC,2026-12-16,The field trip
+T2,facility,Kagera,-1.48068,30.88856,T2,Nkwenda Health Centre,Kyerwa DC,2026-12-17,The field trip
+T10,facility,Mwanza,-2.43148,32.12098,T10,Mwangika Health Centre,Buchosa DC,2026-12-18,The field trip
+T12,facility,Simiyu,-2.36738,33.59414,T12,Busega District Hospital,Busega DC,2026-12-18,The field trip
+T5,facility,Mara,-1.50453,33.80515,T5,Nyasho Health Centre,Musoma MC,2026-12-19,The field trip
+T9,facility,Mara,-1.15368,34.03075,T9,Shirati KMT Hospital,Rorya DC,2026-12-21,The field trip
+T3,facility,Tabora,-5.22344,33.02460,T3,Igalula Health Centre,Uyui DC,2026-12-22,The field trip
+T1,facility,Mbeya,-8.93104,33.31103,T1,Mbalizi Hospital,Mbeya DC,2026-12-24,The field trip
+Dar es Salaam,town,Dar es Salaam,-6.8464,39.2450,,,,,The field trip
+Mtama,town,Lindi,-10.3020,39.3682,,,,,The field trip
+Masasi,town,Mtwara,-10.7246,38.7998,,,,,The field trip
+Vikindu,town,Pwani,-7.0069,39.3083,,,,,The field trip
+Bagamoyo,town,Pwani,-6.4422,38.9062,,,,,The field trip
+Msata,town,Pwani,-6.3322,38.3904,,,,,The field trip
+Msoga,town,Pwani,-6.5549,38.3179,,,,,The field trip
+Msolwa,town,Pwani,-6.6257,38.2660,,,,,The field trip
+Morogoro,town,Morogoro,-6.8162,37.6694,,,,,The field trip
+Dodoma,town,Dodoma,-6.1791,35.7468,,,,,The field trip
+Singida,town,Singida,-4.8196,34.7498,,,,,The field trip
+Nzega,town,Tabora,-4.2117,33.1833,,,,,The field trip
+Kahama,town,Shinyanga,-3.8290,32.6012,,,,,The field trip
+Nyakanazi,town,Kagera,-3.0360,31.2203,,,,,The field trip
+Kayanga,town,Kagera,-1.5303,31.1511,,,,,The field trip
+Biharamulo,town,Kagera,-2.6319,31.3089,,,,,The field trip
+Chato,town,Geita,-2.6390,31.7656,,,,,The field trip
+Geita,town,Geita,-2.8708,32.2341,,,,,The field trip
+Nyehunge,town,Mwanza,-2.5247,32.2984,,,,,The field trip
+Sengerema,town,Mwanza,-2.6876,32.6205,,,,,The field trip
+Mwanza,town,Mwanza,-2.5197,32.9014,,,,,The field trip
+Magu,town,Mwanza,-2.6110,33.3848,,,,,The field trip
+Lamadi,town,Simiyu,-2.2449,33.8513,,,,,The field trip
+Bunda,town,Mara,-2.0232,33.8719,,,,,The field trip
+Musoma,town,Mara,-1.4998,33.8083,,,,,The field trip
+Tarime,town,Mara,-1.3494,34.3746,,,,,The field trip
+Utegi,town,Mara,-1.3159,34.2157,,,,,The field trip
+Bariadi,town,Simiyu,-2.8035,33.9870,,,,,The field trip
+Maswa,town,Simiyu,-3.2041,33.7640,,,,,The field trip
+Shinyanga,town,Shinyanga,-3.6562,33.4271,,,,,The field trip
+Tabora,town,Tabora,-5.0202,32.8098,,,,,The field trip
+Itigi,town,Singida,-5.7023,34.4986,,,,,The field trip
+Manyoni,town,Singida,-5.7460,34.8331,,,,,The field trip
+Iringa,town,Iringa,-7.7789,35.6971,,,,,The field trip
+Makambako,town,Njombe,-8.8440,34.8230,,,,,The field trip
+Uyole,town,Mbeya,-8.9225,33.5317,,,,,The field trip
+Mbeya,town,Mbeya,-8.9065,33.4687,,,,,The field trip
+Mikumi,town,Morogoro,-7.4049,36.9770,,,,,The field trip

@@ -56,6 +56,8 @@ const env = { STRAVA_RAW: path.resolve(raw) }
 run(python, ['scripts/rebuild_from_raw.py'], env)
 run(python, ['scripts/apply_foot_only.py'])
 run(python, ['scripts/build_derived.py'])
+// the field trip of December 2026: each outing placed at its town
+run(python, ['scripts/build_trip_walks.py', path.resolve(raw)])
 if (flag('--weather')) run(python, ['scripts/build_weather.py'])
 run(python, ['scripts/build_weather_days.py'])
 run(python, ['scripts/sanitize_public_data.py'])

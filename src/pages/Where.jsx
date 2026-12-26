@@ -19,6 +19,7 @@ import StackCols from '../charts/StackCols.jsx'
 import PairBars from '../charts/PairBars.jsx'
 import CumLine from '../charts/CumLine.jsx'
 import RainMonths from '../charts/RainMonths.jsx'
+import TripMap, { useJson } from '../charts/TripMap.jsx'
 import { useTable } from '../context/DataContext.jsx'
 import { useSectionPaging, useSectionJump } from '../lib/sections.js'
 import { slugify } from '../lib/slug.js'
@@ -72,6 +73,10 @@ export default function Where() {
   const geoRows = useTable('activity_geo')
   const wxDays = useTable('weather_days')
   const wxMonths = useTable('weather_months')
+  const tripPlaces = useTable('trip_places')
+  const tripDays = useTable('trip_days')
+  const tripWalks = useTable('trip_walks')
+  const tripRoutes = useJson('data/trip_routes.geojson')
   useSectionJump()
   const { cur, prev, next } = useSectionPaging('/where')
   const P = useMemo(() => (activities.length && geoRows.length ? buildPlaceReport(activities, geoRows) : null), [activities, geoRows])
@@ -484,6 +489,55 @@ export default function Where() {
             ]}
           source="Activity Log and Strava GPS start points · first outing in each region"
         />
+
+        {/* ===== 4b. the field trip of December 2026 ===== */}
+        {(() => {
+          const run = tripDays.filter((d) => d.planned !== '1')
+          if (!tripPlaces.length || !run.length) return null
+          const from = run[0].date, to = run[run.length - 1].date
+          const fresh = disc.filter((d) => d.date.slice(0, 10) >= from && d.date.slice(0, 10) <= to).map((d) => d.region)
+          if (!fresh.length) return null
+          const facs = tripPlaces.filter((p) => p.kind === 'facility')
+          const atP = Object.fromEntries(tripPlaces.map((p) => [p.place, p]))
+          const firstKm = fresh.map((rg) => tripWalks.filter((x) => atP[x.place] && atP[x.place].region === rg).sort((a, b) => (a.date < b.date ? -1 : 1))[0]).filter(Boolean).map((w) => Number(w.distance_km) || 0)
+          return (
+            <>
+              <hr className="rule rule--faint" />
+              <section className="sgrid" aria-labelledby="wh-trip">
+                <div className="sgrid__head">
+                  <Eyebrow>{`${num()} · One trip`}</Eyebrow>
+                  <h2 id="wh-trip" className="section-head__title">{`One trip, ${word(fresh.length)} new regions.`}</h2>
+                </div>
+                <div className="sgrid__lead">
+                  <Reveal as="p" className="sgrid__statement">
+                    {`${cap(word(fresh.length))} of my ${word(newLast.n)} new regions in ${lastYear} came on one trip in December: ${word(run.length)} days by 4x4 to visit ${facs.length === 12 ? 'twelve' : facs.length} field teams, from Lindi in the south up to Mara, then down to Mbeya. The first walk in each was short, between ${Math.min(...firstKm).toFixed(1)} and ${Math.max(...firstKm).toFixed(1)} km, but it counts.`}
+                  </Reveal>
+                </div>
+                <TripMap places={tripPlaces} days={tripDays} walks={tripWalks} routes={tripRoutes} aria={`The field trip of December ${lastYear}: the roads driven, the teams visited and my outings, with ${fresh.length} regions new to me.`}
+                  side={(() => {
+                    // the first outing in each new region, where and when
+                    const at = Object.fromEntries(tripPlaces.map((p) => [p.place, p]))
+                    const firsts = fresh.map((rg) => {
+                      const w = tripWalks.filter((x) => at[x.place] && at[x.place].region === rg).sort((a, b) => (a.date < b.date ? -1 : 1))[0]
+                      return w ? { rg, w, where: at[w.place].kind === 'facility' ? at[w.place].facility : w.place } : null
+                    }).filter(Boolean)
+                    return (
+                      <ol className="tdays" style={{ '--rows': Math.ceil(firsts.length / 2), '--n': firsts.length }}>
+                        {firsts.map(({ rg, w, where }) => (
+                          <li key={rg}>
+                            <span className="tdays__d">{Number(w.date.slice(8))} Dec</span>
+                            <span className="tdays__r"><b>{rg}</b>{rg === where ? '' : `, ${where}`}</span>
+                            <span className="tdays__k">{`${(Number(w.distance_km) || 0).toFixed(1)} km`}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    )
+                  })()} />
+                <p className="sgrid__note tmap__more"><Link to="/year-in-sport/2026">The whole trip, day by day, in the 2026 Year in Sport →</Link></p>
+              </section>
+            </>
+          )
+        })()}
 
         {/* ===== 5. abroad ===== */}
         <hr className="rule rule--faint" />
