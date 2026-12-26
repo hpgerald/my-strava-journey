@@ -69,6 +69,7 @@ def build_row(r):
         "_country_raw": (r.get('start_country') or "").strip(),
         "_locality": (r.get('start_locality') or "").strip(),
         "_has_gps": 1 if (lat and lng) else 0,
+        "_ll": (float(lat), float(lng)) if (lat and lng) else None,
     }
 
 rows = [build_row(r) for r in csv.DictReader(open(RAW))]
@@ -140,13 +141,33 @@ except (OSError, KeyError, ValueError):
     pass
 COUNTRY_MAP = {"RSA": "South Africa", "TZ": "Tanzania", "KE": "Kenya"}
 def map_country(sc): return COUNTRY_MAP.get(sc, sc)
-def resolve_region(loc):
-    if not loc: return "Unknown"
-    base = re.sub(r"\s+(Region|National Park|City)$", "", loc).strip()
+# the region outlines, to place a start point whose locality is a town name
+# (Strava gives "Uyole" for a walk in Mbeya, for example)
+try:
+    with open(os.path.join(OUT, "tz_regions.geojson"), encoding="utf-8") as _f:
+        REGION_SHAPES = [(ft["properties"]["region"], ft["geometry"]) for ft in _json.load(_f)["features"] if ft["properties"].get("region")]
+except (OSError, KeyError, ValueError, NameError):
+    REGION_SHAPES = []
+def _in_ring(x, y, ring):
+    inside = False
+    for i in range(len(ring)):
+        x1, y1 = ring[i][0], ring[i][1]; x2, y2 = ring[i - 1][0], ring[i - 1][1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: inside = not inside
+    return inside
+def region_at(ll):
+    if not ll: return ""
+    lat, lng = ll
+    for name, geom in REGION_SHAPES:
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        for poly in polys:
+            if _in_ring(lng, lat, poly[0]) and not any(_in_ring(lng, lat, h) for h in poly[1:]): return name
+    return ""
+def resolve_region(loc, ll=None):
+    base = re.sub(r"\s+(Region|National Park|City)$", "", loc or "").strip()
     if base in DAR_SUBURBS: return "Dar es Salaam"
     if base in REGION_SET: return base
     if loc in REGION_SET: return loc
-    return "Unknown"
+    return region_at(ll) or "Unknown"
 
 cur_geo = {g['activity_key']: g for g in read("activity_geo.csv")}
 GEOCOLS = ["activity_key", "date", "sport", "country", "region", "has_gps", "interior", "source_page"]
@@ -161,7 +182,7 @@ for r in rows:
     else:
         if r['_has_gps'] and r['_country_raw']:
             country = map_country(r['_country_raw'])
-            region = resolve_region(r['_locality']) if country == "Tanzania" else ""
+            region = resolve_region(r['_locality'], r.get('_ll')) if country == "Tanzania" else ""
             geo_out.append({"activity_key": k, "date": r['date'][:10], "sport": r['sport_type'],
                 "country": country, "region": region, "has_gps": "1", "interior": "1", "source_page": GSRC})
         else:
