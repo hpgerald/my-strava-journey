@@ -311,7 +311,7 @@ export default function Goals() {
               title='Close, but not yet.'
               statement={<>
                 {cur.walk.closed == null && cur.partial && W.target - cur.walk.total < 150 ? `Walking needs only ${n0(W.target - cur.walk.total)} km more, so the climb is the ring in doubt. ` : ''}If I keep
-                to my average, I will finish {S.perDay >= S.needPerDay ? 'just over' : 'just short'}. I played out the
+                to my average, I will finish {(() => { const proj = cur.elev.total + S.perDay * G.daysLeft, gap = Math.abs(proj - E.target) / E.target; return proj >= E.target ? (gap < 0.05 ? 'just over' : 'over') : (gap < 0.05 ? 'just short' : 'short of it') })()}. I played out the
                 rest of the year many times, using my own days of {cur.year} picked at random, to see how often it gets there.
                 Since 1 {MONTH[m0]} I have climbed only {n0(recentRate)} m a day. Lately I have chosen walking, for the enjoyment and
                 to build perseverance, and the climbing has slowed with it.
@@ -338,22 +338,22 @@ export default function Goals() {
                 title: `Metres climbed each month of ${cur.year}`,
                 node: (
                   <ColBars
-                    items={curMonths.map((m) => ({ label: m.short, short: m.short.slice(0, 1), value: m.v, display: m.v >= 1000 ? `${(m.v / 1000).toFixed(1)}k` : n0(m.v), tone: m.partial ? 'quiet' : m.v >= needMonth ? 'big' : 'mid' }))}
-                    max={Math.max(needMonth, ...curMonths.map((m) => m.v)) * 1.15}
+                    items={curMonths.map((m) => ({ label: m.short, short: m.short.slice(0, 1), value: m.v, display: m.v >= 1000 ? `${(m.v / 1000).toFixed(1)}k` : n0(m.v), tone: m.partial ? 'quiet' : G.daysLeft >= 31 && m.v >= needMonth ? 'big' : 'mid' }))}
+                    max={Math.max(G.daysLeft >= 31 ? needMonth : 0, ...curMonths.map((m) => m.v)) * 1.15}
                     ticks={[0, 1000, 2000, 3000, 4000]} tickFmt={(v) => (v ? `${v / 1000}k` : '0')}
-                    refLine={{ value: needMonth, label: `needed a month from here, ${n0(needMonth)} m`, short: `needed, ${n0(needMonth)} m` }}
+                    refLine={G.daysLeft >= 31 ? { value: needMonth, label: `needed a month from here, ${n0(needMonth)} m`, short: `needed, ${n0(needMonth)} m` } : null}
                     yCap="metres climbed &uarr;"
-                    aria={`Metres climbed on foot each month of ${cur.year}: ${curMonths.map((m) => `${m.label} ${n0(m.v)} m`).join(', ')}. About ${n0(needMonth)} m a month is needed from here.`}
+                    aria={`Metres climbed on foot each month of ${cur.year}: ${curMonths.map((m) => `${m.label} ${n0(m.v)} m`).join(', ')}. ${G.daysLeft >= 31 ? ` About ${n0(needMonth)} m a month is needed from here.` : ''}`}
                   />
                 ),
               }}
               read={[
               `I played out the rest of the year ${n0(S.finals.length)} times, each time picking days at random from my own days of ${cur.year}, and noted where the climb would finish. Each bar counts the finishes in that band. The dashed line is the target, and the orange bars are the finishes that reach it.`,
-              'The metres I climbed in each month of this year. The dashed line is what I need each month from here to reach the target, and the grey bar is the month still running.',
+              G.daysLeft >= 31 ? 'The metres I climbed in each month of this year. The dashed line is what I need each month from here to reach the target, and the grey bar is the month still running.' : 'The metres I climbed in each month of this year. The grey bar is the month still running.',
             ]}
               story={[
               `The months show why the ring is still open. ${bigMonths.length ? `${bigMonths.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' and $1')} each gave more than 3,000 m.` : ''} Then ${lateMonths.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' and $1')} gave ${n0(lateSum)} m together.`,
-              'To close it, I need the climbing of my good months back in the weeks that are left. That means more trips to the hills, and the next weeks will decide it.',
+              G.daysLeft >= 14 ? 'To close it, I need the climbing of my good months back in the weeks that are left. That means more trips to the hills, and the next weeks will decide it.' : `With only ${word(G.daysLeft)} ${G.daysLeft === 1 ? 'day' : 'days'} left, this ring stays open in ${cur.year}.`,
             ]}
               source={`Activity Log · climb on foot each day of ${cur.year}, resampled ${n0(S.finals.length)} times with a fixed seed`}
             />
