@@ -17,7 +17,8 @@ import { motionOK } from '../motion/env.js'
 //   - beside the map, the days in order. Pointing at a day anywhere (a line,
 //     a number, a bar, a row) lights it up everywhere and shows what happened;
 //     a click keeps it lit.
-// In the book everything is drawn at once and the notes carry the story.
+// In the book the map is drawn still and plain (no day numbers or notes: the
+// page is small, and the days list and the strip tell the days).
 // props: places, days, walks (trip tables), routes (trip_routes.geojson), aria,
 //   side (optional list to set beside the map in place of the days)
 const BASE = import.meta.env.BASE_URL
@@ -38,12 +39,12 @@ export function useJson(path) {
 
 // the neighbours, the lakes and the ocean, named where there is room
 const CONTEXT = [
-  ['KENYA', 37.4, -0.72], ['UGANDA', 30.9, -0.72], ['RWANDA', 29.75, -1.95], ['BURUNDI', 29.75, -3.55], ['DR CONGO', 29.4, -8.2],
+  ['KENYA', 37.4, -0.86], ['UGANDA', 30.9, -0.86], ['RWANDA', 29.75, -1.95], ['BURUNDI', 29.75, -3.55], ['DR CONGO', 29.4, -8.2],
   ['ZAMBIA', 31.3, -9.75], ['MALAWI', 33.55, -10.55], ['MOZAMBIQUE', 37.4, -11.95],
 ]
-const WATER = [['Lake Victoria', 32.9, -0.72], ['Lake Tanganyika', 29.95, -5.6], ['Lake Nyasa', 34.6, -11.0], ['Indian Ocean', 40.3, -7.6]]
+const WATER = [['Lake Victoria', 32.75, -1.2], ['Lake Tanganyika', 29.95, -5.6], ['Lake Nyasa', 34.6, -11.0], ['Indian Ocean', 40.3, -7.6]]
 // a context label kept inside the map, however narrow
-const ctxX = (x, text, fs, W) => { const w = text.length * fs * 0.62; return Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)) }
+const ctxX = (x, text, fs, W, caps) => { const w = text.length * fs * (caps ? 0.8 : 0.62); return Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)) }
 
 export default function TripMap({ places, days, walks, routes, aria, side }) {
   const book = useBook()
@@ -56,6 +57,8 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   const [sel, setSel] = useState(null) // a date kept lit by a click
   const [tip, setTip] = useState(null) // { x, y, html }
   const animate = !book && motionOK()
+  const [phase, setPhase] = useState('play') // 'reset' clears the roads at once, 'play' draws them day by day
+  const replay = () => { setSel(null); hide(); setPhase('reset'); requestAnimationFrame(() => requestAnimationFrame(() => setPhase('play'))) }
 
   const geo = useMemo(() => {
     if (!regions || !regions.features.length) return null
@@ -69,7 +72,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   }, [regions])
 
   const W = Math.max(280, width)
-  const narrow = W < 560
+  const narrow = !book && W < 560
   const H = geo ? Math.round(((geo.y1 - geo.y0) / (geo.x1 - geo.x0)) * W) : Math.round(W * 0.97)
   const px = (lo) => ((lo - geo.x0) / (geo.x1 - geo.x0)) * W
   const py = (la) => ((geo.y1 - la) / (geo.y1 - geo.y0)) * H
@@ -95,7 +98,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
     return Object.values(m).filter((d) => at[d.place]).sort((a, b) => b.km - a.km)
   }, [walks, at])
   const maxKm = Math.max(1, ...dots.map((d) => d.km))
-  const rOf = (km) => (narrow ? 2.4 : 3.2) + Math.sqrt(km / maxKm) * (narrow ? 8 : 13)
+  const rOf = (km) => (narrow || book ? 2.4 : 3.2) + Math.sqrt(km / maxKm) * (narrow || book ? 8 : 13)
 
   // the day lit now: a pointer wins over a click
   const lit = hover && hover.date ? hover.date : sel
@@ -139,7 +142,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   // labels, placed one by one where they do not cover another
   const labels = useMemo(() => {
     if (!geo) return []
-    const fs = narrow ? 9 : 11
+    const fs = narrow ? 9 : book ? 14 : 11 // the book raises small labels for print, so it keeps more room
     const boxes = []
     const out = []
     const hit = (b) => boxes.some((o) => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h)
@@ -162,7 +165,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
     const towns = [...new Set([run[0] && stopsOf(run[0])[0], ...run.map((d) => d.night)])].filter((n) => n && at[n])
     for (const n of towns) { const p = at[n], d = dots.find((x) => x.place === n); put(n, px(Number(p.lng)), py(Number(p.lat)), 'tmap__town', d ? rOf(d.km) + 3 : 5) }
     // a number on each day's line, where it does not sit on another label
-    if (!narrow) {
+    if (!narrow && !book) {
       for (const f of legs) {
         if (f.properties.km < 60) continue
         const c = f.geometry.coordinates
@@ -184,7 +187,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   // the days worth a note, from the data: the longest, the day of two teams,
   // and the longest walk of the trip
   const notes = useMemo(() => {
-    if (!geo || narrow || !legs.length) return []
+    if (!geo || narrow || book || !legs.length) return []
     const longest = legs.reduce((b, f) => (f.properties.km > b.properties.km ? f : b), legs[0])
     const two = run.find((d) => stopsOf(d).filter((s) => at[s] && at[s].kind === 'facility').length >= 2)
     const bestWalk = walks.reduce((b, w) => (!b || Number(w.distance_km) > Number(b.distance_km) ? w : b), null)
@@ -199,17 +202,24 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   }, [geo, W, H, routes, walks, days])
 
   const line = (f) => f.geometry.coordinates.map(([lo, la], i) => `${i ? 'L' : 'M'}${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join('')
-  const drawn = !animate || inView
+  const drawn = !animate || (inView && phase === 'play')
   const dim = (iso) => (lit && iso !== lit ? ' is-dim' : lit === iso ? ' is-lit' : '')
 
   return (
     <div className={`tmap${lit ? ' has-lit' : ''}`} ref={root}>
-      <ul className="tmap__key" aria-hidden="true">
-        <li><i className="tmap__k-road" />the road by 4×4, pale to dark as the days go on</li>
-        <li><i className="tmap__k-fac" />a team visited</li>
-        <li><i className="tmap__k-dot" />my outings, bigger for more km</li>
-        <li><i className="tmap__k-work" />regions where a team worked</li>
-        <li><i className="tmap__k-way" />on the way</li>
+      <ul className="tmap__key">
+        <li aria-hidden="true"><i className="tmap__k-road" />the road by 4×4, pale to dark as the days go on</li>
+        <li aria-hidden="true"><i className="tmap__k-fac" />a team visited</li>
+        <li aria-hidden="true"><i className="tmap__k-dot" />my outings, bigger for more km</li>
+        <li aria-hidden="true"><i className="tmap__k-work" />regions where a team worked</li>
+        <li aria-hidden="true"><i className="tmap__k-way" />on the way</li>
+        {animate ? (
+          <li className="tmap__replay">
+            <button type="button" onClick={replay} aria-label="Replay the trip on the map" title="Replay the trip">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" /><path d="M4.4 1.9v2.8h2.8" /></svg>
+            </button>
+          </li>
+        ) : null}
       </ul>
       <div className="tmap__body">
         <div className="tmap__map" ref={ref} onMouseLeave={hide}>
@@ -229,12 +239,12 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
                 </g>
                 <g className="tmap__lakes" aria-hidden="true">{(lakes ? lakes.features : []).map((f) => <path key={f.properties.name} d={polyPath(f.geometry)} />)}</g>
                 <g className="tmap__ctx" aria-hidden="true">
-                  {CONTEXT.map(([t, lo, la]) => <text key={t} x={ctxX(px(lo), t, narrow ? 8.5 : 10.5, W)} y={py(la)} textAnchor="middle">{t}</text>)}
-                  {WATER.map(([t, lo, la]) => <text key={t} x={ctxX(px(lo), t, narrow ? 7.5 : 10, W)} y={py(la)} textAnchor="middle" className="is-water">{t}</text>)}
+                  {CONTEXT.map(([t, lo, la]) => <text key={t} x={ctxX(px(lo), t, book ? 12 : narrow ? 7.5 : 9.5, W, true)} y={py(la)} textAnchor="middle">{t}</text>)}
+                  {WATER.map(([t, lo, la]) => <text key={t} x={ctxX(px(lo), t, book ? 12 : narrow ? 7.5 : 10, W)} y={py(la)} textAnchor="middle" className="is-water">{t}</text>)}
                 </g>
               </g>
               <g className="tmap__planned">{planned.map((f) => <path key={f.properties.date} d={line(f)} />)}</g>
-              <g className={`tmap__roads${drawn ? ' is-drawn' : ''}`}>
+              <g className={`tmap__roads${drawn ? ' is-drawn' : ''}${phase === 'reset' ? ' is-reset' : ''}`}>
                 {legs.map((f) => {
                   const iso = f.properties.date, i = dayIdx[iso] || 0
                   return <path key={iso} d={line(f)} pathLength="1" className={`tmap__leg${dim(iso)}`} style={{ stroke: shade(i), transitionDelay: animate ? `${i * 0.16}s` : '0s' }} />
@@ -315,7 +325,7 @@ function TripStrip({ run, at, legOf, walks, lit, book, dayTip, show, hide, pick,
   const n = run.length
   const m = { l: narrow ? 4 : 92, r: 4 }
   const cw = (W - m.l - m.r) / n
-  const upH = narrow ? 64 : 84, dnH = narrow ? 40 : 52, top = 30, mid = top + upH
+  const upH = book ? 58 : narrow ? 64 : 84, dnH = book ? 34 : narrow ? 40 : 52, top = 30, mid = top + upH
   const H = mid + dnH + 30
   const kmMax = Math.max(1, ...run.map((d) => (legOf[d.date] ? legOf[d.date].properties.km : 0)))
   const footOf = (iso) => walks.filter((w) => w.date === iso).reduce((t, w) => t + (Number(w.distance_km) || 0), 0)
@@ -339,7 +349,7 @@ function TripStrip({ run, at, legOf, walks, lit, book, dayTip, show, hide, pick,
           const x = m.l + i * cw + cw / 2
           const km = legOf[d.date] ? legOf[d.date].properties.km : 0
           const ft = footOf(d.date)
-          const hU = (km / kmMax) * (upH - 6), hD = (ft / footMax) * (dnH - 6)
+          const hU = (km / kmMax) * (upH - 18), hD = (ft / footMax) * (dnH - 6)
           const teams = (d.stops ? d.stops.split('>') : []).filter((s) => at[s] && at[s].kind === 'facility').map((s) => at[s].team)
           const cls = lit ? (lit === d.date ? ' is-lit' : ' is-dim') : ''
           return (

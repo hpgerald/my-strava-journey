@@ -763,6 +763,12 @@ a.yis-cta__btn { display: inline-block; text-decoration: none; }
 .tmap__key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0 0 var(--sp-3); padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--fg-muted); }
 .tmap__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
 .tmap__key i { display: inline-block; flex: none; }
+.tmap__replay { margin-left: auto; }
+.tmap__replay button { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.3rem 0; padding: 0; color: var(--ink); background: none; border: 1px solid var(--rule-faint); border-radius: 50%; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.tmap__replay button:hover, .tmap__replay button:focus-visible { background: var(--ink); color: var(--paper); }
+.tmap__replay svg path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tmap__roads.is-reset path { transition: none !important; }
+.book .tmap__replay { display: none; }
 .tmap__k-road { width: 1.6rem; height: 3px; background: linear-gradient(90deg, #aaa, var(--ink)); }
 .tmap__k-fac { width: 0.55rem; height: 0.55rem; background: var(--paper); border: 1.5px solid var(--ink); }
 .tmap__k-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); }
@@ -812,7 +818,7 @@ a.yis-cta__btn { display: inline-block; text-decoration: none; }
 .tmap__notes .is-dim { opacity: 0.25; }
 .tmap__tip { position: absolute; z-index: 5; width: 220px; padding: 0.6rem 0.75rem; background: var(--ink); color: var(--paper); font-size: var(--fs-xs); line-height: 1.45; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
 .tmap__tip b { font-weight: 700; }
-@media (max-width: 34.999rem) { .tmap__t { font-size: 9px; } .tmap__town { font-size: 8.5px; } .tmap__ctx text, .tmap__ctx text.is-water { font-size: 7.5px; } .tmap__key { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } }
+@media (max-width: 34.999rem) { .tmap__t { font-size: 9px; } .tmap__town { font-size: 8.5px; } .tmap__ctx text, .tmap__ctx text.is-water { font-size: 7.5px; } .tmap__key { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1); } .tmap__key li { grid-column: 1; } .tmap__key li.tmap__replay { grid-column: 2; grid-row: 1; } }
 
 .tdays { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 8), auto); grid-auto-flow: column; column-gap: var(--grid-gap); border-top: 1px solid var(--rule-faint); }
 .tdays li { display: flex; border-bottom: 1px solid var(--rule-faint); }
@@ -841,3 +847,10 @@ button.tdays__row:hover, .tdays li.is-lit .tdays__row { background: var(--grey-0
 .tstrip__day:hover .tstrip__hit, .tstrip__day.is-lit .tstrip__hit { fill: var(--grey-06); }
 .tstrip__hint { margin: var(--sp-2) 0 0; font-size: var(--fs-xs); color: var(--fg-muted); }
 .book .tmap__more { display: none; }
+/* the book: map and days fit one page under the section's words */
+.book .tmap__body { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+.book .tmap__body > .tdays { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; margin: 0; }
+.book .tdays__row { padding: 0.24rem 0.2rem; font-size: var(--fs-xs); line-height: 1.3; }
+.book .tstrip { margin-top: var(--sp-3); }
+.book .tstrip__v, .book .tstrip__d, .book .tstrip__team, .book .tstrip__axis text, .book .tstrip__axis text.is-sub { font-size: 11px; }
+.book .tmap__ctx text, .book .tmap__ctx text.is-water { font-size: 12px; }

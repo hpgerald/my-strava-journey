@@ -513,15 +513,14 @@ export default function Where() {
                     {`${cap(word(fresh.length))} of my ${word(newLast.n)} new regions in ${lastYear} came on one trip in December: ${word(run.length)} days by 4x4 to visit ${facs.length === 12 ? 'twelve' : facs.length} field teams, from Lindi in the south up to Mara, then down to Mbeya. The first walk in each was short, between ${Math.min(...firstKm).toFixed(1)} and ${Math.max(...firstKm).toFixed(1)} km, but it counts.`}
                   </Reveal>
                 </div>
-                <TripMap places={tripPlaces} days={tripDays} walks={tripWalks} routes={tripRoutes} aria={`The field trip of December ${lastYear}: the roads driven, the teams visited and my outings, with ${fresh.length} regions new to me.`}
-                  side={(() => {
+                {(() => {
                     // the first outing in each new region, where and when
                     const at = Object.fromEntries(tripPlaces.map((p) => [p.place, p]))
                     const firsts = fresh.map((rg) => {
                       const w = tripWalks.filter((x) => at[x.place] && at[x.place].region === rg).sort((a, b) => (a.date < b.date ? -1 : 1))[0]
                       return w ? { rg, w, where: at[w.place].kind === 'facility' ? at[w.place].facility : w.place } : null
                     }).filter(Boolean)
-                    return (
+                    const list = (
                       <ol className="tdays" style={{ '--rows': Math.ceil(firsts.length / 2), '--n': firsts.length }}>
                         {firsts.map(({ rg, w, where }) => (
                           <li key={rg}>
@@ -534,7 +533,12 @@ export default function Where() {
                         ))}
                       </ol>
                     )
-                  })()} />
+                    // in the book the trip map lives in the 2026 chapter; here only the list
+                    return book ? list : (
+                      <TripMap places={tripPlaces} days={tripDays} walks={tripWalks} routes={tripRoutes} side={list}
+                        aria={`The field trip of December ${lastYear}: the roads driven, the teams visited and my outings, with ${fresh.length} regions new to me.`} />
+                    )
+                  })()}
                 <p className="sgrid__note tmap__more"><Link to="/year-in-sport/2026">The whole trip, day by day, in the 2026 Year in Sport →</Link></p>
               </section>
             </>

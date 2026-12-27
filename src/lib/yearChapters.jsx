@@ -770,7 +770,7 @@ function fieldTrip({ Y, all, trip }) {
       { l: 'outings on foot', v: n0(tripActs.length) },
       { l: 'km on foot', v: k1(sumKm(tripActs)) },
     ].filter(Boolean),
-    cap: 'The black line is the road I drove. Each square is a team I visited, and each orange dot is where I walked, bigger for more kilometres. The darker regions are where the teams worked.',
+    cap: everyDay ? 'Under every long day on the road there is still an orange bar.' : 'The black bars are the days on the road, the orange bars the walks.',
     wide: true,
     node: <TripMap places={places} days={trip.days} walks={walks} routes={routes} aria={`The field trip of December ${Y} on a map of Tanzania: the roads driven, the ${facs.length} teams visited and my outings on the way.`} />,
   }
