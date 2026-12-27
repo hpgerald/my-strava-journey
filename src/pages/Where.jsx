@@ -525,9 +525,11 @@ export default function Where() {
                       <ol className="tdays" style={{ '--rows': Math.ceil(firsts.length / 2), '--n': firsts.length }}>
                         {firsts.map(({ rg, w, where }) => (
                           <li key={rg}>
-                            <span className="tdays__d">{Number(w.date.slice(8))} Dec</span>
-                            <span className="tdays__r"><b>{rg}</b>{rg === where ? '' : `, ${where}`}</span>
-                            <span className="tdays__k">{`${(Number(w.distance_km) || 0).toFixed(1)} km`}</span>
+                            <div className="tdays__row">
+                              <span className="tdays__d">{Number(w.date.slice(8))} Dec</span>
+                              <span className="tdays__r"><b>{rg}</b>{rg === where ? '' : `, ${where}`}</span>
+                              <span className="tdays__k">{`${(Number(w.distance_km) || 0).toFixed(1)} km`}</span>
+                            </div>
                           </li>
                         ))}
                       </ol>

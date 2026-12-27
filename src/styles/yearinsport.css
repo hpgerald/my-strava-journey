@@ -758,36 +758,86 @@ a.yis-cta__btn { display: inline-block; text-decoration: none; }
    one needs no rule above it */
 .env > hr:first-child { display: none; }
 
-/* ---- the field trip of December 2026: the map and the days ---- */
+/* ---- the field trip of December 2026: the map, the days and the two rhythms ---- */
 .tmap { width: 100%; }
+.tmap__key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0 0 var(--sp-3); padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--fg-muted); }
+.tmap__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.tmap__key i { display: inline-block; flex: none; }
+.tmap__k-road { width: 1.6rem; height: 3px; background: linear-gradient(90deg, #aaa, var(--ink)); }
+.tmap__k-fac { width: 0.55rem; height: 0.55rem; background: var(--paper); border: 1.5px solid var(--ink); }
+.tmap__k-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); }
+.tmap__k-work, .tmap__k-way { width: 0.9rem; height: 0.7rem; }
+.tmap__k-work { background: #eba57f; }
+.tmap__k-way { background: #f8d8c4; }
 .tmap__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5) var(--grid-gap); }
 @media (min-width: 64rem) {
   .tmap__body { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); align-items: stretch; }
   .tmap__body > .tdays { margin: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n, 16), minmax(0, 1fr)); grid-auto-flow: row; align-self: stretch; }
-  .tmap__body > .tdays li { align-items: center; }
 }
-.tmap__key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0 0 var(--sp-3); padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--fg-muted); }
-.tmap__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
-.tmap__key i { display: inline-block; }
-.tmap__k-road { width: 1.4rem; height: 2px; background: var(--ink); }
-.tmap__k-fac { width: 0.55rem; height: 0.55rem; background: var(--paper); border: 1.5px solid var(--ink); }
-.tmap__k-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); }
+.tmap__map { position: relative; }
 .tmap__svg { display: block; overflow: visible; }
-.tmap__regions path { fill: var(--grey-06); stroke: var(--paper); stroke-width: 0.8; }
-.tmap__regions path.is-work { fill: var(--grey-15); }
-.tmap__roads path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tmap__world path { fill: none; stroke: var(--grey-25); stroke-width: 0.6; }
+.tmap__regions path { fill: var(--grey-10); stroke: var(--paper); stroke-width: 0.8; transition: fill 0.2s; }
+.tmap__regions path.is-way { fill: #f8d8c4; }
+.tmap__regions path.is-work { fill: #eba57f; }
+.tmap__regions path:hover { fill: var(--grey-15); }
+.tmap__regions path.is-way:hover { fill: #f2c3a8; }
+.tmap__regions path.is-work:hover { fill: #e48e60; }
+.tmap__lakes path { fill: var(--paper); stroke: var(--grey-25); stroke-width: 0.6; pointer-events: none; }
+.tmap__ctx text { font-family: var(--font-sans); font-size: 9.5px; letter-spacing: 0.12em; fill: var(--grey-45); }
+.tmap__ctx text.is-water { letter-spacing: 0.02em; font-size: 10px; fill: var(--grey-55); }
+.tmap__roads path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease-out, opacity 0.2s, stroke-width 0.2s; }
+.tmap__roads.is-drawn path { stroke-dashoffset: 0; }
+.tmap__roads path.is-dim { opacity: 0.18; }
+.tmap__roads path.is-lit { stroke: var(--ink) !important; stroke-width: 3.2; }
+.tmap__hits path { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; pointer-events: stroke; }
 .tmap__planned path { fill: none; stroke: var(--grey-45); stroke-width: 1.2; stroke-dasharray: 3 3; }
-.tmap__facs rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-.tmap__dots circle { fill: var(--accent); fill-opacity: 0.9; stroke: var(--paper); stroke-width: 1; }
-.tmap__labels text { font-family: var(--font-sans); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.tmap__facs rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; cursor: pointer; transition: opacity 0.2s; }
+.tmap__facs rect.is-lit { fill: var(--ink); }
+.tmap__dots circle { fill: var(--accent); fill-opacity: 0.9; stroke: var(--paper); stroke-width: 1; transition: opacity 0.2s; }
+.tmap__facs .is-dim, .tmap__dots .is-dim { opacity: 0.25; }
+.tmap__labels text { font-family: var(--font-sans); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .tmap__lead { stroke: var(--grey-45); stroke-width: 0.6; }
 .tmap__t { font-size: 11px; font-weight: 700; fill: var(--ink); }
 .tmap__town { font-size: 10.5px; fill: var(--fg-muted); }
-@media (max-width: 34.999rem) { .tmap__t { font-size: 9px; } .tmap__town { font-size: 8.5px; } .tmap__key { flex-direction: column; } }
+.tmap__num { cursor: pointer; }
+.tmap__num circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.tmap__num text { font-size: 8.5px !important; font-weight: 700; fill: var(--ink); stroke: none !important; }
+.tmap__num.is-lit circle { fill: var(--ink); }
+.tmap__num.is-lit text { fill: var(--paper); }
+.tmap__num.is-dim { opacity: 0.3; }
+.tmap__notes path { fill: none; stroke: var(--ink); stroke-width: 0.7; }
+.tmap__notes text { font-family: var(--font-sans); font-size: 10.5px; fill: var(--fg-muted); }
+.tmap__notes tspan.is-head { font-weight: 700; fill: var(--ink); }
+.tmap__notes .is-dim { opacity: 0.25; }
+.tmap__tip { position: absolute; z-index: 5; width: 220px; padding: 0.6rem 0.75rem; background: var(--ink); color: var(--paper); font-size: var(--fs-xs); line-height: 1.45; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.tmap__tip b { font-weight: 700; }
+@media (max-width: 34.999rem) { .tmap__t { font-size: 9px; } .tmap__town { font-size: 8.5px; } .tmap__ctx text, .tmap__ctx text.is-water { font-size: 7.5px; } .tmap__key { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } }
 
 .tdays { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 8), auto); grid-auto-flow: column; column-gap: var(--grid-gap); border-top: 1px solid var(--rule-faint); }
-.tdays li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: var(--sp-3); align-items: baseline; padding: 0.42rem 0; border-bottom: 1px solid var(--rule-faint); font-size: var(--fs-sm); }
+.tdays li { display: flex; border-bottom: 1px solid var(--rule-faint); }
+.tdays__row { width: 100%; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 0.42rem 0.3rem; font: inherit; font-size: var(--fs-sm); color: inherit; text-align: left; background: none; border: 0; }
+button.tdays__row { cursor: pointer; }
+button.tdays__row:hover, .tdays li.is-lit .tdays__row { background: var(--grey-06); }
+.tdays li.is-lit .tdays__r { font-weight: 600; }
 .tdays__d { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
 .tdays__k { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 @media (max-width: 47.999rem) { .tdays { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
+
+.tstrip { position: relative; margin-top: var(--sp-5); border-top: 1px solid var(--rule-faint); padding-top: var(--sp-3); }
+.tstrip__t { margin: 0 0 var(--sp-2); font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: var(--tr-wide); text-transform: uppercase; color: var(--fg-muted); }
+.tstrip svg { display: block; overflow: visible; }
+.tstrip__axis text { font-family: var(--font-sans); font-size: 10.5px; fill: var(--ink); font-weight: 600; }
+.tstrip__axis text.is-sub { font-weight: 400; fill: var(--fg-muted); font-size: 9.5px; }
+.tstrip__base { stroke: var(--ink); stroke-width: 1; }
+.tstrip__hit { fill: transparent; cursor: pointer; }
+.tstrip__drive { fill: var(--ink); }
+.tstrip__foot { fill: var(--accent); }
+.tstrip__v { font-family: var(--font-sans); font-size: 9px; fill: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.tstrip__team { font-family: var(--font-sans); font-size: 9.5px; font-weight: 700; fill: var(--ink); }
+.tstrip__d { font-family: var(--font-sans); font-size: 10px; fill: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.tstrip__day { transition: opacity 0.2s; }
+.tstrip__day.is-dim { opacity: 0.3; }
+.tstrip__day:hover .tstrip__hit, .tstrip__day.is-lit .tstrip__hit { fill: var(--grey-06); }
+.tstrip__hint { margin: var(--sp-2) 0 0; font-size: var(--fs-xs); color: var(--fg-muted); }
 .book .tmap__more { display: none; }

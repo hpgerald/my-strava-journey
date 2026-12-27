@@ -755,13 +755,12 @@ function fieldTrip({ Y, all, trip }) {
   const walked = new Set(tripActs.map(d10))
   const everyDay = days.every((d) => walked.has(d.date))
   const xmas = inRange(all, `${Y}-12-25`, `${Y}-12-25`).filter(isFoot)
-  const shortest = tripActs.reduce((b, a) => (!b || kmOf(a) < kmOf(b) ? a : b), null)
   const dd = (iso) => parseInt(iso.slice(8), 10)
   return {
     id: 'fieldtrip', k: 'On the road', t: everyDay ? 'Twelve teams, and a walk every day.' : 'Twelve teams on the road.',
     p: [
       `${everyDay ? 'I walked every day of the trip, even on the long roads. ' : ''}From ${dd(first)} to ${dd(last)} December I travelled ${kmDriven ? `${n0(kmDriven)} km ` : ''}by 4x4 to visit ${facs.length === 12 ? 'twelve' : n0(facs.length)} field teams doing a health facility assessment, 248 facilities in all. The teams moved around their regions, so in each region I checked the roster to find where they were, and went to them.`,
-      `The hardest day was Mtama to Masasi, then back up the coast to Vikindu. ${shortest ? `Some days the walk was only ${k1(kmOf(shortest))} km, a few times at the hospital itself, and it still kept the streak. ` : ''}I liked the new regions and the time I spent in each, whatever the distance and the workload.${xmas.length ? ` On Christmas I walked ${k1(sumKm(xmas))} km in Iringa, through the Gangilonga area and its beautiful trees.` : ''} Safari ni hatua, a journey is made of steps.`,
+      `The hardest day was Mtama to Masasi, then back up the coast to Vikindu. I liked the new regions and the time I spent in each, regardless of the road distance and the workload.${xmas.length ? ` On Christmas I walked ${k1(sumKm(xmas))} km in Iringa, through the Gangilonga area and its beautiful trees.` : ''} Safari ni hatua, a journey is made of steps.`,
     ],
     facts: [
       kmDriven ? { l: 'km on the road, by 4x4', v: n0(kmDriven), hot: true } : null,
