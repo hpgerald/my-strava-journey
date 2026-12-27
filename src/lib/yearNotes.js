@@ -42,7 +42,7 @@ export const YEAR_NOTES = {
     rank: { p: ['My lowest year since I came back.'] },
   },
   2025: {
-    hours: { p: ['Most outings began in the late afternoon, and Friday and Saturday were the surest days.'] },
+    hours: { p: ['Most outings began in the late afternoon, and Friday was my surest day.'] },
     ring: { t: 'Two days in three.', p: ['A hard year in work, and I still went out on most days.'] },
     rank: { p: ['Up from 2024, the start of the climb back.'] },
     where: { t: 'Kenya again.' },

@@ -87,7 +87,7 @@ export default function ThisWeek({ acts, geo }) {
   return (
     <section className="tw" aria-label={`My last full week, ${range}`}>
       <Link to={`/year-in-sport/${r.year}`} className="tw__in">
-        <p className="tw__k">This week · {range}</p>
+        <p className="tw__k">{r.last > r.sat ? 'Last week' : 'This week'} · {range}</p>
         <ul className="tw__nums">
           <li><b>{r.days} of 7</b> days out</li>
           <li><b>{n0(r.n)}</b> {r.n === 1 ? 'outing' : 'outings'}</li>

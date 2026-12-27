@@ -331,9 +331,11 @@ export default function YearInSport({ year: bookYear } = {}) {
           yearActs.forEach((a) => { const d = (a.date || '').slice(0, 10); perDay[d] = (perDay[d] || 0) + 1 })
           const wdN = WD.map(() => 0)
           Object.keys(perDay).forEach((d) => { wdN[new Date(Date.parse(d + 'T00:00:00Z')).getUTCDay()] += 1 })
-          const surest = WD[wdN.indexOf(Math.max(...wdN))]
+          // a surest day only when one day clearly leads (two days or more ahead of the next)
+          const wdTop = Math.max(...wdN), wdNext = [...wdN].sort((p, q) => q - p)[1]
+          const surest = wdTop - wdNext >= 2 ? WD[wdN.indexOf(wdTop)] : null
           const dbl = Object.values(perDay).filter((n) => n >= 2).length
-          if (s.n >= 30 && !(oh.p || []).join(' ').includes('surest')) dayText.push(`${surest} was my surest day of the week.`)
+          if (surest && s.n >= 30 && !(oh.p || []).join(' ').includes('surest')) dayText.push(`${surest} was my surest day of the week.`)
           const hourText = [
             ...(oh.p || []),
             (oh.p || []).length ? '' : `${pm >= am ? 'After work, in the evening,' : 'The morning, before the day began,'} was my time.`,
