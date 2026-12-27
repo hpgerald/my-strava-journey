@@ -1,8 +1,8 @@
 region,activities,distance_km,moving_time_h,elevation_m,first_activity_date,last_activity_date,top_sport,source_page
 Dodoma,376,1858.8,428.3,12105,2021-07-18,2026-12-14,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
-Dar es Salaam,257,1696.5,382.8,5690,2019-10-12,2026-12-09,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
+Dar es Salaam,258,1698.6,383.5,5690,2019-10-12,2026-12-27,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
 Kilimanjaro,238,1486.7,357,30808,2021-07-06,2026-11-02,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
-Morogoro,90,450.5,134.9,21195,2021-07-25,2026-12-26,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
+Morogoro,91,455.9,136.2,21237,2021-07-25,2026-12-27,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
 Iringa,44,121.8,37.4,1571,2022-09-26,2026-12-25,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
 Arusha,32,100.9,45.6,1438,2019-11-03,2026-09-12,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
 Pwani,24,62.7,21.3,1412,2021-12-10,2026-06-30,Walk,Strava GPS + point-in-polygon (Natural Earth) / nearest TZ city
