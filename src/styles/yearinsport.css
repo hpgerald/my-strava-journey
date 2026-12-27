@@ -828,6 +828,7 @@ button.tdays__row:hover, .tdays li.is-lit .tdays__row { background: var(--grey-0
 .tdays li.is-lit .tdays__r { font-weight: 600; }
 .tdays__d { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
 .tdays__k { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.tdays__k.is-foot { color: var(--accent-ink, var(--accent)); }
 @media (max-width: 47.999rem) { .tdays { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
 
 .tstrip { position: relative; margin-top: var(--sp-5); border-top: 1px solid var(--rule-faint); padding-top: var(--sp-3); }
@@ -840,6 +841,7 @@ button.tdays__row:hover, .tdays li.is-lit .tdays__row { background: var(--grey-0
 .tstrip__drive { fill: var(--ink); }
 .tstrip__foot { fill: var(--accent); }
 .tstrip__v { font-family: var(--font-sans); font-size: 9px; fill: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.tstrip__v.is-foot { fill: var(--accent-ink); font-weight: 600; }
 .tstrip__team { font-family: var(--font-sans); font-size: 9.5px; font-weight: 700; fill: var(--ink); }
 .tstrip__d { font-family: var(--font-sans); font-size: 10px; fill: var(--fg-muted); font-variant-numeric: tabular-nums; }
 .tstrip__day { transition: opacity 0.2s; }

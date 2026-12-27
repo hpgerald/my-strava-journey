@@ -105,6 +105,13 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   const dayIdx = Object.fromEntries(run.map((d, i) => [d.date, i]))
   const shade = (i) => { const t = run.length > 1 ? i / (run.length - 1) : 1; const v = Math.round(170 - t * 146); return `rgb(${v},${v},${v})` }
 
+  // the day's outings, grouped by place: "1.1, 3.4 and 2.3 km in Musoma"
+  const footLine = (ws) => {
+    const by = new Map()
+    for (const w of ws) { const p = at[w.place] && at[w.place].kind === 'facility' ? `at ${at[w.place].facility}` : `in ${w.place}`; by.set(p, [...(by.get(p) || []), k1(w.distance_km)]) }
+    const and = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0])
+    return [...by].map(([p, ks]) => `${and(ks)} km ${p}`).join('; ')
+  }
   // what a day was, in a few lines
   const dayTip = (iso) => {
     const d = run.find((x) => x.date === iso)
@@ -119,9 +126,9 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
     return [
       `<b>${WD[dt.getUTCDay()]} ${dayNum(iso)} Dec</b> · day ${dayIdx[iso] + 1} of ${run.length}`,
       route,
-      leg ? `${n0(leg.properties.km)} km by road` : 'No driving',
+      d.mode === 'foot' ? 'On foot, no driving' : leg ? `${n0(leg.properties.km)} km by road` : 'No driving',
       ...teams.map((t) => `<b>${t.team}</b> ${t.facility}, ${t.council}`),
-      ws.length ? `On foot: ${ws.map((w) => `${k1(w.distance_km)} km ${at[w.place] && at[w.place].kind === 'facility' ? `at ${at[w.place].facility}` : `in ${w.place}`}`).join(', ')}` : '',
+      ws.length ? `My outings: ${footLine(ws)}` : '',
       `Slept in ${d.night}`,
     ].filter(Boolean).join('<br>')
   }
@@ -303,7 +310,7 @@ function TripDays({ run, at, legOf, lit, onHover, onPick, book }) {
           <>
             <span className="tdays__d">{parseInt(d.date.slice(8), 10)} Dec</span>
             <span className="tdays__r">{st.length ? ends.join(' · ') : `A day in ${d.night}`}</span>
-            <span className="tdays__k">{leg && st.length ? `${n0(leg.properties.km)} km` : ''}</span>
+            <span className={`tdays__k${d.mode === 'foot' ? ' is-foot' : ''}`}>{d.mode === 'foot' ? 'on foot' : leg && st.length ? `${n0(leg.properties.km)} km` : ''}</span>
           </>
         )
         return (
@@ -335,7 +342,7 @@ function TripStrip({ run, at, legOf, walks, lit, book, dayTip, show, hide, pick,
   return (
     <div className="tstrip" ref={ref} onMouseLeave={hide}>
       <p className="tstrip__t">The two rhythms of the trip, day by day</p>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Each day of the trip: kilometres driven and kilometres on foot. ${run.map((d) => `${parseInt(d.date.slice(8), 10)} Dec, ${legOf[d.date] ? n0(legOf[d.date].properties.km) : 0} km driven, ${k1(footOf(d.date))} km on foot`).join('; ')}.`}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Each day of the trip: kilometres driven and kilometres on foot. ${run.map((d) => `${parseInt(d.date.slice(8), 10)} Dec, ${d.mode === 'foot' ? 'the visit made on foot' : `${legOf[d.date] ? n0(legOf[d.date].properties.km) : 0} km driven`}, ${k1(footOf(d.date))} km on foot`).join('; ')}.`}>
         {!narrow ? (
           <g className="tstrip__axis">
             <text x={0} y={top + 10}>km driven</text>
@@ -358,6 +365,7 @@ function TripStrip({ run, at, legOf, walks, lit, book, dayTip, show, hide, pick,
               {teams.map((t, j) => <text key={t} x={x} y={top - 6 - (teams.length - 1 - j) * 11} textAnchor="middle" className="tstrip__team">{t}</text>)}
               <rect x={x - bw / 2} y={mid - hU} width={bw} height={hU} className="tstrip__drive" />
               {!narrow && km ? <text x={x} y={mid - hU - 4} textAnchor="middle" className="tstrip__v">{n0(km)}</text> : null}
+              {!narrow && d.mode === 'foot' ? <text x={x} y={mid - 5} textAnchor="middle" className="tstrip__v is-foot">on foot</text> : null}
               <rect x={x - bw / 2} y={mid + 1} width={bw} height={hD} className="tstrip__foot" />
               <text x={x} y={H - 6} textAnchor="middle" className="tstrip__d">{parseInt(d.date.slice(8), 10)}</text>
             </g>

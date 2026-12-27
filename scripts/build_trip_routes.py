@@ -6,7 +6,8 @@ Run it on a computer with open internet (the route and place servers are not
 reachable from every network). It reads the trip from two tables:
 
   public/data/trip_places.csv  the towns and the twelve facilities, with points
-  public/data/trip_days.csv    each day's drive as a chain of stops (A>B>C)
+  public/data/trip_days.csv    each day's drive as a chain of stops (A>B>C);
+                               mode 'foot' marks a visit made on foot (no road drawn)
 
 and it:
 
@@ -126,6 +127,9 @@ def main():
     total = 0.0
     for d in days:
         if not d['stops']:
+            continue
+        if d.get('mode') == 'foot':  # a visit made on foot: no road to ask for
+            print(f"  {d['date']}  on foot   {' > '.join(d['stops'].split('>'))}")
             continue
         names = d['stops'].split('>')
         missing = [n for n in names if n not in at]
