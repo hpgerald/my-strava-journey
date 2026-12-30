@@ -102,14 +102,19 @@ export default function KiliClimb({ stages, profile, peaks, aria }) {
             </g>
           ))}
           <circle cx={x(down.x1)} cy={y(down.end)} r="4" className="kcl__hut" />
-          {labels.map((l) => (
+          {labels.map((l0) => {
+            // a label that would run past the right edge turns to read leftwards
+            const est = (l0.t.length + fmt(l0.v).length + 1) * (narrow ? 6.2 : 6.8)
+            const l = l0.anchor === 'start' && l0.x + l0.dx + est > W ? { ...l0, anchor: 'end', dx: -Math.abs(l0.dx), dy: l0.top ? -14 : 4 } : l0
+            return (
             <g key={l.t} className="kcl__mark kcl__mark--late">
               <circle cx={l.x} cy={l.y} r={l.top ? 6 : 4} className={l.top ? 'kcl__top' : 'kcl__hut'} />
               <text x={l.x + l.dx} y={l.y + l.dy} textAnchor={l.anchor} className={`kcl__lbl cb__halo${l.top ? ' kcl__lbl--top' : ''}`}>
                 {l.t} <tspan className="kcl__alt">{fmt(l.v)}</tspan>
               </text>
             </g>
-          ))}
+            )
+          })}
           <text x={m.l - 8} y={m.t - 18} className="cb__axis">metres above sea level</text>
         </svg>
       </div>

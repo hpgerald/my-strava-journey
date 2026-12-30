@@ -238,11 +238,12 @@ export default function YearInSport({ year: bookYear } = {}) {
       crumbs={[{ label: 'Home', to: '/' }, { label: 'Year in Sport' }]}
       number={numOf('/year-in-sport')}
       title="Year in Sport"
+      docTitle={`${Y} · Year in Sport`}
       subtitle="Pick a year and read it."
       prev={prev}
       next={next}
     >
-      {!book && <div ref={pickerRef} className="yis-picker" role="group" aria-label="Choose a year" onKeyDown={onPickerKey}>
+      {!book && <div ref={pickerRef} className="yis-picker" role="group" aria-label="Choose a year" onKeyDown={onPickerKey} style={{ '--cols': Math.ceil(years.length / 2) }}>
         {years.map((y) => (
           <button key={y} type="button" className={`yis-picker__yr${y === Y ? ' is-on' : ''}`} aria-pressed={y === Y} onClick={() => setPicked(y)}>
             {y}

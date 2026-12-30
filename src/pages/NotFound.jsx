@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout.jsx'
 import Container from '../components/Container.jsx'
 
 export default function NotFound({ message }) {
+  useEffect(() => { document.title = 'Page not found · My Strava Journey' }, [])
   return (
     <Layout>
       <Container>

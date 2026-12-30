@@ -28,7 +28,7 @@ function Contact({ label, href, children, external }) {
           href={href}
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
-          {children}
+          {children}{external ? <span aria-hidden="true"> ↗</span> : null}
         </a>
       </dd>
     </div>

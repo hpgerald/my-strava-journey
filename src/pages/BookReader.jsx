@@ -178,7 +178,7 @@ export default function BookReader() {
           </div>
           <div className="bkr__acts">
             <a className="bk-btn bk-btn--main" href={url} download={download}>Download the PDF</a>
-            <a className="bk-btn" href={url} target="_blank" rel="noopener noreferrer">Open to print</a>
+            <a className="bk-btn" href={url} target="_blank" rel="noopener noreferrer">Open to print <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 

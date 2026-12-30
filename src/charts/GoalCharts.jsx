@@ -95,7 +95,12 @@ export function SimHist({ finals, target, unit = 'm', aria }) {
           })}
           {ticks.map((v) => <text key={v} x={x(v)} y={H - m.b + 16} textAnchor="middle" className="cb__gl">{(v / 1000).toLocaleString('en-US')}k</text>)}
           <line x1={x(target)} x2={x(target)} y1={m.t - 14} y2={y(0)} className="simh__target" />
-          <text x={x(target) + 6} y={m.t - 4} className="simh__tl">{Math.round(hit * 100)}% clear {target.toLocaleString('en-US')} {unit}</text>
+          {(() => {
+            // the target's label sits right of its line, or left of it when there is no room
+            const t = `${Math.round(hit * 100)}% clear ${target.toLocaleString('en-US')} ${unit}`
+            const left = x(target) + 6 + t.length * 6.6 > W
+            return <text x={x(target) + (left ? -6 : 6)} y={m.t - 4} textAnchor={left ? 'end' : 'start'} className="simh__tl">{t}</text>
+          })()}
           <text x={(m.l + W - m.r) / 2} y={H - 6} textAnchor="middle" className="cb__axis">where the year finishes, metres climbed &rarr;</text>
           <text x={m.l - 8} y={m.t - 22} className="cb__axis">finishes &uarr;</text>
         </svg>

@@ -251,7 +251,7 @@ html.motion .mq--rev .mq__track:where(:not(.book *)) { animation-direction: reve
 .slist__s:where(:not(.book *)) { font-size: 0.95rem; color: var(--fg-muted); transition: color 0.4s; }
 .slist__link:hover .slist__s:where(:not(.book *)), .slist__link:focus-visible .slist__s:where(:not(.book *)) { color: var(--ink); }
 .slist__arrow:where(:not(.book *)) { justify-self: end; font-size: 1.4rem; transition: transform 0.7s var(--ease-out), color 0.4s; }
-.slist__link:hover .slist__arrow:where(:not(.book *)), .slist__link:focus-visible .slist__arrow:where(:not(.book *)) { transform: rotate(45deg); color: var(--accent-ink); }
+.slist__link:hover .slist__arrow:where(:not(.book *)), .slist__link:focus-visible .slist__arrow:where(:not(.book *)) { transform: translateX(0.35em); color: var(--accent-ink); }
 .slist:hover .slist__link:not(:hover) .slist__t:where(:not(.book *)) { color: #9c9a94; }
 @media (max-width: 47.999rem) { .slist__link:where(:not(.book *)) { grid-template-columns: 2.2rem minmax(0, 1fr) 1.4rem; } .slist__s:where(:not(.book *)) { display: none; } }
 

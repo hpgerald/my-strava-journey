@@ -504,13 +504,13 @@ function printFloors({ k, minPt = 6.3, cap = 1.5, minLine = 0.3 }) {
 // strength, a warm stone grey for text and rules beside the neutral greys of
 // the charts, and orange tints picked one by one. On a printed page that reads
 // as loud and muddled. Before the pages are cut, every colour in the book is
-// brought onto one system: a single deeper orange (`accent`, close to
-// Pantone 1665 C) with its tints and shades, one neutral grey ramp, and one
+// brought onto one system: Strava's own orange (`accent`, #FC4C02) with its
+// tints and shades, one neutral grey ramp, and one
 // black. Each colour keeps its lightness, so what was light stays light and
 // the charts read the same. Other hues (the mountain maps) are left as they
 // are. Canvas charts are recoloured pixel by pixel the same way.
 // eslint-disable-next-line no-unused-vars
-function printPalette({ accent = [220, 68, 5], shade = [122, 38, 3], ink = [24, 24, 24], panel = [244, 244, 242] } = {}) {
+function printPalette({ accent = [252, 76, 2], shade = [140, 42, 2], ink = [24, 24, 24], panel = [244, 244, 242] } = {}) {
   const W = [255, 255, 255]
   const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
   const LA = lum([252, 76, 2]) // the site's orange, where the ramp turns

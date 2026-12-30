@@ -14,16 +14,17 @@ const CHAPTER_ATMO = { '/where': 'where' }
 
 // One frame for every detail page: breadcrumb, big header, content, prev/next paging.
 // `number` shows the chapter's index for top-level sections; omit it for sub-item pages.
-export default function DetailFrame({ crumbs = [], number, title, subtitle, lede, children, prev, next }) {
+export default function DetailFrame({ crumbs = [], number, title, docTitle, subtitle, lede, children, prev, next }) {
   const location = useLocation()
   const book = useBook()
   useEffect(() => {
     if (book) return undefined
-    document.title = title ? `${title} · My Strava Journey` : 'My Strava Journey'
+    const t = docTitle || title
+    document.title = t ? `${t} · My Strava Journey` : 'My Strava Journey'
     return () => {
       document.title = SITE_TITLE
     }
-  }, [title])
+  }, [title, docTitle])
   useEffect(() => {
     if (book) return undefined
     const base = '/' + (location.pathname.split('/')[1] || '')
