@@ -524,9 +524,8 @@ export default function Where() {
                       <ol className="tdays" style={{ '--rows': Math.ceil(firsts.length / 2), '--n': firsts.length }}>
                         {firsts.map(({ rg, w, where }) => (
                           <li key={rg}>
-                            <div className="tdays__row">
-                              <span className="tdays__d">{Number(w.date.slice(8))} Dec</span>
-                              <span className="tdays__r"><b>{rg}</b>{rg === where ? '' : `, ${where}`}</span>
+                            <div className="tdays__row tdays__row--two">
+                              <span className="tdays__r"><b>{rg}</b><span className="tdays__sub">{rg === where ? '' : `${where} · `}{Number(w.date.slice(8))} Dec</span></span>
                               <span className="tdays__k">{`${(Number(w.distance_km) || 0).toFixed(1)} km`}</span>
                             </div>
                           </li>
@@ -535,7 +534,7 @@ export default function Where() {
                     )
                     // in the book the trip map lives in the 2026 chapter; here only the list
                     return book ? list : (
-                      <TripMap places={tripPlaces} days={tripDays} walks={tripWalks} routes={tripRoutes} side={list}
+                      <TripMap places={tripPlaces} days={tripDays} walks={tripWalks} routes={tripRoutes} side={list} strip={false} even
                         aria={`The field trip of December ${lastYear}: the roads driven, the teams visited and my outings, with ${fresh.length} regions new to me.`} />
                     )
                   })()}

@@ -46,7 +46,7 @@ const WATER = [['Lake Victoria', 32.75, -1.2], ['Lake Tanganyika', 29.95, -5.6],
 // a context label kept inside the map, however narrow
 const ctxX = (x, text, fs, W, caps) => { const w = text.length * fs * (caps ? 0.8 : 0.62); return Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)) }
 
-export default function TripMap({ places, days, walks, routes, aria, side }) {
+export default function TripMap({ places, days, walks, routes, aria, side, strip = true, even = false }) {
   const book = useBook()
   const [ref, width] = useWidth(860)
   const [root, inView] = useInView({ threshold: 0.2 })
@@ -194,7 +194,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
   // the days worth a note, from the data: the longest, the day of two teams,
   // and the longest walk of the trip
   const notes = useMemo(() => {
-    if (!geo || narrow || book || !legs.length) return []
+    if (!geo || narrow || book || even || !legs.length) return []
     const longest = legs.reduce((b, f) => (f.properties.km > b.properties.km ? f : b), legs[0])
     const two = run.find((d) => stopsOf(d).filter((s) => at[s] && at[s].kind === 'facility').length >= 2)
     const bestWalk = walks.reduce((b, w) => (!b || Number(w.distance_km) > Number(b.distance_km) ? w : b), null)
@@ -228,7 +228,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
           </li>
         ) : null}
       </ul>
-      <div className="tmap__body">
+      <div className={`tmap__body${even ? ' tmap__body--even' : ''}`}>
         <div className="tmap__map" ref={ref} onMouseLeave={hide}>
           {geo ? (
             <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} className="tmap__svg">
@@ -292,7 +292,7 @@ export default function TripMap({ places, days, walks, routes, aria, side }) {
         </div>
         {side || <TripDays run={run} at={at} legOf={legOf} lit={lit} onHover={(iso) => setHover(iso ? { date: iso } : null)} onPick={pick} book={book} />}
       </div>
-      <TripStrip run={run} at={at} legOf={legOf} walks={walks} lit={lit} book={book} dayTip={dayTip} show={show} hide={hide} pick={pick} tip={tip} />
+      {strip ? <TripStrip run={run} at={at} legOf={legOf} walks={walks} lit={lit} book={book} dayTip={dayTip} show={show} hide={hide} pick={pick} tip={tip} /> : null}
     </div>
   )
 }

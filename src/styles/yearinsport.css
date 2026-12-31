@@ -835,6 +835,11 @@ button.tdays__row { cursor: pointer; }
 button.tdays__row:hover, .tdays li.is-lit .tdays__row { background: var(--grey-06); }
 .tdays li.is-lit .tdays__r { font-weight: 600; }
 .tdays__d { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+/* the first walk in each new region (Where): region on top, place and day under it */
+.tdays__row--two { grid-template-columns: minmax(0, 1fr) auto; }
+.tdays__row--two .tdays__r b { display: block; font-size: var(--fs-base); }
+.tdays__sub { display: block; font-size: var(--fs-xs); color: var(--fg-muted); }
+@media (min-width: 64rem) { .tmap__body.tmap__body--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .tdays__k { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 .tdays__k.is-foot { color: var(--accent-ink, var(--accent)); }
 @media (max-width: 47.999rem) { .tdays { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }

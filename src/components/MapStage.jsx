@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import PlaceMap from '../charts/PlaceMap.jsx'
 import { useBook } from './BookContext.js'
 
-// The map that filled in: Tanzania holds the screen while the years pass beside
-// it, and each region lights up in the year I first went out there. The step on
-// screen sets the year; the map keeps every region found up to that year, the
-// new ones named. Without room to hold the map (a phone, the book) the map
-// shows the whole record and the years read as a list under it.
+// The map that filled in: the years in a short list beside the map of Tanzania,
+// each region lit in the year I first went out there. Pointing at a year (or
+// tapping it) sets the map to that year, with the new regions named; it rests on
+// the latest year. On a phone the list sits under the map.
 // props: regions [{ region, first, n }], metrics, nudge, pins
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`)
 
@@ -14,17 +13,8 @@ export default function MapStage({ regions, metrics, nudge, pins }) {
   const book = useBook()
   const years = [...new Set(regions.map((r) => Number(r.first.slice(0, 4))))].sort((a, b) => a - b)
   const all = (() => { const y0 = years[0], y1 = years[years.length - 1]; const out = []; for (let y = y0; y <= y1; y++) out.push(y); return out })()
-  const [year, setYear] = useState(all[all.length - 1])
-  const steps = useRef(null)
-  useEffect(() => {
-    const box = steps.current
-    if (!box || book || typeof IntersectionObserver === 'undefined') return undefined
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) setYear(Number(e.target.dataset.year)) })
-    }, { rootMargin: '-45% 0px -45% 0px' })
-    box.querySelectorAll('[data-year]').forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [book, all.length])
+  const last = all[all.length - 1]
+  const [year, setYear] = useState(last)
   const shown = regions.filter((r) => Number(r.first.slice(0, 4)) <= year)
   const fresh = regions.filter((r) => Number(r.first.slice(0, 4)) === year).map((r) => r.region)
   const values = Object.fromEntries(shown.map((r) => [r.region, { n: r.n }]))
@@ -38,19 +28,22 @@ export default function MapStage({ regions, metrics, nudge, pins }) {
           aria={`Map of Tanzania with the regions I had gone out in by ${year}: ${shown.map((r) => r.region).join(', ')}.`}
         />
       </div>
-      <ol className="mstage__steps" ref={steps}>
+      <ol className="mstage__steps" style={{ '--n': all.length }} onMouseLeave={() => setYear(last)}>
         {all.map((y) => {
           const nw = regions.filter((r) => Number(r.first.slice(0, 4)) === y).sort((a, b) => (a.first < b.first ? -1 : 1))
           const upto = regions.filter((r) => Number(r.first.slice(0, 4)) <= y).length
+          const inner = (
+            <>
+              <span className="mstage__k">{y}</span>
+              <span className="mstage__t">{nw.length ? <>First time out in {list(nw.map((r) => r.region))}.</> : 'No new region.'}</span>
+              <span className="mstage__s">{upto} of 31</span>
+            </>
+          )
           return (
-            <li key={y} data-year={y} className={y === year ? 'is-on' : ''}>
-              <p className="mstage__k">{y}</p>
-              <p className="mstage__t">
-                {nw.length
-                  ? <>First time out in {list(nw.map((r) => r.region))}.</>
-                  : 'No new region this year.'}
-              </p>
-              <p className="mstage__s">{upto} of 31 regions {y === all[all.length - 1] ? 'so far' : 'by the end of the year'}.</p>
+            <li key={y} className={y === year ? 'is-on' : ''}>
+              {book ? <div className="mstage__row">{inner}</div> : (
+                <button type="button" className="mstage__row" aria-pressed={y === year} onMouseEnter={() => setYear(y)} onFocus={() => setYear(y)} onClick={() => setYear(y)}>{inner}</button>
+              )}
             </li>
           )
         })}
