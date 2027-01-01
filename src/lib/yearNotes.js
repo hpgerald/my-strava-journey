@@ -45,7 +45,7 @@ export const YEAR_NOTES = {
     hours: { p: ['Most outings began in the late afternoon, and Friday was my surest day.'] },
     ring: { t: 'Two days in three.', p: ['A hard year in work, and I still went out on most days.'] },
     rank: { p: ['Up from 2024, the start of the climb back.'] },
-    where: { t: 'Kenya again.' },
+    where: { t: 'Back to Kilimanjaro.' },
   },
   2026: {
     hours: { p: ['The busiest hour moved to the early morning, though the evenings still held more outings.'] },
