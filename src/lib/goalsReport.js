@@ -75,6 +75,7 @@ export function buildGoalsReport(activities, kili = [], profile = [], rasKilomon
     const raw = bins.map((b) => b.sec * 0.5)
     const tot = raw.reduce((s, v) => s + v, 0) || 1
     r.stopped = Math.max(0, r.elapsed - r.moving)
+    r.stravaMoving = r.moving // Strava's moving time, the race time quoted everywhere else
     // the same 21.1 km of road every year, in clock minutes (scripts/build_kili_half_detail.py):
     // the way up to the turn, the way back down, the kilometres run; the race
     // time becomes the clock time over that stretch

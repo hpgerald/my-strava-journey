@@ -738,7 +738,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
               'Two lines count my walks and my runs each year. Where the walk line rises above the run line, walking became my more common outing, and the mark shows the year it happened.',
             ]}
           story={[
-              `Walking grew in number first. ${walkLeadYear ? `From ${walkLeadYear} on, every year has had more walks than runs.` : ''} In ${nowYear} I have done ${n0(walkByYear[walkByYear.length - 1])} walks and ${n0(runByYear[runByYear.length - 1])} runs so far.`,
+              `Walking grew in number first. ${walkLeadYear ? `From ${walkLeadYear} on, every year has had more walks than runs.` : ''} In ${nowYear} I ${meta.coverage_end >= `${nowYear}-12-31` ? 'did' : 'have done'} ${n0(walkByYear[walkByYear.length - 1])} walks and ${n0(runByYear[runByYear.length - 1])} runs${meta.coverage_end >= `${nowYear}-12-31` ? '' : ' so far'}.`,
               sportKm('Walk', nowYear) > sportKm('Run', nowYear) ? `Then it grew in distance. ${nowYear} is the first year my walks covered more kilometres than my runs, ${n0(sportKm('Walk', nowYear))} km against ${n0(sportKm('Run', nowYear))} km.` : `Then it grew in distance. My walks have covered ${n0(sportKm('Walk', nowYear))} km in ${nowYear}.`,
               `Running is still a big part of my week. My biggest running year was ${runPeakYear}, with ${n0(sportKm('Run', runPeakYear))} km, most of it on the treadmill.`,
             ]}

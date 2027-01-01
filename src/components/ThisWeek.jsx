@@ -82,6 +82,30 @@ export default function ThisWeek({ acts, geo }) {
   if (book) return null
   const r = weekReport(acts, geo, trips)
   if (!r || !r.n) return null
+  // on the last day of a year the band closes the year instead of a week
+  if (r.last.slice(5) === '12-31') {
+    const Y = r.last.slice(0, 4), P = String(Number(Y) - 1)
+    const inY = (a, y) => d10(a).startsWith(`${y}-`)
+    const ya = acts.filter((a) => inY(a, Y)), pa = acts.filter((a) => inY(a, P))
+    const nd = Number(Y) % 4 === 0 ? 366 : 365
+    const dOut = new Set(ya.map(d10)).size
+    const kmY = ya.reduce((t, a) => t + km(a), 0), kmP = pa.reduce((t, a) => t + km(a), 0)
+    return (
+      <section className="tw" aria-label={`The year ${Y}`}>
+        <Link to={`/year-in-sport/${Y}`} className="tw__in">
+          <p className="tw__k">The year · {Y}</p>
+          <ul className="tw__nums">
+            <li><b>{n0(dOut)} of {nd}</b> days out</li>
+            <li><b>{n0(ya.length)}</b> outings</li>
+            <li><b>{n0(kmY)} km</b> on foot, against {n0(kmP)} in {P}</li>
+            <li className="is-hot"><b>{n0(r.streak)}</b> days in a row now</li>
+          </ul>
+          {dOut === nd ? <p className="tw__line">A whole year without a zero day.</p> : null}
+          <span className="tw__go" aria-hidden="true">The year →</span>
+        </Link>
+      </section>
+    )
+  }
   const sameMonth = r.sun.slice(5, 7) === r.sat.slice(5, 7)
   const range = sameMonth ? `${parseInt(r.sun.slice(8), 10)} to ${dayMon(r.sat)}` : `${dayMon(r.sun)} to ${dayMon(r.sat)}`
   return (

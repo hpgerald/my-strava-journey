@@ -510,7 +510,7 @@ function buildCases(E) {
         const a = Y(2022), b = Y(c.prev), now = Y(c.cur)
         return [
           a && b ? `The treadmill runs also became fewer as they slowed, from ${n0(a[4])} in 2022 to ${n0(b[4])} in ${c.prev}.` : '',
-          now && b && Math.abs(now[4] - b[4]) <= 5 ? `In ${c.cur} I have done ${n0(now[4])} of them so far, about as many as in ${c.prev}, and I set the belt faster again. The number of runs stayed low, and the effort came back.` : '',
+          now && b && Math.abs(now[4] - b[4]) <= 5 ? `In ${c.cur} I ${partial ? 'have done' : 'did'} ${n0(now[4])} of them${partial ? ' so far' : ''}, about as many as in ${c.prev}, and I set the belt faster again. The number of runs stayed low, and the effort came back.` : '',
         ]
       })(),
       plain: [

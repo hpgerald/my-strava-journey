@@ -282,7 +282,7 @@ export default function Timeline() {
             ]}
           story={[
               `${cap(word(firstsEarly))} of my ${word(F.length)} firsts came by the end of 2022. Since then they have come one at a time, each one needing a trip or a long day.`,
-              firstsNow ? '' : `There has been no new first in ${lastYear} yet. This year is about the days, and every day so far has had an outing.`,
+              firstsNow ? '' : (so ? `There has been no new first in ${lastYear} yet. This year is about the days, and every day so far has had an outing.` : `There was no new first in ${lastYear}. The year was about the days.`),
             ]}
           source="Activity Log · the first outing on foot to pass each mark"
         />

@@ -323,7 +323,7 @@ export default function Sports() {
             ]}
           story={[
               `My two biggest years on foot were 2021 and 2022, both close to 2,900 km, and both were built on running, most of it on the treadmill. ${lowYear.year} was my smallest year since the comeback, at ${n0(yearKm(lowYear))} km. Since then each year has grown again, and ${LY} is already at ${n0(yearKm(latest))} km${so ? ' with the year not finished' : ''}.`,
-              `The trail kilometres come and go with my trips to the hills. There was almost nothing before 2022, then a peak in 2023, and ${LY} is ${trailRank === 1 ? 'my biggest trail year' : `my ${ORDW[trailRank] || `${trailRank}th`} biggest trail year`} so far.`,
+              `The trail kilometres come and go with my trips to the hills. There was almost nothing before 2022, then a peak in 2023, and ${LY} is ${trailRank === 1 ? 'my biggest trail year' : `my ${ORDW[trailRank] || `${trailRank}th`} biggest trail year`}${so}.`,
             ]}
           source="Activity Log · distance on foot by sport and year"
         />

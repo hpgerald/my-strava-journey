@@ -143,7 +143,7 @@ export default function Environment() {
     const p1 = match
       ? `The Copernicus climate service counts ${wYears.join(', ').replace(/, ([^,]*)$/, ' and $1')} as the warmest years on record, in that order. My own three warmest years out were the same three, in the same order, each half a degree or more above my usual for the same place and month.`
       : `Held against my usual for the same place and month, ${mineTop[0].y} was my warmest year out and ${cool.y} my coolest.`
-    const p2 = `${cur && cur.v < 0 ? `${nowY} has been cooler than my usual so far. ` : ''}My usual only goes back to ${Math.min(...heat.map((r) => Number(r.year)))}, and the Paris Agreement counts its 1.5°C limit from 1850 to 1900, so my numbers and the world's are not the same measure. Still, the same years stand out in both.`
+    const p2 = `${cur && cur.v < 0 ? `${nowY} was cooler than my usual. ` : ''}My usual only goes back to ${Math.min(...heat.map((r) => Number(r.year)))}, and the Paris Agreement counts its 1.5°C limit from 1850 to 1900, so my numbers and the world's are not the same measure. Still, the same years stand out in both.`
     sec3 = (
       <YSec key="h1" n={3} k="Heat" id="env-heat" title={title}
         text={[p1, p2]}
@@ -175,7 +175,7 @@ export function EnvYear({ year: Y }) {
   if (!C || !lastISO) return null
   const yr = C.byYear[Y]
   if (!yr || yr.n < 20) return null
-  const running = Y === Number(lastISO.slice(0, 4))
+  const running = Y === Number(lastISO.slice(0, 4)) && lastISO.slice(5) < '12-31'
   const kg = kgOf(yr.km)
   const ms = Array.from({ length: 12 }, (_, m) => (C.byMonth[`${Y}-${m + 1}`] || { km: 0, n: 0 }))
   const top = ms.reduce((b, x, m) => (kgOf(x.km) > kgOf(ms[b].km) ? m : b), 0)

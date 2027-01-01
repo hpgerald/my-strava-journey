@@ -229,14 +229,14 @@ export default function Goals() {
                 { num: cur.walk.total, unit: ' km', label: `walked, ${pctOf(cur.walk.share)}% of the target`, tone: cur.walk.closed != null ? 'move' : 'rest' },
                 { num: cur.run.total, unit: ' km', label: `run, ${pctOf(cur.run.share)}% of the target`, tone: cur.run.closed != null ? 'move' : 'rest' },
                 { num: cur.elev.total, unit: ' m', label: `climbed on foot, ${pctOf(cur.elev.share)}% of the target`, tone: cur.elev.closed != null ? 'move' : 'rest' },
-                { book: true, num: G.daysLeft, unit: ' days', label: `left in ${cur.year}`, tone: 'rest' },
+                G.daysLeft > 0 ? { book: true, num: G.daysLeft, unit: ' days', label: `left in ${cur.year}`, tone: 'rest' } : { book: true, num: TARGETS.filter((t) => cur[t.key].closed != null).length, unit: ' of 3', label: `rings closed in ${cur.year}`, tone: 'move' },
               ]}
             />
           )} cards={[
             { tone: 'accent', k: `${cur.year}${so}`, value: n0(cur.walk.total), unit: ' km', label: 'walked', note: `${pctOf(cur.walk.share)}% of the target`, art: <ArtRing share={cur.walk.share} /> },
             { tone: 'ink', k: `${cur.year}${so}`, value: n0(cur.run.total), unit: ' km', label: 'run', note: `${pctOf(cur.run.share)}% of the target`, art: <ArtRing share={cur.run.share} /> },
             { tone: 'paper', k: `${cur.year}${so}`, value: n0(cur.elev.total), unit: ' m', label: 'climbed on foot', note: `${pctOf(cur.elev.share)}% of the target`, art: <ArtRing share={cur.elev.share} /> },
-            { tone: 'accent', k: `${cur.year}${so}`, value: n0(G.daysLeft), unit: ' days', label: `left in ${cur.year}`, art: <ArtRing share={1 - G.daysLeft / 365} /> },
+            G.daysLeft > 0 ? { tone: 'accent', k: `${cur.year}${so}`, value: n0(G.daysLeft), unit: ' days', label: `left in ${cur.year}`, art: <ArtRing share={1 - G.daysLeft / 365} /> } : { tone: 'accent', k: `${cur.year}`, value: String(TARGETS.filter((t) => cur[t.key].closed != null).length), unit: ' of 3', label: 'rings closed', art: <ArtRing share={TARGETS.filter((t) => cur[t.key].closed != null).length / 3} /> },
           ]} />
           <GoalRace
             byYear={G.byYear} targets={TARGETS} fromYear={habit[0].year}
@@ -379,7 +379,7 @@ export default function Goals() {
               odds={{
                 title: `${cap(word(race.length))} editions of one race`,
                 items: [
-                  { num: first.moving - last.moving, unit: ' min', dec: 1, label: `quicker in ${last.year} than in ${first.year}`, tone: 'move' },
+                  { num: first.moving - last.moving, unit: ' min', dec: 1, label: `quicker in ${last.year} than in ${first.year}, over the same road`, tone: 'move' },
                   ...(split ? [{ num: downGain, unit: ' min', dec: 1, label: 'of it gained on the way down', tone: 'move' }, { book: true, num: upGain, unit: ' min', dec: 1, label: 'gained on the way up', tone: 'rest' }] : []),
                   ...(last.runKm != null ? [{ book: true, num: last.runKm, unit: ' km', dec: 1, label: `run in ${last.year}, the rest walked`, tone: 'move' }] : []),
 
@@ -559,7 +559,7 @@ export default function Goals() {
               'The number of months in each year with 100 km or more on foot.',
             ]}
           story={[
-              allCentury ? `${cur.year} is the first year in which every month so far has passed 100 km. The best before was ${centPrev} months in a year.` : `The best year so far had ${centTop} months past 100 km.`,
+              allCentury ? `${cur.year} is the first year in which every month${so} has passed 100 km. The best before was ${centPrev} months in a year.` : `The best year so far had ${centTop} months past 100 km.`,
               'The beads show the size of each year at a glance: big beads all through 2021 and 2022, smaller ones in 2023 and 2024, and big again lately. The empty rings are all in the first two years, before the habit.',
             ]}
           source="Activity Log · outings and distance on foot in every calendar month"
@@ -580,7 +580,7 @@ export default function Goals() {
             <GoalCard kicker="Climbing ring" value={pctOf(cur.elev.share)} unit="%" label={`of ${unitOf(E, E.target)} in ${cur.year}${so}`} sub={S ? `${Math.round(S.hit * 100)}% chance it closes` : ''} />
             {G.marathon && <GoalCard id="marathon" kicker="The marathon" text={clock(G.marathon.min)} label={`${k1(G.marathon.dist)} km${G.marathon.min < 180 ? ' in under three hours' : ''}${G.marathon.trainer ? ', indoors on a loop' : ''}`} sub={fmtMonth(G.marathon.date)} tone="hot" />}
             {G.stage && <GoalCard id="stage-race" kicker="The four-day challenge" value={G.stage.km} decimals={1} unit="km" label={`in ${word(G.stage.days.length)} days back to back, ${k1(G.stage.km / G.stage.days.length)} km a day`} sub={`${fmtShort(G.stage.days[0].date)} to ${fmtDay(G.stage.days[G.stage.days.length - 1].date)}`} />}
-            {race.length > 0 && <GoalCard kicker="Kilimanjaro Half" text={hmin(quick.moving)} label={`the quickest of ${word(race.length)}, ${n0(first.moving - last.moving)} min under ${first.year}`} sub={`${quick.year} edition`} />}
+            {race.length > 0 && <GoalCard kicker="Kilimanjaro Half" text={hmin(quick.stravaMoving)} label={`the quickest of ${word(race.length)}, ${n0(first.stravaMoving - quick.stravaMoving)} min under ${first.year}`} sub={`${quick.year} edition`} />}
             {rk.length > 0 && <GoalCard kicker="Ras Kilomoni" value={rk.length} unit="trips" label={`${n0(rkKm)} km, target met exactly`} sub={`${fmtShort(rk[0].date)} to ${fmtDay(rkLast.date)}`} />}
             <GoalCard kicker="Months in a row" value={G.streak} unit="months" label="with at least one outing, still going" sub={`since ${fmtMon(`${G.streakFrom.key}-01`)}`} />
           </ul>

@@ -253,7 +253,7 @@ export default function OutingSky({ activities, year, recordFirstISO, recordLast
     return { ...n, x, y: Y(n.p.hour), lane }
   }).filter(Boolean) : []
   const fromJan = yearMode && streak.start * DAY <= model.t0
-  const streakTxt = `${streak.len}-day streak${narrow ? '' : fromJan && stillGoing && !before ? ', every day so far' : stillGoing ? ', still going' : yearMode ? ', the longest' : ''}`
+  const streakTxt = `${streak.len}-day streak${narrow ? '' : fromJan && stillGoing && !before ? (future ? ', every day so far' : ', every day of the year') : stillGoing ? ', still going' : yearMode ? ', the longest' : ''}`
   const first = new Date(model.firstT)
   // the streak label sits on its bracket: starting at the bracket when it fits,
   // ending at it otherwise, and never past either edge of the plot

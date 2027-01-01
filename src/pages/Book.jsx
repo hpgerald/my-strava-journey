@@ -227,7 +227,7 @@ export function EditionPage({ rows, rights }) {
   )
 }
 const editionRows = (F) => [
-  ['This edition', `Every activity I logged on Strava from ${fmtDay(F.firstISO)} to ${fmtDay(F.lastISO)}: ${n0(F.n)} of them. I print a new edition each time the data is refreshed.`],
+  ['This edition', String(F.lastISO).slice(5) === '12-31' ? `The ${F.lastISO.slice(0, 4)} edition, closed on the last day of the year. It holds every activity I logged on Strava from ${fmtDay(F.firstISO)} to ${fmtDay(F.lastISO)}: ${n0(F.n)} of them.` : `Every activity I logged on Strava from ${fmtDay(F.firstISO)} to ${fmtDay(F.lastISO)}: ${n0(F.n)} of them. I print a new edition each time the data is refreshed.`],
   ['The numbers', 'Every number in this book comes from that log, and every chart is drawn from it. Distance and climb count only my four sports on foot: runs, walks, trail runs and hikes.'],
   ['Privacy', 'Activity names, Strava IDs and exact GPS points were taken out before publishing. Places are kept to country and region.'],
   ['The book', 'This book is my website, My Strava Journey, set as one volume. Annex A explains how it was made, and my contact details are on the page before the back cover.'],

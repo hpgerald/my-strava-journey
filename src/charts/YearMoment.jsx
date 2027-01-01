@@ -125,7 +125,9 @@ function momentParts(year, stats) {
     // 2026 and any later year: the unbroken streak
     kicker = 'Every day'
     title = 'One day at a time.'
-    body = year === 2026 ? `I started this streak on purpose, and my first target is to reach 31 December without a zero day. So far every day of the year has an outing, in Tanzania and away.` : `Every day of the year so far, in Tanzania and away.`
+    body = year === 2026
+      ? (String(s.endISO) >= '2026-12-31' ? 'I started this streak on purpose, and my first target was to reach 31 December without a zero day. Every day of the year had an outing, in Tanzania and away, and I reached it.' : 'I started this streak on purpose, and my first target is to reach 31 December without a zero day. So far every day of the year has an outing, in Tanzania and away.')
+      : `Every day of the year${String(s.endISO) >= `${year}-12-31` ? '' : ' so far'}, in Tanzania and away.`
     figure = <div className="ymom__chips">{chip('day streak', s.streakLen)}{chip('hours moving', Math.round(s.hours))}</div>
   }
 
