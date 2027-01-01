@@ -242,7 +242,7 @@ export default function WhatItMeans() {
               `The number of streak savers under ${SMALL_KM} km in each year.`,
             ]}
           story={[
-              `Streak savers were most common in ${smallTop.year}, with ${n0(smallTop.small)} of them${smallTop === low || smallTop === lowYear ? ', in my lowest year' : ''}. In ${cur.year}${cur.partial ? ' so far' : ''} there have been ${n0(cur.small)}, in a year with no zero day at all.`,
+              `Streak savers were most common in ${smallTop.year}, with ${n0(smallTop.small)} of them${smallTop === low || smallTop === lowYear ? ', in my lowest year' : ''}. ${cur.partial ? `In ${cur.year} so far there have been ${n0(cur.small)}, in a year with no zero day at all.` : `In ${cur.year} there were ${n0(cur.small)}, in a year with no zero day at all.`}`,
               'On those days the outing was short, or it was one of the other activities. Either way, it counted as a day out, and it kept the chain going for the next day.',
             ]}
           source="Activity Log · every day with an activity since the habit began, distance on foot only"
@@ -258,7 +258,7 @@ export default function WhatItMeans() {
               title='Keep a floor.'
               statement={<>
                 My best weeks look much the same as they did years ago. The change is at the bottom. Between 2022 and 2025 some weeks
-                fell very low. In {cur.year} none has, and half of my weeks sit between {n0(wNow.q25)} and {n0(wNow.q75)} km.
+                fell very low. In {cur.year} none {cur.partial ? 'has' : 'did'}, and half of my weeks {cur.partial ? 'sit' : 'sat'} between {n0(wNow.q25)} and {n0(wNow.q75)} km.
               </>}
               odds={{
                 title: 'Weekly volume',
@@ -362,7 +362,7 @@ export default function WhatItMeans() {
           statement={<>
             A year&rsquo;s total comes down to two things: how often I go out and how far I go each time. A thousand kilometres is a
             short outing every day, or about {k1(twoThirds)} km on two days in three, and I have done it both ways. {longYear.year} was long
-            days on about half the days. {cur.year} is every day, with fewer kilometres each time. {lowYear.year} was low on both, and it
+            days on about half the days. {cur.year} {cur.partial ? 'is' : 'was'} every day, with fewer kilometres each time. {lowYear.year} was low on both, and it
             is my lowest year since the habit began.
           </>}
           odds={{

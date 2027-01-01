@@ -725,7 +725,7 @@ export default function Sports() {
             ]}
           story={[
               `Most pairs were far apart. ${n0(far8)} of the ${n0(D.total)} days had eight hours or more between the two, so these were two separate parts of the day. Only ${word(under30)} pairs came close together, one straight after the other.`,
-              `The doubles belong to the years when I was building the habit. ${dblPeak[0]} had the most, and in ${LY}${so} there have been ${n0(D.perYear[LY] || 0)}.`,
+              `The doubles belong to the years when I was building the habit. ${dblPeak[0]} had the most, and in ${LY}${so} there ${so ? 'have been' : 'were'} ${n0(D.perYear[LY] || 0)}.`,
             ]}
           source="Activity Log · start time and moving time of runs and walks on the same date"
         />

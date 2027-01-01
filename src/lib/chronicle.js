@@ -95,13 +95,14 @@ export function buildChronicle(activities, geoRows = [], gearRows = [], extra = 
   regions.forEach((r, i) => events.push({ lane: 'region', date: r.date, title: r.region, sub: `region ${i + 1} of 31`, key: 'quiet' }))
 
   // ---- shoes: each pair from its first outing to its last ----
+  // a pair counts as in use if Strava has not retired it and it went out in the last 60 days
   const gearById = Object.fromEntries(gearRows.map((g) => [String(g.gear_id), g]))
   const gMap = new Map()
   for (const a of acts) if (a.gear && gearById[a.gear]) {
     const g = gMap.get(a.gear) || { id: a.gear, first: a.date, last: a.date, n: 0, km: 0 }
     g.last = a.date; g.n++; g.km += a.foot ? a.km : 0; gMap.set(a.gear, g)
   }
-  const shoes = [...gMap.values()].map((g) => ({ ...g, model: gearById[g.id].model, brand: gearById[g.id].brand, retired: gearById[g.id].retired === 'Yes' }))
+  const shoes = [...gMap.values()].map((g) => ({ ...g, model: gearById[g.id].model, brand: gearById[g.id].brand, retired: gearById[g.id].retired === 'Yes' || dayIdx(lastISO) - dayIdx(g.last) > 60 }))
     .sort((a, b) => (a.first < b.first ? -1 : 1))
   for (const s of shoes) events.push({ lane: 'shoe', date: s.first, title: s.model, sub: `${Math.round(s.km).toLocaleString('en-US')} km in them${s.retired ? '' : ', and still wearing them'}`, key: 'walk' })
 

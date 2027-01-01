@@ -135,7 +135,7 @@ export default function Timeline() {
               const lastMo = Math.round(span(ms[ms.length - 2].date, ms[ms.length - 1].date) / 30.44)
               return ` The first 500 outings took me ${firstYrs > 2.5 && firstYrs < 3 ? 'almost three years' : `${Math.round(firstYrs)} years`}. The last 500 took ${['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][lastMo] || lastMo} months.`
             })()}
-            {' '}My fiftieth trip to Ras Kilomoni, the target I set for this year, was also my 2,000th activity on Strava. I was happy
+            {' '}My fiftieth trip to Ras Kilomoni, the target I set for 2026, was also my 2,000th activity on Strava. I was happy
             when the two landed on the same day, and I had waited patiently for Strava's badge for it. That milestone is why this site
             exists: I wanted to tell the story once I reached it.
           </Reveal>
@@ -189,7 +189,7 @@ export default function Timeline() {
           statement={<>
             Once the habit settled, the gaps closed. The first 250 outings took me more than two years, with the long gap inside
             them. Since then every 250 has come in less than a year, and the breaks between outings got shorter too.
-            In {lastYear}{so} there has been no break at all.
+            {' '}{so ? <>In {lastYear}{so} there has been no break at all.</> : <>In {lastYear} there was no break at all.</>}
           </>}
           odds={{
             title: 'Days for each step',
@@ -226,7 +226,7 @@ export default function Timeline() {
             ]}
           story={[
               `The faint bars under the chronicle above are my outings in each month. In the first two years they are thin and broken, and then comes the empty stretch of the long layoff. After I came back the row never drops to zero again: ${n0(monthsSince)} months in a row, each with at least one outing.`,
-              `Since the comeback my longest layoff in any year has been ${word(C.maxAfter)} days, and layoffs of a week or more have happened ${n0(C.after.length)} times in all. In ${lastYear}${so} there has been none.`,
+              `Since the comeback my longest layoff in any year has been ${word(C.maxAfter)} days, and layoffs of a week or more have happened ${n0(C.after.length)} times in all. ${so ? `In ${lastYear}${so} there has been none.` : `In ${lastYear} there was none.`}`,
               `At my pace now, 250 outings take about ${Math.round(lastStep.days / 30.44)} months. The bars are not getting shorter every time, and that is fine. Since I took on longer outings, a day of one outing counts the same as a day of two, and the chain matters more than the count.`,
             ]}
           source="Activity Log · dates of every 250th outing and of every gap between outings"

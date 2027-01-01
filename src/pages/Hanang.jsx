@@ -154,7 +154,7 @@ export default function Hanang() {
           />}
         >
           {races.length ? <>
-            <p>The forest reserve on Hanang runs an adventure race, and I went back for it in {races.map((t) => t.date.slice(0, 4)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. It goes about halfway up and then turns to a place called Little Ngorongoro, shaped like a crater. There is camping too, and for me it is time away from the busy city. After the race in 2026 I walked all the way down to the bus stand.</p>
+            <p>The forest reserve on Hanang runs an adventure race, and I went back for it in {races.map((t) => t.date.slice(0, 4)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. It goes about halfway up and then turns to a part of the mountain called Little Ngorongoro, because it looks like the Ngorongoro Crater. There is camping too, and for me it is time away from the busy city. After the race in 2026 I walked all the way down to the bus stand.</p>
           </> : null}
         </Scene>
         <Plate slot="hanang-race" ratio="2 / 1" caption="The Mount Hanang adventure race" />

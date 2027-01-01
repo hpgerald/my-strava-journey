@@ -102,7 +102,7 @@ export default function Environment() {
     <YSec key="c1" n={1} k="Carbon" id="env-carbon" title={`My feet kept ${roughly(kgCar)} of CO2 out of the air.`}
       text={[
         'Every km on foot is a km with no fuel burned. I took my walks, runs and trail runs outside and asked what the same distance would have cost by car.',
-        `Most of the saving is recent. ${best}${best === nowY ? ', this year,' : ''} alone counts for ${pc(yKg(best) / kgCar)}% of the whole, as my walking grew and my running moved outside. Most of these outings were loops from home, so the number is what the same km would cost on wheels.`,
+        `Most of the saving is recent. ${best} alone counts for ${pc(yKg(best) / kgCar)}% of the whole, as my walking grew and my running moved outside. Most of these outings were loops from home, so the number is what the same km would cost on wheels.`,
       ]}
       facts={[
         { l: 'km on foot outside, counted', v: n0(C.km) },

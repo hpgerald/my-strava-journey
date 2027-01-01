@@ -54,10 +54,10 @@ export const BOOK_INTROS = {
   },
   '/goals': {
     paras: [
-      'A target helps only if I can check it in my head on an ordinary morning. Each year I aim for three on foot: a distance walked, a distance run and a height climbed. This chapter follows them year by year, shows the day each one was met, and estimates the chance of meeting the ones still open this year.',
+      'A target helps only if I can check it in my head on an ordinary morning. Each year I aim for three on foot: a distance walked, a distance run and a height climbed. This chapter follows them year by year and shows the day each one was met.',
       'It also has two goals of a different kind. One is a race I have run again and again on the same course, which makes it a fair test of one year against another. The other is a place I set out to reach fifty times. Near the end comes a goal I never set, the unbroken chain of months with at least one outing.',
     ],
-    design: 'Goals have a clear shape: met or not met, ahead or behind. The charts of this chapter use that shape. Rings close when a target is met, grey years race against the year in progress, and a forecast is shown as many possible endings to the year rather than one line.',
+    design: 'Goals have a clear shape: met or not met, ahead or behind. The charts of this chapter use that shape. Rings close when a target is met, and grey years race against the latest one.',
   },
   '/environment': {
     paras: [

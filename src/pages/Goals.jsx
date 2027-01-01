@@ -243,7 +243,7 @@ export default function Goals() {
             aria={`Running totals through each year against the three targets. ${TARGETS.map((t) => `${t.label}: ${habit.map((y) => `${y.year} ${unitOf(t, y[t.key].total)}`).join(', ')}`).join('. ')}.`}
           />
           <ul className="chron__key" aria-hidden="true">
-            <li><i className="grace__ksw is-now" />{cur.year}{so}, the dot is today</li>
+            <li><i className="grace__ksw is-now" />{cur.year}{cur.partial ? `${so}, the dot is today` : ''}</li>
             <li><i className="grace__ksw" />earlier years</li>
             <li><i className="grace__kgoal" />the target</li>
             <li><i className="grace__khit" />the day it was crossed</li>
@@ -251,7 +251,7 @@ export default function Goals() {
           <BookLesson of={<GoalRace />} />
           <BookStory>{[
             'Each small panel is one target. The year runs from left to right and the line climbs as the total grows. Every earlier year is a grey line, this year is orange, and the dashed level is the target. Where a line crosses the dashed level, the ring for that year closed.',
-            `The climbing panel is the one still open this year. At this point of the year, ${cur.year} is ahead of ${word(aheadOf)} of the ${word(habit.length - 1)} earlier years${elevAtNow(elevBest) > cur.elev.total ? `, and only ${elevBest.year}, my best climbing year, had climbed more by this date` : ''}.`,
+            `${cur.partial ? `The climbing panel is the one still open this year. At this point of the year, ${cur.year} is ahead of` : `The climbing panel is the one that did not close. By the end of the year, ${cur.year} was ahead of`} ${word(aheadOf)} of the ${word(habit.length - 1)} earlier years${elevAtNow(elevBest) > cur.elev.total ? `, and only ${elevBest.year}, my best climbing year, had climbed more by this date` : ''}.`,
           ]}</BookStory>
         </section>
 
@@ -291,7 +291,7 @@ export default function Goals() {
             ),
           }}
           read={[
-              'Each year is drawn as three rings: walking on the outside, running in the middle and climbing inside. A ring fills as the year\u2019s total grows toward its target, and a closed ring is a full circle. For the year in progress, a small notch shows how far through the year we are.',
+              `Each year is drawn as three rings: walking on the outside, running in the middle and climbing inside. A ring fills as the year\u2019s total grows toward its target, and a closed ring is a full circle.${cur.partial ? ' For the year in progress, a small notch shows how far through the year we are.' : ''}`,
               'One row for each year, with the calendar running across. A coloured ring sits on the day a target was crossed. Targets that were not met that year are listed at the end of the row with the share I reached.',
             ]}
           story={[
@@ -372,7 +372,7 @@ export default function Goals() {
                 This is the race in Moshi, my hometown, and I go back every year.{countdown ? <> In {last.year} it moved from February to {parseInt(countdown.raceISO.slice(8, 10), 10)} {MONTH[parseInt(countdown.raceISO.slice(5, 7), 10) - 1]},
                 to make room for the fasting before Eid, and I turned the three weeks before it into a countdown: {countdown.days[0].target} km
                 on the first day, one less each day after, and never under 5 km in the last days. A walking challenge with three friends in Addis
-                Ababa added more on top, and the first week became my biggest week ever.</> : null} Most of what I gained came on the way back down.
+                Ababa, while I walked at home, added more on top, and the first week became my biggest week ever.</> : null} Most of what I gained came on the way back down.
                 Going up to the turnaround I kept much the same speed after my
                 first year. Coming down I got quicker {downEachYear ? 'every year' : 'over the years'}{last.runKm > 4 ? <>, and in {last.year} I ran two long stretches of the descent</> : null}.
               </> : <>The same road, {word(race.length)} times, a little quicker each time.</>}
@@ -404,7 +404,7 @@ export default function Goals() {
                 ),
               }}
               read={[
-              'The course is drawn as its height profile, climbing to the turnaround and coming back down. Each edition is a runner on its own line, moving at the pace I really went. When the quickest edition reached the finish, the others are marked where they were on the course.',
+              'The course is drawn as its height profile, climbing to the turnaround and coming back down. Each edition is a runner on its own line, moving at the pace I really went. When the quickest edition reached the finish, the others are marked where they were on the course. The times are clock time over the same 21.1 km of road, so they can differ by a minute or two from the moving time Strava shows.',
               'The way up and the way down, one panel each, and both panels cover the same number of minutes. One dot for each edition, the oldest at the top. The line joins them in order, so each half can be followed from year to year.',
             ]}
               story={split ? [
@@ -570,7 +570,7 @@ export default function Goals() {
         <section className="sgrid" aria-labelledby="gl-book">
           <div className="sgrid__head">
             <Eyebrow>{num()} · All my goals</Eyebrow>
-            <h2 id="gl-book" className="section-head__title">Met, and still&nbsp;open.</h2>
+            <h2 id="gl-book" className="section-head__title">{cur.partial ? <>Met, and still&nbsp;open.</> : <>Met, and not&nbsp;yet.</>}</h2>
           </div>
           <ul className="yrecs">
             <GoalCard kicker="Running ring" value={closedYears('run').length} unit="times" label={`closed, best ${unitOf(R, bestOf('run').run.total)}`} sub={list(closedYears('run').map((y) => y.year))} tone="hot" />
@@ -580,7 +580,7 @@ export default function Goals() {
             <GoalCard kicker="Climbing ring" value={pctOf(cur.elev.share)} unit="%" label={`of ${unitOf(E, E.target)} in ${cur.year}${so}`} sub={S ? `${Math.round(S.hit * 100)}% chance it closes` : ''} />
             {G.marathon && <GoalCard id="marathon" kicker="The marathon" text={clock(G.marathon.min)} label={`${k1(G.marathon.dist)} km${G.marathon.min < 180 ? ' in under three hours' : ''}${G.marathon.trainer ? ', indoors on a loop' : ''}`} sub={fmtMonth(G.marathon.date)} tone="hot" />}
             {G.stage && <GoalCard id="stage-race" kicker="The four-day challenge" value={G.stage.km} decimals={1} unit="km" label={`in ${word(G.stage.days.length)} days back to back, ${k1(G.stage.km / G.stage.days.length)} km a day`} sub={`${fmtShort(G.stage.days[0].date)} to ${fmtDay(G.stage.days[G.stage.days.length - 1].date)}`} />}
-            {race.length > 0 && <GoalCard kicker="Kilimanjaro Half" text={hmin(quick.stravaMoving)} label={`the quickest of ${word(race.length)}, ${n0(first.stravaMoving - quick.stravaMoving)} min under ${first.year}`} sub={`${quick.year} edition`} />}
+            {race.length > 0 && <GoalCard kicker="Kilimanjaro Half" text={hmin(quick.stravaMoving)} label={`the quickest of ${word(race.length)}, in moving time`} sub={`${quick.year} edition`} />}
             {rk.length > 0 && <GoalCard kicker="Ras Kilomoni" value={rk.length} unit="trips" label={`${n0(rkKm)} km, target met exactly`} sub={`${fmtShort(rk[0].date)} to ${fmtDay(rkLast.date)}`} />}
             <GoalCard kicker="Months in a row" value={G.streak} unit="months" label="with at least one outing, still going" sub={`since ${fmtMon(`${G.streakFrom.key}-01`)}`} />
           </ul>

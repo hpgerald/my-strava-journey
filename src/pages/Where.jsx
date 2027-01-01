@@ -554,7 +554,7 @@ export default function Where() {
             The habit travels with me. Even on a trip of a few days, I find time to go out.
             {malawi ? ` In Malawi I went out ${malawi.n} times in two months: walking to work and back, a morning walk alone in the forest at the Lilongwe Wildlife Centre, and a day walking the course with friends during a tournament at Lilongwe Golf Club.` : ''}
             {' '}In South Africa a consultancy left time for a tour of Pilanesberg National Park and a morning walk to Waterfall City in Sandton.
-            {kenya ? ` Kenya was the first, in ${fmtMonth(kenya.first)}, and in December 2022 I went back with a group to Naivasha and the Masai Mara.` : ''}
+            {kenya ? ` Kenya was the first, in ${fmtMonth(kenya.first)}, when I went with a group to Naivasha and the Masai Mara.` : ''}
             {P.othersN ? ` The other ${word(P.othersN)} I count as others.` : ''}
           </>}
           odds={{

@@ -569,7 +569,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
             <BookStory>{[
               `Since I came back I have taken ${n0(habitBreaks.length)} breaks of one day or more. ${n0(breaksOne)} of them were a single day, and only ${n0(breaksFive)} lasted five days or more. The longest was ${NUMWORD[habitMaxBreak] || habitMaxBreak} days.`,
               'The left side of the chart is the part I watch. Each extra day of rest makes the next one easier to take, and after five zero days I am more likely to stay in than to go out. So on a tired day I take a short walk.',
-              `The right side is the reward. The longer the chain, the closer the next day comes to certain. In ${nowYear} I have not had a single zero day, so this year the whole story sits on the right.`,
+              `The right side is the reward. The longer the chain, the closer the next day comes to certain. ${meta.coverage_end >= `${nowYear}-12-31` ? `In ${nowYear} I did not have a single zero day, so that year the whole story sits on the right.` : `In ${nowYear} I have not had a single zero day, so this year the whole story sits on the right.`}`,
             ]}</BookStory>
           </section>
         </Container>
@@ -989,7 +989,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
             ]}
               story={[
               `${pcs(indoorRunShare(2021)) === pcs(indoorRunShare(2022)) ? `In both 2021 and 2022, ${pcs(indoorRunShare(2021))}%` : `In 2021 and 2022, ${pcs(indoorRunShare(2021))}% and ${pcs(indoorRunShare(2022))}%`} of my running kilometres were on the treadmill, more than 2,000 km a year. In 2025 the share fell to ${pcs(indoorRunShare(2025))}%, and in ${nowYear} it is ${pcs(indoorRunShare(nowYear))}%.`,
-              `The treadmill has not gone away. I have run ${n0(sportKm('Run', nowYear, true))} km on it in ${nowYear}. The long runs are the ones that moved outside.`,
+              `The treadmill has not gone away. I ${meta.coverage_end >= `${nowYear}-12-31` ? 'ran' : 'have run'} ${n0(sportKm('Run', nowYear, true))} km on it in ${nowYear}. The long runs are the ones that moved outside.`,
               'Walks almost never happen indoors. For me a walk means going outside, and that is part of why the outside grew as walking grew.',
             ]}
               source="Activity Log · trainer flag on each session"
@@ -1142,7 +1142,7 @@ const HomeBody = memo(function HomeBody({ homeReady, restOn, metaRows, lifetime,
           </Reveal>
 
           <BookStory>{[
-            `Seven years sounds long, but most of this record comes from the last five. Before the long layoff I went out on ${n0(preDays)} days in total. In ${nowYear} alone I have gone out on ${n0(nowDays)}. The habit really started in the middle of 2021, when I came back, and it has stayed since.`,
+            `Seven years sounds long, but most of this record comes from the last five. Before the long layoff I went out on ${n0(preDays)} days in total. In ${nowYear} alone I ${meta.coverage_end >= `${nowYear}-12-31` ? 'went' : 'have gone'} out on ${n0(nowDays)}. The habit really started in the middle of 2021, when I came back, and it has stayed since.`,
             'In the sky above, every dot is one outing, placed by its date and by the hour it started, and bigger for a longer distance. The empty band is the long layoff. After it, the dots never thin out again, and the two thick bands of mornings and evenings run all the way to today.',
             'Each part below opens with its years as cards, one line each. Read them in order and the same thing repeats: every year after the pause is much fuller than the two before it.',
           ]}</BookStory>
