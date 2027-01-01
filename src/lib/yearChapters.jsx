@@ -837,7 +837,7 @@ const RACE_NOTE = {
       const k = raceBy(rs, '2026-02-14'), h = raceBy(rs, '2026-03-22'), b = raceBy(rs, '2026-05-09'), hn = raceBy(rs, '2026-07-12'), a = raceBy(rs, '2026-08-29')
       return [
         k ? 'The year of racing began on the trails, with the Kalambo Falls festival race in Rukwa in February, 15 km and 2 km more as a cool-down.' : '',
-        h ? `In March came the Kilimanjaro Half, my quickest edition so far, in ${hmin(h.min)}.` : '',
+        h ? `In March came the Kilimanjaro Half, my quickest of four, in ${hmin(h.min)}.` : '',
         `A virtual race lets me race wherever I am. In April I ran the Pope's Africa Marathon 10 km on my own route in Dar es Salaam${b ? ', and in May the RBC Brooklyn Half, on my own route in Dodoma' : ''}.`,
         hn ? `In July I went back to Mount Hanang for its adventure race, ${k1(hn.km)} km and ${n0(hn.elev)} m up.` : '',
         a ? `The last race of the year${ctxLast(ctx.all) < '2026-12-31' ? ' so far' : ''} was the Dar Night Run, with ${n0(a.prs)} PRs, the day after my 2,000th activity on Strava.` : '',
