@@ -34,7 +34,7 @@ export const BOOK_INTROS = {
       'A record means little without the ordinary days around it, so the charts show each record inside the crowd it came from. The last sections ask a harder question: do my records break more often than chance would give? The answer is tested, and it is printed with the test.',
       'Mtaka cha mvunguni sharti ainame, whoever wants what is under the bed must bend down. No record here came easily or from one day alone. Each one stands on the weeks of plain outings before it.',
     ],
-    design: 'The charts of this chapter are built to show extremes honestly. A record is drawn on top of every ordinary effort, a staircase holds each record flat until the day it falls, and a ring shows what chance alone would have given.',
+    design: 'The charts of this chapter show each record against the rest of the log. A record is drawn on top of every ordinary effort, a staircase holds each record flat until the day it falls, and a ring shows what chance alone would have given.',
   },
   '/where': {
     paras: [

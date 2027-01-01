@@ -226,7 +226,7 @@ function buildCases(E) {
     out.push({
       n: 1, verdict: V.c1, short: 'Yesterday decides today', key: `odds ×${f(c.or)} · ${pEq(c.lrP)}`,
       title: 'Yesterday decides today.',
-      claim: `My days out are not coin flips. Whether I go out today depends on yesterday${week.length ? `, and the day ${week.map(word).join(' or ')} days back still counts after the days in between are taken into account` : ''}.`,
+      claim: `My days out are not coin flips. Yesterday shapes today${week.length ? `, and so does the day ${week.map(word).join(' or ')} days back` : ''}.`,
       tested: `The opposite claim: each day since the comeback is an independent draw with the same chance of an outing, ${pc(M.activeShare, 1)}. If that were true, yesterday would tell me nothing about today.`,
       methods: [
         'Logistic regression of today on yesterday.',
@@ -235,11 +235,11 @@ function buildCases(E) {
         'Detrended fluctuation analysis (DFA), which measures memory over weeks and months, compared with the same days shuffled 200 times.',
       ],
       results: [
-        ['Odds of going out after a day out', `×${f(c.or)} (${f(c.orLo)}–${f(c.orHi)})`],
+        ['Odds after a day out', `×${f(c.or)} (${f(c.orLo)}–${f(c.orHi)})`],
         ['7 days against 1 day, χ² (df 6)', `${f(c.lr)} · ${pEq(c.lrP)}`],
         ...c.lag.filter((r) => r[0] >= 6).map((r) => [`Day ${r[0]} back, coefficient`, `${f(r[1])} · ${pEq(r[2])}`]),
         ...(mid.length ? [[`Days ${list(mid.map(String))} back`, `p = ${list(mid.map((k) => fp(lag(k)[2])))}`]] : []),
-        ['Runs: observed against expected', `${n0(c.runs)} vs ${n0(c.runsExp)} · z = ${f(c.runsZ, 1)}`],
+        ['Runs, mine vs by chance', `${n0(c.runs)} vs ${n0(c.runsExp)} · z = ${f(c.runsZ, 1)}`],
         ['DFA exponent α, real days', f(c.dfa)],
         ['DFA α, shuffled days (95% range)', `${f(c.dfaShuf)} (${f(c.dfaLo)}–${f(c.dfaHi)})`],
       ],
@@ -741,7 +741,7 @@ function buildCases(E) {
       n: 13, verdict: V.c13, short: 'Rain does not keep me in', key: `${pc(w)} vs ${pc(d)} out, wet and dry days`,
       title: 'Rain does not keep me in.',
       claim: `A day with rain is as likely to find me out as a dry day in the same month and the same place.`,
-      tested: `The opposite claim: rain keeps me in, so on a day with ${c.mm} mm of rain or more I go out less often than on a dry day. Each day got the rain that fell that day at the middle of the region where I was, from Open-Meteo's weather archive, and I compared the ${n0(c.n)} days from the comeback to ${fmtShort(c.to)}.`,
+      tested: `The opposite claim: rain keeps me in, so I go out less often on a day with ${c.mm} mm of rain or more than on a dry day. Each day got its rain at the middle of the region where I was, from Open-Meteo's weather archive, over the ${n0(c.n)} days from the comeback to ${fmtShort(c.to)}.`,
       methods: [
         'Linear probability model of going out on rain, with each month and each place held fixed, and errors clustered by week.',
         `Cochran–Mantel–Haenszel test, comparing wet and dry days inside each of the ${c.strata} months.`,
@@ -752,7 +752,7 @@ function buildCases(E) {
         ['Out on a day with rain', `${pc(w, 1)} (${n0(c.wet[0])}/${n0(c.wet[1])})`],
         ['Out on a dry day', `${pc(d, 1)} (${n0(c.dry[0])}/${n0(c.dry[1])})`],
         ['Difference, same month and place', `${sg(c.diff * 100, 1)} points (${pt(c.lo)} to ${pt(c.hi)}) · ${pEq(c.p)}`],
-        ['Mantel–Haenszel odds ratio', `${f(c.mhOr)} · ${pEq(c.mhP)}`],
+        ['Pooled odds ratio', `${f(c.mhOr)} · ${pEq(c.mhP)}`],
         [`90% interval against ±${Math.round(c.margin * 100)} points`, `${pt(c.lo90)} to ${pt(c.hi90)} · ${c.equiv ? 'inside' : edge ? 'just outside' : 'outside'}`],
         [`Out on a day of ${c.heavyMm} mm or more`, `${pc(h, 1)} (${c.heavy[0]}/${c.heavy[1]}) · ${sg(c.heavyDiff * 100, 1)} points · ${pEq(c.heavyP)}`],
         ['Km on foot on a day out', `${f(c.kmWet, 1)} vs ${f(c.kmDry, 1)} · held fixed ${sg(c.kmDiff, 1)} km · ${pEq(c.kmP)}`],
@@ -775,11 +775,11 @@ function buildCases(E) {
         'So the rainy season is no reason to slow down. In my record a wet day was an ordinary day out.',
       ],
       plain: [
-        `Rain barely moves me. I went out on ${pc(w)} of the days with rain and ${pc(d)} of the dry days. Held to the same month and the same place, the gap is ${pt(Math.abs(c.diff))} points, well within chance (${pEq(c.p)}). Heavy rain did not stop me either: I went out on ${c.heavy[0]} of the ${c.heavy[1]} days with ${c.heavyMm} mm or more.`,
-        `The rain did not send me indoors. On wet days ${pc(c.inWet)} of my outings on foot were on the treadmill, against ${pc(c.inDry)} on dry days, and with the month and the place held fixed the gap is chance (${pEq(c.inP)}). On a day out I covered ${f(c.kmWet, 1)} km when it rained and ${f(c.kmDry, 1)} km when it was dry, and ${c.kmP >= 0.05 ? 'that gap is chance too once the month and place are held fixed' : 'that gap holds once the month and place are held fixed'}.`,
-        c.equiv ? `The equivalence test puts the difference inside ${Math.round(c.margin * 100)} points either way, so I call the claim proven.` : `The equivalence test leaves the low end at ${pt(c.lo90)} points, ${edge ? 'just' : ''} past the ${Math.round(c.margin * 100)}-point line, so a small effect cannot be ruled out, and I call the claim ${VLABEL[V.c13].toLowerCase()}.`.replace('  ', ' '),
+        `Rain barely moves me. Held to the same month and place, the gap between wet and dry days is ${pt(Math.abs(c.diff))} points, well within chance (${pEq(c.p)}), and heavy rain did not stop me either.`,
+        c.inP >= 0.05 && c.kmP >= 0.05 ? `${c.inWet <= c.inDry ? 'The rain did not send me indoors either' : 'Rain sent a few more of my outings indoors'}, and on a day out I went ${c.kmWet < c.kmDry ? 'a little shorter' : 'a little further'} when it rained. Held to the same month and place, both gaps are chance.` :`The rain did not send me indoors. On wet days ${pc(c.inWet)} of my outings on foot were on the treadmill, against ${pc(c.inDry)} on dry days, a gap that is chance once the month and place are held fixed (${pEq(c.inP)}). On a day out I went ${c.kmWet < c.kmDry ? 'a little shorter' : 'a little further'} when it rained, and ${c.kmP >= 0.05 ? 'that gap is chance too' : 'that gap holds'}.`,
+        c.equiv ? `The equivalence test puts the difference inside ${Math.round(c.margin * 100)} points either way, so I call the claim proven.` : `The equivalence test leaves the low end at ${pt(c.lo90)} points, ${edge ? 'just' : ''} past the ${Math.round(c.margin * 100)}-point line, so a small effect cannot be ruled out. I call it ${VLABEL[V.c13].toLowerCase()}.`.replace('  ', ' '),
       ],
-      limits: 'The rain is the day’s total at the middle of the region, from a weather model. It does not say whether it rained at the hour I went out, or on the road I took.',
+      limits: 'The rain is the day’s total at the middle of the region, from a weather model, not the rain at the hour and on the road where I went out.',
     })
   }
   return out
@@ -1028,6 +1028,7 @@ export default function Evidence() {
               </tbody>
             </table>
           </div>
+          {book.methodsApart ? <p className="ev-annex-ref">The corrected p-values and the methods behind every test are in Annex D, at the back of the book.</p> : null}
         </section>
 
         {cases.map((c) => (
@@ -1067,9 +1068,7 @@ export default function Evidence() {
         </>
       )}
 
-      {book && book.methodsApart ? (
-        <p className="ev-annex-ref">The corrected p-values and the methods behind every test are in Annex D, at the back of the book.</p>
-      ) : <Methods E={E} />}
+      {book && book.methodsApart ? null : <Methods E={E} />}
     </DetailFrame>
   )
 }

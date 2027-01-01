@@ -398,7 +398,7 @@
 
   .book .sgrid { break-inside: auto; padding-block: 0 var(--sp-5); display: flow-root; }
   /* a year's section that fits on one page stays on one page: its words, numbers and chart together */
-  .book .sgrid.yset { break-inside: avoid; }
+  .book .sgrid.yset { break-inside: avoid; padding-block: var(--r3, 1.618rem) var(--sp-3); }
   .book .sgrid > * + *, .book .sgrid__lead > * + * { margin-top: var(--sp-5); }
   .book .sgrid > .sgrid__lead { display: block; break-inside: avoid; break-after: avoid; }
   .book .sgrid > .sgrid__head, .book .sgrid > .sgrid__statement, .book .sgrid > .odds, .book .sgrid > .rst__head, .book .sgrid > .ev-file { break-after: avoid; }
@@ -409,7 +409,9 @@
   .book .sgrid:has(> .ev-file) { break-before: page; }
   .book .sgrid > .ev-show:not(.ev-show--wide) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .book .ev-res th, .book .ev-res td { padding-top: 0.38rem; padding-bottom: 0.38rem; }
+  /* the verdict table has its page to itself: its rows open up to fill it */
   .book .ev-board__t th, .book .ev-board__t td { padding-top: 0.42rem; padding-bottom: 0.42rem; }
+  .book .ev-board .ev-board__t th, .book .ev-board .ev-board__t td { padding-top: 0.95rem; padding-bottom: 0.95rem; }
   /* in the book the two wide charts sit beside their reading too, like every
      other case, so each case keeps to its one page */
   .book .sgrid > .ev-show--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }

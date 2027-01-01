@@ -354,7 +354,15 @@ function paginate({ pageH, safety = 14, minZoom = 0.6, maxShare = 0.3, tight = {
     // stays here, so long as it ends on something of substance (never on a
     // title or a small label) and the next piece is not a note that belongs
     // with it
-    if (u.atoms.length > 1 && LIMIT - used(page) > pageH * maxShare) {
+    // (titles and labels waiting at the foot for this run count as free room:
+    // they would go over with it, so the page would be left that empty)
+    let freeAt = used(page)
+    for (let q = page.units.length - 1; q >= 1; q--) {
+      const pu = page.units[q], la = !pu.cont && !pu.cut && pu.atoms[pu.atoms.length - 1]
+      if (!la || !(la.glueNext || /^H[1-6]$/.test(la.el.tagName) || /__n\b|__k\b|-head|__head|__t\b/.test(String(la.el.className)))) break
+      freeAt = endOf(page.units[q - 1]) - page.start
+    }
+    if (u.atoms.length > 1 && LIMIT - freeAt > pageH * maxShare) {
       let k = -1
       const headish = (a) => /^H[1-6]$/.test(a.el.tagName) || /__head|__k\b|__t\b|-head|__n\b/.test(String(a.el.className)) || (box(a.el).height < 34 && !a.text)
       // first a cut between pieces that may part; failing that, after a
